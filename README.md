@@ -2,6 +2,8 @@
 
 乔木游戏笔记 · 环境美术跟练
 
+**[实战案例 · 晒秋小院](https://zhuang200109-hue.github.io/qiaomu-scene-guide/courtyard/)**　从门外跑入正房。跟着搭一开间，做四方连续瓦、木和泥土，再做树、布光、试走。附可编辑的 Blender 文件、FBX 练习包、SD 母图与实跑视频。
+
 **[在线阅读手册](https://zhuang200109-hue.github.io/qiaomu-scene-guide/)**　·　[完整制作流程](https://zhuang200109-hue.github.io/qiaomu-scene-guide/#full)　·　[查找软件教程](https://zhuang200109-hue.github.io/qiaomu-scene-guide/#tools)
 
 第一次用 UE5，从「首作练习」开始。用 16 个立方体和一个球体搭出光井，完成第一张图。
