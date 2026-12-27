@@ -1,0 +1,71 @@
+﻿FBX 原型,UE 网格,摆放次数,三角面/件,宽 X cm,宽 Y cm,高 Z cm,槽位名称
+SM_HC_Plinth,SM_HC_Plinth,8,284,44.0,44.0,25.0,Stone | Slate
+SM_HC_Column,SM_HC_Column,8,476,32.0,32.0,271.306,Timber | Iron
+SM_HC_Bent,SM_HC_Bent,4,780,722.0,25.0,266.6,Timber | Wood | Oak
+SM_HC_Purlin,SM_HC_Purlin,5,132,26.0,1140.0,26.0,Oak
+SM_HC_Lintel,SM_HC_Lintel,6,360,24.5,308.0,73.806,Timber | Wood | Oak
+SM_HC_WindowBay,SM_HC_WindowBay_B,2,1020,23.0,305.6,256.0,Wall | Grey | Oak | Timber | Wood | Log
+SM_HC_Shutter,SM_HC_Shutter,4,1620,6.65,77.3,136.0,Wood | Oak | Iron
+SM_HC_EntryBay,SM_HC_EntryBay_B,1,3420,23.0,305.8,238.0,Wood | Timber | Oak
+SM_HC_DoorLeaf,SM_HC_DoorLeaf,2,1320,7.0,63.6,200.0,Timber | Wood | Oak | Iron
+SM_HC_BackBay,SM_HC_BackBay_B,3,414,20.0,305.6,296.0,Wall | Timber
+SM_HC_Gable,SM_HC_Gable_B,2,3040,680,31.317,602.2,Wall | Wood | Timber | Log | Oak
+SM_HC_Floor,SM_HC_Floor,1,9060,660.0,976.0,28.0,Slate | Grey | Stone | Timber
+SM_HC_Stoop,SM_HC_Stoop_B,1,240,91.0,286.0,18.0,Stone | Slate | Wall
+SM_HC_Scroll,SM_HC_Scroll,1,126,4.97,352,200,RedPaper | Timber
+SM_HC_Lantern,SM_HC_Lantern_B,5,3264,39.399,39.399,94.0,Lantern | Rope | Timber | Bronze | ClothRed
+SM_HC_LampWhite,SM_HC_LampWhite_B,1,3264,39.399,39.399,94.0,LampWhite | Rope | Timber | Bronze | ClothRed
+SM_HC_Deck8,SM_HC_Deck8,8,462,431.8,240.0,320.9,Oak | Iron | Board | Grey | Timber
+SM_HC_Deck6,SM_HC_Deck6,2,382,431.8,180.0,320.9,Oak | Iron | Board | Grey | Timber
+SM_HC_Deck9,SM_HC_Deck9,0,502,431.8,270.0,320.9,Oak | Iron | Board | Grey | Timber
+SM_HC_TileRun1,SM_HC_TileRun1_C,18,2934,438.8,30,310.79,Roof | Tile
+SM_HC_TileRun8,SM_HC_TileRun8_C,6,23472,438.8,240,310.79,Roof | Tile
+SM_HC_TileRun6,SM_HC_TileRun6_C,0,17604,438.8,180,310.79,Roof | Tile
+SM_HC_Repair0,SM_HC_Repair0_C,3,2496,418,30,296.83,Roof | Tile
+SM_HC_Repair1,SM_HC_Repair1_C,1,2400,407,30,289.24,Roof | Tile
+SM_HC_Repair2,SM_HC_Repair2_C,3,2400,399,30,283.72,Roof | Tile
+SM_HC_Repair3,SM_HC_Repair3_C,1,2352,396,30,281.65,Roof | Tile
+SM_HC_Repair4,SM_HC_Repair4_C,2,2448,411,30,292.0,Roof | Tile
+SM_HC_Barge,SM_HC_Barge,2,856,436.534,25.3,342.409,Timber | Tile
+SM_HC_BargeRight,SM_HC_BargeRight,2,856,436.534,25.3,342.409,Timber | Tile
+SM_HC_Crown,SM_HC_Crown,1,4992,30.8,1196.108,92.343,Tile
+SM_HC_Finial,SM_HC_Finial,1,1544,30.0,172.391,94.674,Tile
+SM_HC_Annex,SM_HC_Annex,1,6278,551.319,392.0,460.0,Grey | Timber | Wall | Wood | Oak | Roof | Tile
+SM_HC_GatePier,SM_HC_GatePier_B,2,6050,43.534,39.74,353.0,Log | Oak | Rope
+SM_HC_Crossbar,SM_HC_Crossbar,1,136,17.619,352.0,17.717,Log
+SM_HC_GateWingL,SM_HC_GateWingL_B,1,1896,120.54,17.9,217.0,Log | Rope | Oak | Iron | Wood | Timber
+SM_HC_GateWingR,SM_HC_GateWingR_B,1,1896,120.54,17.9,217.0,Log | Rope | Oak | Iron | Wood | Timber
+SM_HC_Fence0,SM_HC_Fence0,6,1780,22.831,120.386,161.012,Log | Oak | Iron | Rope | Wood | Timber
+SM_HC_Fence1,SM_HC_Fence1,6,1780,22.729,121.588,160.639,Log | Timber | Iron | Rope | Oak | Wood
+SM_HC_Fence2,SM_HC_Fence2,4,1780,22.721,121.103,161.709,Log | Wood | Iron | Rope | Oak | Timber
+SM_HC_Approach,SM_HC_Approach,1,600,309.768,221.964,5.157,Oak | Log | Wood
+SM_HC_ShedBent,SM_HC_ShedBent,6,600,29.0,345.0,315.0,Stone | Timber | Wood | Log
+SM_HC_ShedSill,SM_HC_ShedSill_D,2,590,771.0,368.0,106.574,Wood | Oak
+SM_HC_ShedWall,SM_HC_ShedWall,10,1080,334.0,7.0,218.901,Board | Iron | Wood | Timber | Log
+SM_HC_StoreShelf,SM_HC_StoreShelf,6,2520,297.0,109.0,208.0,Log | Oak | Wood
+SM_HC_ShedPlanks,SM_HC_ShedPlanks_C,1,4980,786.0,387.412,125.021,Log | Oak | Board | Wood
+SM_HC_ShedTiles,SM_HC_ShedTiles,1,3660,800.0,392.432,135.05,Roof | Tile | Wood | Timber
+SM_HC_Beacon,SM_HC_Beacon,1,1064,21.872,118.0,393.0,Log | Oak | Rope
+SM_HC_DryingRack,SM_HC_DryingRack,6,3108,210.0,105.842,82.08,Wood | Oak | Rope
+SM_HC_DryingTower,SM_HC_DryingTower,7,6544,78.0,74.818,122,Straw | Rope | Oak
+SM_HC_GrainHeap,SM_HC_GrainHeap,9,15552,172.018,173.154,35.843,Grain | Straw | Rice
+SM_HC_GrainSpill,SM_HC_GrainSpill,32,3088,109.311,67.317,0.96,Grain | Straw | Rice
+SM_HC_TripodPan,SM_HC_TripodPan,1,4080,157.557,148.995,188,Oak | Wood | Rope | Straw
+SM_HC_WineJar,SM_HC_WineJar,18,5146,58.231,58.48,76.0,Ceramic | ClothRed | Rope
+SM_HC_Basket,SM_HC_Basket,12,9312,42.543,42.543,57.923,Straw | Rope
+SM_HC_GrainBin,SM_HC_GrainBin,3,5634,86.4,68.0,57.0,Wood | Oak | Grain | Straw
+SM_HC_FishLine,SM_HC_FishLine,1,3672,12.0,184.0,165.524,Wood | Oak | Rope | Fish | Rice | Bean
+SM_HC_TrayGold,SM_HC_TrayGold,3,15432,84.939,84.0,8.115,Straw | Rope | GoldPetal | Grain
+SM_HC_TrayPale,SM_HC_TrayPale,29,15024,84.939,84.0,8.115,Straw | Rope | Rice | Grain
+SM_HC_TrayChili,SM_HC_TrayChili,1,19736,84.939,84.0,8.115,Straw | Rope | Chili
+SM_HC_TrayBeans,SM_HC_TrayBeans,6,17400,84.939,84.0,8.115,Straw | Rope | Bean | Rice
+SM_HC_TrayEmpty,SM_HC_TrayEmpty,5,9848,84.939,84.0,8.115,Straw | Rope
+SM_HC_Canvas,SM_HC_Canvas,1,1008,138.664,163.473,2.245,Blue | Veil
+SM_HC_YardSoil,SM_HC_YardSoil,1,6156,8550,8100,104.182,GrassSoil | Earth
+SM_HC_Foothills0,SM_HC_Foothills0_B,1,13824,16622.856,16659.853,1807.893,Slope | Mountain
+SM_HC_Foothills1,SM_HC_Foothills1_B,1,13824,32814.182,32742.525,3078.732,Slope | Mountain
+SM_HC_Clump0,SM_HC_Clump0,54,243,100.524,97.691,41.6,Dried | Blade | Sage
+SM_HC_Clump1,SM_HC_Clump1,52,243,94.986,98.362,41.762,Sage | Blade | Dried
+SM_HC_Clump2,SM_HC_Clump2,51,243,110.491,98.792,41.84,Dried | Blade | Sage
+SM_HC_Wheat,SM_HC_Wheat,572,2175,112.482,106.701,66.879,Blade | Dried
+SM_HC_Escarpment,SM_HC_Escarpment_D,1,2880,3720.279,7776.0,1658.028,Slope | Stone

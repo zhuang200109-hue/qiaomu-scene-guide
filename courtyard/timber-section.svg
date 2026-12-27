@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" role="img" aria-labelledby="title desc">
+  <title id="title">双坡屋架进深剖面与顺瓦垄看向屋脊的横断面示意</title>
+  <desc id="desc">五根圆檩由三层高低不同的支承托住，坡面往两边排水。仰铺板瓦的缝由弧形筒瓦覆盖，凹槽排水，凸垄封缝。图中省略榫卯与构件厚度的细节。</desc>
+  <defs>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:18px;fill:#25333a}
+      .title{font-size:25px;font-weight:bold}
+      .note{font-size:16px;fill:#506270}
+      .key{font-size:17px;font-weight:bold;fill:#954a27}
+      .water{fill:#006b87;font-size:17px;font-weight:bold}
+      .wood{fill:#b37148;stroke:#71482e;stroke-width:1.5}
+      .cut{fill:#f4cc88;stroke:#71482e;stroke-width:2}
+      .lead{fill:none;stroke:#455a61;stroke-width:1.6;stroke-linejoin:round}
+    </style>
+    <marker id="waterArrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 6 3 0 6" fill="#007b99"/>
+    </marker>
+    <marker id="forceArrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 6 3 0 6" fill="#b14d1b"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="660" fill="#faf7ef"/>
+  <path d="M757 38V619" stroke="#cbc7bd" stroke-width="1.5"/>
+  <text x="40" y="58" class="title">01　站在山墙一侧，看一榀梁架</text>
+  <text x="40" y="91" class="note">左为前檐，右为后檐。五个圆点代表沿屋脊方向延伸的檩。</text>
+  <g class="wood">
+    <rect x="137" y="344" width="26" height="132"/>
+    <rect x="617" y="344" width="26" height="132"/>
+    <rect x="126" y="320" width="528" height="24"/>
+    <rect x="260" y="279" width="20" height="41"/>
+    <rect x="500" y="279" width="20" height="41"/>
+    <rect x="250" y="260" width="280" height="19"/>
+    <rect x="381" y="200" width="18" height="60"/>
+  </g>
+  <g class="cut">
+    <circle cx="150" cy="308" r="12"/><circle cx="270" cy="248" r="12"/>
+    <circle cx="390" cy="188" r="12"/><circle cx="510" cy="248" r="12"/>
+    <circle cx="630" cy="308" r="12"/>
+  </g>
+  <g stroke-linejoin="round" fill="none">
+    <path d="M78 325 390 169 702 325" stroke="#874e30" stroke-width="10"/>
+    <path d="M78 316.6 390 160.6 702 316.6" stroke="#dbac69" stroke-width="5"/>
+    <path d="M78 309.4 390 153.4 702 309.4" stroke="#aaa596" stroke-width="8"/>
+    <path d="M67 307 390 145.5 713 307" stroke="#3a5261" stroke-width="9"/>
+    <path d="M371 152Q390 112 409 152Z" stroke="#223b4a" stroke-width="4" fill="#527285"/>
+    <path d="M321 157 136 249" stroke="#007b99" stroke-width="3" marker-end="url(#waterArrow)"/>
+    <path d="M459 157 644 249" stroke="#007b99" stroke-width="3" marker-end="url(#waterArrow)"/>
+  </g>
+  <text x="100" y="201" class="water">雨水向檐外流</text>
+  <path d="M82 504H702V527H82Z" fill="#c1b09a" stroke="#8e7f71"/>
+  <g fill="#889599" stroke="#506270" stroke-width="1.5">
+    <path d="M130 476H170L174 491H179V504H121V491H126Z"/>
+    <path d="M610 476H650L654 491H659V504H601V491H606Z"/>
+  </g>
+  <g stroke="#b14d1b" stroke-width="3" marker-end="url(#forceArrow)">
+    <path d="M297 286V315"/><path d="M483 286V315"/>
+    <path d="M184 355V462"/><path d="M596 355V462"/>
+  </g>
+  <text x="432" y="228">脊檩</text>
+  <path class="lead" d="M390 188 412 221H424"/>
+  <text x="317" y="239">短柱</text>
+  <path class="lead" d="M356 233H385"/>
+  <text x="347" y="306">上层梁</text>
+  <path class="lead" d="M373 287V271"/>
+  <text x="374" y="381">大梁</text>
+  <path class="lead" d="M390 360V333"/>
+  <text x="225" y="423" class="key">屋面重量沿梁架、柱传到柱础</text>
+  <text x="51" y="408">檐柱</text>
+  <path class="lead" d="M92 402H149"/>
+  <text x="51" y="487">柱础</text>
+  <path class="lead" d="M92 481H144"/>
+  <text x="542" y="292">檐檩</text>
+  <path class="lead" d="M583 287H599L630 308"/>
+  <text x="40" y="572" class="key">按侧面剖图搭好一榀，再沿面宽复制到下一条柱轴线。</text>
+  <text x="40" y="604" class="note">相邻开间共用中间那榀。檩连各榀，椽沿两面坡铺到檐口。</text>
+  <text x="791" y="58" class="title">02　从檐下看瓦头</text>
+  <text x="791" y="91" class="note">沿一条瓦垄向上看。下图放大了断面。</text>
+  <path d="M801 213Q846 294 891 213Q936 294 981 213Q1026 294 1071 213Q1104 274 1137 235V292H801Z" fill="#c1b9a7"/>
+  <path d="M801 213Q846 294 891 213M891 213Q936 294 981 213M981 213Q1026 294 1071 213M1071 213Q1104 274 1137 235" stroke-width="10" stroke="#607887" fill="none"/>
+  <path d="M860 247Q891 139 922 247M950 247Q981 139 1012 247M1040 247Q1071 139 1102 247" stroke-width="10" stroke="#263c4b" fill="none"/>
+  <path class="lead" d="M892 168V144H851"/>
+  <text x="791" y="149">筒瓦</text>
+  <path class="lead" d="M1037 250V144H1062"/>
+  <text x="1067" y="149">板瓦</text>
+  <circle cx="936" cy="228" r="6" fill="#007b99"/><circle cx="1026" cy="228" r="6" fill="#007b99"/>
+  <rect x="801" y="292" width="336" height="14" fill="#dbac69"/>
+  <g class="wood"><rect x="831" y="306" width="30" height="35"/><rect x="1011" y="306" width="30" height="35"/></g>
+  <text x="791" y="385" class="water">蓝点标出水走的凹槽</text>
+  <text x="791" y="420">凸垄盖住左右两排板瓦的接缝。</text>
+  <text x="791" y="450">凸垄末端配圆头，凹槽末端留出水口。</text>
+  <text x="791" y="496" class="key">从瓦面往下拆</text>
+  <text x="791" y="527">瓦 → 灰背等铺垫层 → 望板 → 椽</text>
+  <text x="791" y="572" class="note">本文绘制的游戏建模示意，未按比例。</text>
+  <text x="791" y="603" class="note">省略了榫卯、压边及层间固定件。</text>
+</svg>
