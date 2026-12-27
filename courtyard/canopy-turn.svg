@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="610" viewBox="0 0 1060 610" role="img" aria-labelledby="tit des"><title id="tit">换个方向看叶片</title><desc id="des">同一株树每隔四十五度投影一次，比较修改前后叶片覆盖率。</desc><rect width="100%" height="100%" fill="#f3f1e7"/><g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+<text x="44" y="55" text-anchor="start" fill="#243f3d" font-size="34" font-weight="700">转过树冠，叶片还看得见吗？</text>
+<text x="44" y="97" text-anchor="start" fill="#243f3d" font-size="21" font-weight="400">正交投影  ·  地面至梢顶 300 px  ·  透明度大于 0.30  ·  只计带遮罩的面</text>
+<rect x="45" y="133" width="22" height="18" fill="#be7045"/>
+<text x="81" y="150" text-anchor="start" fill="#243f3d" font-size="19" font-weight="400">调整前</text>
+<rect x="187" y="133" width="22" height="18" fill="#39766c"/>
+<text x="222" y="150" text-anchor="start" fill="#243f3d" font-size="19" font-weight="400">调整后</text>
+<text x="45" y="205" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">山杨  D → G</text>
+<path d="M89,485.0 L493,485.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="80" y="491.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">0%</text>
+<path d="M89,413.0 L493,413.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="80" y="419.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">20%</text>
+<path d="M89,341.0 L493,341.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="80" y="347.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">40%</text>
+<path d="M89,269.0 L493,269.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="80" y="275.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">60%</text>
+<rect x="110" y="400.76" width="32" height="84.24" fill="#be7045"/>
+<text x="126" y="392.76" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">23.4</text>
+<text x="144" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">0°</text>
+<rect x="210" y="395.36" width="32" height="89.64" fill="#be7045"/>
+<text x="226" y="387.36" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">24.9</text>
+<text x="244" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">45°</text>
+<rect x="310" y="384.56" width="32" height="100.44" fill="#be7045"/>
+<text x="326" y="376.56" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">27.9</text>
+<text x="344" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">90°</text>
+<rect x="410" y="394.64" width="32" height="90.36000000000001" fill="#be7045"/>
+<text x="426" y="386.64" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">25.1</text>
+<text x="444" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">135°</text>
+<rect x="146" y="323.72" width="32" height="161.28" fill="#39766c"/>
+<text x="162" y="315.72" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">44.8</text>
+<rect x="246" y="330.2" width="32" height="154.8" fill="#39766c"/>
+<text x="262" y="322.2" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">43</text>
+<rect x="346" y="326.96000000000004" width="32" height="158.04" fill="#39766c"/>
+<text x="362" y="318.96000000000004" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">43.9</text>
+<rect x="446" y="331.28" width="32" height="153.72000000000003" fill="#39766c"/>
+<text x="462" y="323.28" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">42.7</text>
+<text x="50" y="565" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">保持 6,538 面，改变叶簇转向与方差。</text>
+<text x="557" y="205" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">窄冠杨  B → E</text>
+<path d="M601,485.0 L1005,485.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="592" y="491.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">0%</text>
+<path d="M601,413.0 L1005,413.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="592" y="419.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">20%</text>
+<path d="M601,341.0 L1005,341.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="592" y="347.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">40%</text>
+<path d="M601,269.0 L1005,269.0" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<text x="592" y="275.0" text-anchor="end" fill="#243f3d" font-size="16" font-weight="400">60%</text>
+<rect x="622" y="444.32" width="32" height="40.68000000000001" fill="#be7045"/>
+<text x="638" y="436.32" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">11.3</text>
+<text x="656" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">0°</text>
+<rect x="722" y="449.72" width="32" height="35.28" fill="#be7045"/>
+<text x="738" y="441.72" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">9.8</text>
+<text x="756" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">45°</text>
+<rect x="822" y="431.72" width="32" height="53.28" fill="#be7045"/>
+<text x="838" y="423.72" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">14.8</text>
+<text x="856" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">90°</text>
+<rect x="922" y="435.32" width="32" height="49.68000000000001" fill="#be7045"/>
+<text x="938" y="427.32" text-anchor="middle" fill="#be7045" font-size="15" font-weight="700">13.8</text>
+<text x="956" y="515" text-anchor="middle" fill="#243f3d" font-size="19" font-weight="400">135°</text>
+<rect x="658" y="261.79999999999995" width="32" height="223.20000000000002" fill="#39766c"/>
+<text x="674" y="253.79999999999998" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">62</text>
+<rect x="758" y="265.76" width="32" height="219.24" fill="#39766c"/>
+<text x="774" y="257.76" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">60.9</text>
+<rect x="858" y="241.27999999999997" width="32" height="243.72000000000003" fill="#39766c"/>
+<text x="874" y="233.27999999999997" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">67.7</text>
+<rect x="958" y="271.52" width="32" height="213.48" fill="#39766c"/>
+<text x="974" y="263.52" text-anchor="middle" fill="#39766c" font-size="15" font-weight="700">59.3</text>
+<text x="562" y="565" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">两路平片换成三翼片，面数增加 2,272。</text>
+</g></svg>

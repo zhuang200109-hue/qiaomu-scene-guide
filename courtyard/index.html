@@ -1,0 +1,3177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#113934">
+<meta name="description" content="在 UE 第三人称模板里，从门外跑进一座晒秋小院。附 Blender 模块、Designer 母图、实跑视频与逐步排错练习。">
+<title>晒秋小院 · 乔木游戏笔记</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#1d302d;--teal:#123d39;--leaf:#21675a;--line:#d5d9cd;--flame:#a24224;--paper:#f9f8f2;--serif:'Songti SC','STSong','Source Han Serif SC','SimSun',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.82 'Microsoft YaHei','PingFang SC',sans-serif;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;padding:0}a{color:var(--leaf);text-underline-offset:.25em}a:hover{color:var(--flame)}:focus-visible{outline:3px solid #d28538;outline-offset:3px}::selection{background:#ffde9e;color:#132f30} [hidden]{display:none!important}
+.wrap{width:min(94%,1320px);margin:auto}.bar{position:sticky;z-index:8;top:0;background:#113934;color:#faf6dd}.bar .wrap,.tools,.id,.chapnav,.topline,.reads{display:flex;align-items:center;justify-content:space-between;gap:14px}.bar .wrap{height:61px}.bar a,.bar button{color:inherit;text-decoration:none}.id{font-weight:bold;letter-spacing:2px}.id svg{width:34px}.bar a:hover,.bar button:hover{color:#f5bc7b}.bar .meta{font-weight:400;border-left:1px solid #668783;padding-left:17px;color:#d0dfcf}.tools{font-size:14px}.tools a{border:1px solid #6b968b;padding:2px 11px}.tools .progress{font-family:var(--mono);letter-spacing:1px}.meter{height:2px}.meter div{height:2px;background:#ffb361}
+.cover{background:#132f2e;color:#e4e6d9}.splash{display:grid;grid-template-columns:31% 1fr;min-height:500px;align-items:center;padding:32px 0 34px;gap:3.6%}.intro{padding-left:3%}
+.kicker,.sub,.num{font:600 13px/1.6 var(--mono);letter-spacing:2px;color:var(--flame)}.intro .kicker{color:#e8bc83;letter-spacing:3.5px}
+h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,68px)/1.4 var(--serif);letter-spacing:.08em;margin:15px 0 4px;color:#fff9e7}.intro h2{font-size:clamp(17px,1.42vw,21px);font-weight:500;letter-spacing:.12em;margin:0 0 21px;color:#ffdfa9}.intro p{font-size:16px;line-height:1.95;margin:15px 0 23px;color:#d9e3da}.read,.go,.dl{display:inline-flex;align-items:center;text-decoration:none;font-weight:bold;background:#e8b474;color:#183d39;border:0;padding:9px 22px;gap:20px}.read:hover{background:#ffcd8b;color:#142c2a}.intro .secondary{color:#f2dfb6;font-size:15px;display:inline-block;margin:13px 10px 0 21px}.intro small{font-size:12px;line-height:1.85;display:block;margin-top:27px;color:#b5cbc1;letter-spacing:.04em}
+.herofig{margin:0;padding-right:2%}.mainpic{position:relative;overflow:hidden;background:#1a2c28;isolation:isolate;aspect-ratio:2432/1642}.mainpic img,.leadin{width:100%;height:100%;object-fit:cover;display:block}.mainpic img{cursor:zoom-in}.tag{position:absolute;background:#fff2cf;color:#203e37;border:2px solid #fff9dd;border-radius:50%;width:30px;height:30px;font:700 15px var(--mono);box-shadow:0 1px 5px #0005,0 0 0 7px #fffae849;transform:translate(-50%,-50%)}.tag.chosen,.tag:hover{background:#a04425;color:white}.caption{font-size:14px;min-height:45px;padding:10px 0 0;color:#e5e0c6}.caption a{color:#ffca8b;font-weight:bold}.caption b{margin-right:12px;color:#ffcc91}.figbtn{position:absolute;bottom:12px;right:13px;font-size:13px;color:white;background:#102625d9;padding:5px 12px}.figbtn:hover{background:#943e24}
+.tour{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(34px,5vw,81px);align-items:start}.rail{position:sticky;top:65px;max-height:calc(100vh - 70px);overflow:auto;scrollbar-width:thin;padding:30px 12px 30px 4px}.rail .topline{padding-bottom:10px;border-bottom:1px solid var(--line);font-size:15px;font-weight:bold}.rail input{font-size:14px;padding:6px 9px;width:100%;border:1px solid #c0cdbf;background:#fffdfa;margin-bottom:12px}.rail h4{font-size:13px;letter-spacing:.16em;margin:21px 0 7px;color:var(--flame)}.rail a{font-size:14px;font-weight:600;display:flex;align-items:center;text-decoration:none;color:#354b47;padding:7px 7px;border-bottom:1px solid var(--line);line-height:1.55}.rail i,.rail em{font:normal 13px var(--mono);color:#68817a}.rail i{width:32px;flex-shrink:0}.rail em{margin-left:auto}.rail a[aria-current],.rail a:hover{color:#105441;background:#dfeadf}.rail a.done em{color:#107452;font-weight:bold}.rail button{font-size:12px;color:#6b6b5c;text-decoration:underline;text-underline-offset:.28em}
+#book{padding:42px 0 77px;max-width:911px;width:100%;min-width:0}section{scroll-margin:80px}h2{font-size:clamp(26px,3vw,39px);margin:7px 0 14px;font-family:var(--serif);color:var(--teal)}.deck{padding:0 0 16px;border-bottom:2px solid var(--teal);margin:0 0 20px;font-size:15px;color:#425853}.text{font-size:17px;line-height:1.9}.text p{margin:15px 0}.text h3{margin:34px 0 12px;padding:23px 0 0;font-size:23px;color:var(--teal);border-top:1px solid var(--line);scroll-margin:80px}.text h4{font-size:19px;color:#2c6356;margin:26px 0 9px}.text ol,.text ul{margin:15px 0;padding-left:1.6em}.text li{margin:0 0 12px;padding-left:.3em}.text li::marker{font-weight:600;color:var(--flame)}.text strong{color:#133d39}.text img{max-width:100%;height:auto;max-height:690px;cursor:zoom-in;display:block;margin:17px auto 6px;object-fit:contain}.text .explain{display:block;color:#54685e;text-align:center;line-height:1.65;font-size:14px;margin-bottom:26px}.text td img{margin:5px auto;max-height:280px}.text code{background:#e8eee6;font:90%/1.7 var(--mono);padding:.16em .29em;white-space:break-spaces;color:#104338}.text pre{background:#142f30;color:#f6e5bb;overflow-x:auto;font-size:14px;padding:15px 21px}.text pre code{white-space:pre;color:inherit;background:transparent}.text blockquote,.insight{margin:24px 0;border-left:3px solid #bf7341;background:#f1eddf;padding:11px 22px;font-size:16px}.text blockquote p{margin:4px 0}.overflow{overflow:auto;margin:20px 0 26px}.text table{width:100%;border-spacing:0;border-collapse:collapse;font:15px/1.68 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}.text th,.text td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.text th{color:#f6f7ed;background:#204b44}.text th code{color:inherit;background:none}.text tr:nth-child(even) td{background:#eef1e8}.text td{min-width:80px}.text td:first-child{min-width:116px}.text video{width:100%;display:block;background:#0e2021}.text small{font-size:14px}.text hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.chapnav{margin:19px 0;font-size:14px}.go{background:#1b544a;color:white;font-size:15px;padding:9px 15px}.go:hover{background:var(--flame);color:white}.ck{margin:38px 0 0;padding:16px;background:#e4ece1;color:#22473d;display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15px;line-height:1.6}.ck input{flex:none;width:19px;height:19px;accent-color:var(--teal)}.ck:has(:checked){background:#cfe7d2}.chapnav a:not(.go){color:#324e42}.compare{background:#163636;color:#f9edd8;padding:10px;margin:12px 0 30px}.stage{position:relative;aspect-ratio:2432/1642;overflow:hidden}.stage img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;cursor:default}.stage .mask{clip-path:inset(0 46% 0 0)}.stage span{position:absolute;height:100%;left:54%;width:2px;background:white;pointer-events:none}.compare label{display:flex;gap:13px;align-items:center;font-size:14px;padding:10px}.compare input{flex:1;min-width:0;accent-color:#edb473}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 31px}.downloads a{font-size:15px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:15px;background:#e6eee6;line-height:1.65;font-weight:bold;gap:10px}.downloads small{font-size:12px;display:block;font-weight:400;color:#456159}.downloads a:hover{background:#f1e6d4}.downloadmark{font-size:24px}.pop{background:#112e2b;color:white;max-width:97vw;max-height:96vh;overflow:auto;border:0;padding:12px}.pop::backdrop{background:#071716e9}.pop .topline{font-size:14px;padding:0 5px 9px}.pop img{cursor:zoom-in;display:block;max-height:80vh;max-width:92vw;min-width:min(760px,88vw);object-fit:contain;margin:auto}.pop .large img{max-height:none;max-width:none;min-width:1400px;cursor:zoom-out}.fullpic{max-width:93vw;max-height:81vh;overflow:auto}.pop button{white-space:nowrap;padding:1px 10px;border:1px solid #89aba0}.pop button:hover{color:#ffbd7d}.tophide{display:none}.nohit{font-size:14px}.foot{padding:24px 0;border-top:1px solid var(--line);font-size:13px;color:#577066}#head{scroll-margin-top:68px}
+@media(min-width:1450px){.herofig{max-width:846px}.splash{grid-template-columns:32% auto}}
+@media(max-width:980px){.intro p{font-size:15px}.intro small{display:none}.intro h2{font-size:16px}.intro .secondary{display:block;margin:15px 0}.tour{grid-template-columns:211px minmax(0,1fr);gap:28px}.splash{min-height:420px;grid-template-columns:33% 1fr}.wrap{width:94%}.rail a{font-size:13px}.text{font-size:16px}.rail i{width:26px}}
+@media(max-width:760px){.tour,.splash{display:block}.wrap{width:92%}.bar .meta,.bar .back{display:none}.id{font-size:14px;letter-spacing:1px;gap:8px}.id svg{width:27px}.tools{gap:9px;font-size:13px}.tools a{padding:3px 7px}.bar .wrap{height:52px}.splash{padding:25px 0 22px}.intro .kicker{font-size:11px}.intro h2{font-size:16px;margin-bottom:11px}.intro{padding:0}.intro p{font-size:15px;line-height:1.73;margin:8px 0 14px}.intro small{display:none}.read{font-size:14px;padding:7px 15px}.intro .secondary{display:inline-block;margin:8px 15px;font-size:14px}.herofig{padding:0;margin-top:16px}.caption{font-size:13px;min-height:54px}.tag{width:25px;height:25px;font-size:13px;box-shadow:0 0 0 4px #fffae844}.figbtn{font-size:12px;padding:4px 8px;bottom:6px;right:6px}h1{margin-top:5px;font-size:40px}.rail{position:static;max-height:none;display:none;padding:17px 0;scroll-margin-top:54px}.rail.active{display:block}.tophide{display:block}.rail a{font-size:15px;padding:9px 0}.rail h4{margin-top:16px}.rail input{font-size:16px}.rail i{width:34px}#book{padding:25px 0 44px}h2{font-size:26px}.text h3{font-size:20px;margin-top:27px;padding-top:18px}.text h4{font-size:17px}.text table{font-size:14px}.text th,.text td{padding:9px}.text li{padding-left:0}.text ol,.text ul{padding-left:1.45em}.text blockquote{margin:21px 0;padding:10px 14px;font-size:15px}.downloads{grid-template-columns:1fr}.pop .topline{font-size:12px}.chapnav{flex-wrap:wrap}.text img{max-height:none}.compare label{padding:7px 0 0}.chapnav .go{font-size:14px}section{scroll-margin-top:68px}.foot{font-size:12px}}
+@media print{.rail,.bar,.intro a,.tag,.figbtn,.ck,.chapnav,.downloads,.compare,.foot,.pop,.tools,video{display:none!important}.tour,.splash,section[hidden],.cover{display:block!important;background:white}body,.text,.intro p,.intro h2,h1{font-size:11pt;color:#111;background:white}section{break-before:page}.text img{max-height:125mm}.text table{font-size:9pt}.text tr,h3{break-inside:avoid}.text h3,h2{break-after:avoid}.text pre{white-space:pre-wrap}.text pre code{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="id" href="#head" title="回到院子全景">
+<svg viewBox="0 0 42 39" fill="none" stroke="#f1c280" stroke-width="1.8" aria-hidden="true"><path d="M1 7Q9 11 21 3Q33 11 41 7M4 13Q13 14 21 8Q28 14 38 13M7 16V35M35 16V35M4 35H38M14 17V35M28 17V35M14 19H28M21 19V35"/></svg>乔木游戏笔记<span class="meta">写实小场景制作手册</span></a>
+<div class="tools"><a class="back" href="../index.html">回手册</a><button type="button" class="tophide" id="contents">目录</button><span class="progress"></span><a href="#files">练习文件</a></div></div><div class="meter"><div></div></div></header>
+<div id="head" class="cover"><div class="splash wrap">
+<div class="intro"><div class="kicker">环境美术实战　/　01</div><h1>晒秋小院</h1><h2>从一榀木架到一座可走的院子</h2>
+<p>从门外出发，穿过晒匾与谷堆，进屋再回头。亲手搭一开间，做出雨后灰瓦，再让角色替你找出镜头里的破绽。</p>
+<a class="read" href="#start">开始跟练 <span>→</span></a><a class="secondary" href="#walk">看角色实跑 ↗</a>
+<small>UE 5.9　·　Blender 4.5　·　Designer 15.1<br>SpeedTree 10.2　 /　图文、实录与练习源文件</small></div>
+<figure class="herofig"><div class="mainpic"><img src="reference.jpg" alt="UE 实景，从门楼斜上方俯瞰晒场与三开间正房" fetchpriority="high">
+<button class="tag chosen" style="left:55%;top:66%" data-tip="入口木门|检查门柱、横杆和绳扣，也要给跟随镜头留路。|notes" aria-label="入口木门">1</button>
+<button class="tag" style="left:66%;top:29%" data-tip="灰瓦屋面|每段铺八垄，屋面坡长决定 UV 的纵向尺度。|designer" aria-label="灰瓦屋面">2</button>
+<button class="tag" style="left:51%;top:49%" data-tip="檐下木构|沿柱、梁、檩、椽向上找支点，检查窗和门的净空。|frame" aria-label="檐下木构">3</button>
+<button class="tag" style="left:31%;top:75%" data-tip="晒架和竹匾|圆匾要落在架条上，俯视时记得量三脚架的外脚。|props" aria-label="晒架和竹匾">4</button>
+<button class="tag" style="left:58%;top:84%" data-tip="地面控制图|给撒粮、暗斑、踩踏和草边分配独立通道。|ground" aria-label="地面控制图">5</button>
+<button class="tag" style="left:17%;top:23%" data-tip="山杨树冠|转一圈查叶片正反面，再把树冠移到棚顶以外。|trees" aria-label="山杨树冠">6</button>
+<button type="button" class="figbtn" id="marks">隐藏标注</button></div><figcaption class="caption" aria-live="polite"></figcaption></figure>
+</div></div>
+<div class="tour wrap"><aside class="rail" id="rail"><div class="topline">课程目录<button id="clear" type="button">清空进度</button></div>
+<input type="search" aria-label="搜索章节" placeholder="查找节点、台阶、瓦口…" id="search">
+<nav><div class="group"><h4>一　尺度和白盒</h4>
+<a href="#start"><i>01</i>入门 · 搭第一段路<em></em></a>
+<a href="#notes"><i>02</i>对照图 · 找门和柱<em></em></a>
+<a href="#frame"><i>03</i>木构 · 力从哪里传<em></em></a>
+</div>
+<div class="group"><h4>二　建模和组装</h4>
+<a href="#bay"><i>04</i>手搭一开间<em></em></a>
+<a href="#kit"><i>05</i>拆出一个可用模块<em></em></a>
+<a href="#seam"><i>06</i>排错 · 山墙透天<em></em></a>
+<a href="#props"><i>07</i>晒匾、绑绳和吊盘<em></em></a>
+<a href="#aisle"><i>08</i>排错 · 让开通道<em></em></a>
+</div>
+<div class="group"><h4>三　材质和地表</h4>
+<a href="#designer"><i>09</i>SD · 瓦、木、泥<em></em></a>
+<a href="#weather"><i>10</i>UE · 距离与积污<em></em></a>
+<a href="#ground"><i>11</i>UE · 画一张控制图<em></em></a>
+</div>
+<div class="group"><h4>四　植被、布光和实跑</h4>
+<a href="#trees"><i>12</i>SpeedTree · 生成树<em></em></a>
+<a href="#fab"><i>13</i>Fab · 草和碎石入院<em></em></a>
+<a href="#light"><i>14</i>UE · 从院外调到屋里<em></em></a>
+<a href="#walk"><i>15</i>实跑录像与验收<em></em></a>
+</div>
+<div class="group"><h4>五　练习库与复核</h4>
+<a href="#files"><i>16</i>文件与模块清单<em></em></a>
+<a href="#reference"><i>17</i>材质取样依据<em></em></a>
+<a href="#proof"><i>18</i>SD 参数复编记录<em></em></a>
+<a href="#version"><i>19</i>前后两版参数对照<em></em></a>
+<a href="#plantqa"><i>20</i>植被导出检查<em></em></a>
+</div></nav><div class="nohit" hidden>没有包含这个词的章节，试试“胶囊”或“瓦”。</div>
+</aside>
+<main id="book"><section id="start" ><div class="sub">跟练 / 01　UE 第三人称模板</div><h2>第一次按下播放键</h2><div class="deck">一　尺度和白盒　·　入门 · 搭第一段路</div><div class="text"><p>跟着做出一条可以实跑的路线。院门外有一段木板，推开着的两扇门把视线引向正房。走进院子，左手是晒架，右手是吊盘，尽头有两级浅台阶。走到屋里，松开前进键，回头看院门。</p>
+<p><img alt="同一处门楼在角色视角中的样子" src="run-gate.jpg" loading="lazy"><span class="explain">同一处门楼在角色视角中的样子</span></p>
+<div class="compare"><div class="stage"><img src="reference.jpg" alt="完成关卡"><img class="mask" src="white.jpg" alt="白盒初稿"><span></span></div><label>白盒<input aria-label="拖动比较白盒和实景" type="range" min="0" max="100" value="44">成品</label></div><h3>先决定从哪里开始</h3>
+<ul>
+<li><strong>只装了 UE</strong>　从下一段做起。先用立方体做门和台阶，再用<a href="Kit_Starter.zip" download="">一开间练习包</a>替换白盒。可以用 <a href="HC_Textures_1K.zip" download="">1K 练习贴图</a>练接材质，不需要先装 Designer。</li>
+<li><strong>想自己建模</strong>　做完白盒先看柱梁剖面，再跟着<a href="#bay">手搭一开间</a>。保留这份练习，与<a href="HarvestCourtyard.blend" download="">整院 Blender 文件</a>对照。</li>
+<li><strong>已经有本例的本机工程</strong>　打开 <code>HarvestCourtyard.uproject</code>，等首次着色器编译完成。内容抽屉里打开 <code>Content / Harvest / Maps / L_HarvestCourtyard</code>。<code>L_Study01</code> 是早期白盒。公开练习包只提供本例自制的材料，第三人称角色来自自己的 UE 模板，树库与 Fab 请用自己能使用的资源。</li>
+</ul>
+<h3>建一张可走的空图</h3>
+<ol>
+<li>启动 Unreal Engine，打开 <strong>Games → Third Person → Blueprint</strong>，选基础模板。给新项目起一个简短的英文名，例如 <code>MyDryingYard</code>。这里用 UE 5.9 的蓝图模板。其他版本的文件夹和菜单标签可能不同。</li>
+<li>进入模板地图，按顶部绿色三角形旁的小箭头。选择 <strong>Selected Viewport</strong>，出生点选择 <strong>Default Player Start</strong>。按播放，单击视口，按 W 确认能走，按 Esc 结束。若刚才在用 Simulate，请切回 Play。先做这一步，可以尽早排除输入问题。</li>
+<li>按 Ctrl+空格打开内容抽屉。在 Content 下单击右键，新建 <code>Harvest</code>，再建 <code>Maps</code>、<code>Kit</code>、<code>Materials</code>、<code>Textures</code>、<code>Foliage</code>。新建关卡 <strong>File → New Level → Basic</strong>，用 Ctrl+Shift+S 另存为 <code>Harvest/Maps/L_Blockout</code>。不要覆盖模板地图。</li>
+<li>保留 Basic 的太阳和天空。先选中自带的地面，确认同一层只有一张地面，再换成一个立方体。可在 <strong>Window → Place Actors → Shapes</strong> 找到 Cube。所有数值在右侧 <strong>Details → Transform</strong> 输入。每行 X、Y、Z 分开填。标准立方体边长 100 cm，Scale 填 2 就得到 200 cm。若锁形按钮已锁住比例，先解锁。</li>
+<li>在 Place Actors 中搜索 Player Start，拖进图里。把位置设成 (−340, 0, 96)，旋转归零。看到 BADsize 时，先把出生点抬高几厘米、检查胶囊和地面。场景仅留一个出生点。在 <strong>Window → World Settings → GameMode Override</strong> 选择模板的 <code>BP_ThirdPersonGameMode</code>。找不到时回到模板关卡查实际游戏模式。</li>
+<li>跟表摆方块。表中位置都是物体中心。可以选中一个方块按 Ctrl+W 再改数值。带 ± 的一行需要正、负各放一次。给每件东西按 F2 起名，之后才能在 Outliner 中按名字找回。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>方块</th>
+<th>Location · 厘米</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平地</td>
+<td>600, 0, −10</td>
+<td>32, 24, 0.20</td>
+</tr>
+<tr>
+<td>院门立柱</td>
+<td>0, ±126, 170</td>
+<td>0.25, 0.25, 3.40</td>
+</tr>
+<tr>
+<td>门上横木</td>
+<td>−19, 0, 297</td>
+<td>0.17, 3.52, 0.17</td>
+</tr>
+<tr>
+<td>左侧棚的体块</td>
+<td>540, −651, 127</td>
+<td>6.8, 3.1, 2.54</td>
+</tr>
+<tr>
+<td>右侧棚的体块</td>
+<td>540, 800, 127</td>
+<td>6.8, 3.1, 2.54</td>
+</tr>
+<tr>
+<td>左、右晒架代用块</td>
+<td>840, −146, 41 和 840, 291, 41</td>
+<td>2.10, 0.92, 0.82</td>
+</tr>
+<tr>
+<td>正房室内地台</td>
+<td>1450, 57, 9</td>
+<td>6.8, 9.9, 0.18</td>
+</tr>
+<tr>
+<td>第一级踏步</td>
+<td>1018, 57, 4.5</td>
+<td>0.60, 2.50, 0.09</td>
+</tr>
+<tr>
+<td>第二级踏步</td>
+<td>1079, 57, 9</td>
+<td>0.62, 2.50, 0.18</td>
+</tr>
+<tr>
+<td>左、右前墙代用块</td>
+<td>1120, −223, 150 和 1120, 337, 150</td>
+<td>0.20, 4.30, 3.0</td>
+</tr>
+<tr>
+<td>过梁代用块</td>
+<td>1120, 57, 268</td>
+<td>0.20, 1.30, 0.64</td>
+</tr>
+<tr>
+<td>后墙代用块</td>
+<td>1780, 57, 150</td>
+<td>0.20, 9.90, 3.0</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p>快速练习的方块省略了窗格、柱础和斗口。立方体的枢轴在中心，正式模块有些在柱脚或接缝。替换模型后沿用相同数字，常常会得到半根埋进土里的柱子。</p>
+</blockquote>
+<ol start="7">
+<li>点击视口左上角的 Perspective，切到 Top。两块前墙之间应该空出 130 厘米。回到透视视图，选中出生点按 F，右键加 WASD 调整视角。这是在移动编辑器相机。要移动角色，需要按下播放。</li>
+<li>从门外按 W，过最后一张晒架后轻点 D，朝右错开半米进入正房。屋里按住鼠标转身，看清院门再返回。若镜头突然贴背，先看有无横梁或看不见的碰撞盒。若走进屋就掉下去，打开碰撞显示，查地台是否真的阻挡 Pawn。</li>
+</ol>
+<p><img alt="门外、院心、屋内在平面上的关系" src="route.svg" loading="lazy"><span class="explain">门外、院心、屋内在平面上的关系</span></p>
+<h3>在完整工程里找到画面</h3>
+<p>在 Outliner 搜索 <code>HC_Reference</code>，对相机按右键选 <strong>Pilot</strong>。这时移动编辑器相机会一起移动相机，先观察，随后点左上角停止驾驶。按 G 隐藏编辑器小图标。视口宽高和参考不一致时两边会多出或裁掉一部分。院门眼高对应 <code>HC_Arrival</code>，院心为 <code>HC_Court</code>，仰看屋檐用 <code>HC_Under</code>，站在堂内回望用 <code>HC_Shop</code>。</p>
+<p>把练习图另存为 <code>L_Layout</code>。新阶段只在副本上改，材质实例也先复制。复制地图时，两张图仍然会引用同一个静态网格和同一份材质。</p></div>
+<label class="ck"><input type="checkbox" value="start"><span><strong>完成这一步</strong>　完成门外到门内的往返，能解释立方体中心与柱脚枢轴的区别。</span></label>
+<div class="chapnav"><a href="#head">← 全景</a><a class="go" href="#notes">对照图 · 找门和柱 →</a></div></section>
+<section id="notes" hidden><div class="sub">跟练 / 02　镜头、白盒和复用</div><h2>晒秋小院 · 制作笔记</h2><div class="deck">一　尺度和白盒　·　对照图 · 找门和柱</div><div class="text"><p>跟练目标很具体。从篱笆外起跑，穿过木门，经过两边的竹匾，抵达正房门槛，再回头看一眼。屋檐背面、晒架底和门杆接头都是玩家会看到的地方。</p>
+<h3>01　先在图上找落脚点</h3>
+<p>原图为横幅，2433 × 1642。只把同一深度的尺寸互相比较。门楼夹着两块远处的格扇，门楼柱距在图上约 518 像素，正房三间加起来约 960 像素。如果直接按两者的像素比建模，门会接近半栋房子宽。</p>
+<ol>
+<li>画一条穿过院门中心的地面线，沿线朝正房为 UE 的 +X，向右为 +Y，向上为 +Z。先落院门脚，再落正房前排柱。切换顶视图，在两者之间留出没有障碍的长条。</li>
+<li>给人物找标尺。打开第三人称角色蓝图，点左上角的 Capsule Component。在细节里查 Capsule Radius、Capsule Half Height。此案例读到 35 和 90 厘米。半高乘二是 180，别把 90 当作全高。选中 Character Movement 查看 Max Step Height，本工程为 45 厘米。把实际台阶做得更矮，给脚底和镜头都留余量。</li>
+<li>初定三开间，每间轴距 330 厘米。把院门两柱中心放在 Y = ±126。正房前柱排放在 X = 1110，房子中心向右偏 57。近门与远门轻微错开。想复查透视，可以从相机位置 (−957, 61, 644)、俯角 13°、偏航 −7.4°、水平视野 60.34° 起步。将画幅锁为 2433∶1642。</li>
+<li>比较四个轮廓。门楼横杆在画面约 65% 高度，前檐在 43%，脊中在 21%，正房门槛在 59%。先移动相机，等近门对齐才改房屋深度。最后用没参加拟合的中间两根檐柱复核。</li>
+<li>图中前檐下看似暗缝，眼高一仰头会看见屋面背面。先解决遮挡和承托，再做瓦面。屋脊中间透空，墙体有真实窗洞和门洞。左边木棚顶有钉在接缝上的短压条，右边是灰瓦。晒架上的匾呈椭圆是透视造成的，网格应做圆。</li>
+</ol>
+<p>三开间宽度、院深、坡后轮廓和隐藏梁架是为游戏设定的可调值。单张图片不能给出真实的原作尺寸、材质网络与年代。</p>
+<h3>02　决定哪些可以重复</h3>
+<ul>
+<li>看 <a href="#frame">木构剖面及实物资料</a>。先摆一榀，再用第二榀试檩条长度。三间只需四榀。检查共同边界，避免两间各自复制一根柱。</li>
+<li>前景圆木、柱础、横杆、绳扣与瓦头影响外轮廓，优先保留体量。瓦行、木丝、浅划痕交给平铺贴图。重复木件依纹理方向展开，门柱和横梁都让纹理沿各自的长轴。</li>
+<li>把入口中间的吊盘移到一边。保留三条腿与下垂的分绳，玩家的通道需要避开最外侧的杆脚。俯视和人眼高度都要检查。</li>
+<li>以人物脚底为准，从门外、门内、檐前、回看四处取图。先沿中心线走，再贴着两侧走。用同一个角色、同一组输入检查地面、道具和跟随镜头。</li>
+</ul>
+<h3>03　白盒为什么拍成一片黑</h3>
+<p><img alt="白盒首轮" src="first.jpg" loading="lazy">
+<span class="explain">白盒首轮</span><img alt="保持机位，更改光线" src="white.jpg" loading="lazy"><span class="explain">保持机位，更改光线</span></p>
+<p>这是同一张 UE 白盒。首轮能看见天，但在檐下很难分清三个开间。先查相机是否跟着位置改变亮度，再看太阳方向和填充。</p>
+<ol>
+<li>选中 Post Process Volume，勾选 Infinite Extent (Unbound)。在 Exposure 中勾选 Min EV100、Max EV100 并填同一个数。若项目使用的是亮度版本，先核对项目中默认的自动曝光范围选项。这里的起点是 EV100 1.35。</li>
+<li>选中 Directional Light。练习中把 Pitch / Yaw 设为 −46° / −107°，强度 8.5 lux。把 Sky Light 设为 Movable，开启实时捕获，强度 2.6。把天空大气和高度雾各放一个。</li>
+<li>回到曝光，设成 −0.75。另加不投影、低镜面强度的冷色方向补光，强度 1.35 lux，关闭此灯的 Atmosphere Sun Light。它用来让檐下的形体显出来。挨个关闭补光、恢复原曝光，比较是哪项让门洞明暗发生变化。</li>
+<li>比较同一块区域。两张 1824 × 1232 图的窗位中位亮度为 1.9 和 76.6，门内为 1.1 和 49.4。数值是显示图灰度，取值范围 0–255。两轮之间光照和曝光一起调过，不能据此把差别归给某一盏灯。</li>
+</ol>
+<p><img alt="门外眼高" src="in.jpg" loading="lazy"><span class="explain">门外眼高</span></p>
+<h3>04　先查一榀，再查四榀</h3>
+<p><img alt="四榀梁架" src="bent.jpg" loading="lazy">
+<span class="explain">四榀梁架</span><img alt="沿柱网看椽檩" src="side.jpg" loading="lazy"><span class="explain">沿柱网看椽檩</span></p>
+<p>门口朝正房为 X 正向。前后柱轴放在 X=1110 与 1790，沿 Y 依次排在 −438、−108、222、552。柱础高 25。三段 330 的开间是轴线之间的距离，墙片用两根柱子之间的净宽。屋脊 X=1450，前檐 X=1020。前坡在水平方向上每走 100 升 69。</p>
+<p>椽底在前檐为 Z=295。前排柱正上方，椽底为 295 + 90 × 0.69 = 357.1。圆檩半径为 13，保持水平位置时，檩心标高为 357.1 − 13 × √(1+0.69²)，约 341.31。再减 13 得到梁顶。只把檩心下移一个半径，木头会咬进斜面里。</p>
+<p><img alt="仰看屋底" src="bottom.jpg" loading="lazy"><span class="explain">仰看屋底</span></p>
+<p>在 Blender 中选一根柱，按 Alt+D 做关联复制。从最左榀往右复制时沿 Y 输入 −3.30 m。这里 Blender 的 Y 与 UE 的 Y 方向相反。进入编辑模式试着改原柱顶端，检查副本有没有一起变。撤销这次试改。想做一根单独朽坏的柱，先将它的网格设成单用户。把檐口的收边和中段分开，一处缺瓦需要更换首排时，整片屋脊不应跟着变。</p>
+<p><img alt="外檐" src="join.jpg" loading="lazy">
+<span class="explain">外檐</span><img alt="正房" src="front.jpg" loading="lazy"><span class="explain">正房</span></p>
+<h3>05　把晒场让给人走</h3>
+<p><img alt="侧上方检查，从院门看到正房" src="plan.jpg" loading="lazy"><span class="explain">侧上方检查，从院门看到正房</span></p>
+<p>上图在 Blender 中隐去地形。点击<a href="#props">晒匾、绑绳和三脚架练习</a>查看制作过程。把中心线两侧各 75 厘米标成保留带。逐一查立架、木条、箩筐的底和吊盘支脚。几何检查一开始发现了 14 组非预期接触和室内 8 只浮匾，复查时按支承面的实际高度重新摆放。换成别的桌子后，重算桌高，别沿用这一版坐标。</p></div>
+<label class="ck"><input type="checkbox" value="notes"><span><strong>完成这一步</strong>　用同一机位复查门宽、檐高和脊线，再顺着路线从低处仰看一次。</span></label>
+<div class="chapnav"><a href="#start">← 入门 · 搭第一段路</a><a class="go" href="#frame">木构 · 力从哪里传 →</a></div></section>
+<section id="frame" hidden><div class="sub">跟练 / 03　实物资料与支承剖面</div><h2>从院门看正房，先把屋顶托住</h2><div class="deck">一　尺度和白盒　·　木构 · 力从哪里传</div><div class="text"><p>先做一个练习。暂时隐藏门窗、墙板、瓦片和摆设，看屋顶下面还剩什么。沿着屋脊任选一点，向下能依次找到支承它的木件、柱子、石础和地面吗？再把瓦片显示出来，想象一滴雨沿坡滚下，它能从檐外落下吗？用这两个问题检查白模，能在画贴图前发现大部分悬空和穿插。</p>
+<p>本章是根据一张图提出的游戏建模方案。以下尺寸是教学算例，实际值以工程为准。图中背面、屋内梁架、年代和地域均无法从单张正面图确定。示意图只讲构件关系，未作真实建筑承载计算。</p>
+<h3>1　沿着参考图选三处来读</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可以直接观察的形状</th>
+<th>怎样落实到模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正房屋面</td>
+<td>正脊端部抬起，中间有小饰件。左右各有一道粗脊顺坡向下，前檐接近平直，中段有浅色缺口状轮廓</td>
+<td>先做两坡屋顶。保留脊端抬高的轮廓，把中段浅色处解释为少量缺瓦、露出下层的修补区。屋内仰视时仍有连续遮盖</td>
+</tr>
+<tr>
+<td>正房门窗</td>
+<td>四根深色前柱分出左右窗间和中间门洞。左窗敞开，右窗密格，中门里还能看到较亮的地面</td>
+<td>先排三开间，左右窗下砌矮墙，中门留空。把门后能看到的地面、墙脚、背墙或后院补起来，最后装格扇和灯笼</td>
+</tr>
+<tr>
+<td>院门到晒场</td>
+<td>横木端头露出，交点深色缠绳。左棚板条顺坡，晒匾成列。画面里吊盘与横木重叠</td>
+<td>侧视图先把院门、三脚架和晒架分出前后。沿通道错开吊盘和粮堆，调整镜头让它们在画面中重新靠近</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>屋顶怎么选？</strong> 站到短边，也就是山墙一侧，看沿屋脊方向的檩木有没有伸到墙外。檩木挑出，两坡随之盖过山墙，可按<a href="https://www.dpm.org.cn/lemmas/244118.html" target="_blank" rel="noopener noreferrer">悬山顶</a>处理。屋顶端部与山墙齐平，可按<a href="https://www.dpm.org.cn/lemmas/241417.html" target="_blank" rel="noopener noreferrer">硬山式顶</a>处理。本例取前一种，给伸出的檩头加一道顺坡的博风板来遮护。两种构造的侧边差异可对照<a href="https://www.dpm.org.cn/Uploads/pdf/1600/T00012_00.pdf#page=1" target="_blank" rel="noopener noreferrer">故宫博物院屋顶图解，第 12 页</a>。前檐向院内挑出多远，单凭这一点无法区分两种屋顶。</p>
+<h3>2　先搭一榀，再沿面宽复制</h3>
+<p>面对正房，左右叫面宽，前后叫进深。沿进深切一刀，看到的一整组柱和梁架叫一榀。这里选用抬梁式的简化做法，方便中间留出敞开的门洞。想比较穿斗式如何用较密的柱直接承檩，可看<a href="https://jianzhushi.gdut.edu.cn/zgjzs/zggdjztz/xl.htm" target="_blank" rel="noopener noreferrer">广东工业大学《中国建筑史》木构架部分</a>和<a href="https://lhsr.sh.gov.cn/jnylwh/20211109/af7c050aa8744856b47790e4ad79a3cd.html" target="_blank" rel="noopener noreferrer">上海市绿化和市容管理局的构件图解</a>。</p>
+<p><img alt="自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。" src="timber-section.svg" loading="lazy"><span class="explain">自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。</span></p>
+<ol>
+<li><strong>定柱脚。</strong> 在台基顶面画前后两点，各放一块石础，再让木柱底面坐上石础的平顶。侧视能看到一小圈石肩，柱脚不会陷进地砖。柱础取平、传力和隔潮的实物例子见<a href="https://www.dpm.org.cn/Uploads/File/2023/02/15/u63ec3cb1a5b6d.pdf#page=8" target="_blank" rel="noopener noreferrer">《故宫博物院院刊》奉先殿柱顶测绘</a>。这处官式实例只用来读承接关系。</li>
+<li><strong>搭进深方向的梁。</strong> 先把大梁两端架在前后柱头上。按图在梁背立两根短柱，支起较短的上层梁。上层梁中央再托一根短柱。分别在大梁两端、上层梁两端和最上面的短柱顶标出五个檩位。把全套梁柱编成一组，轴心放在前柱轴线与台基顶面的交点。</li>
+<li><strong>复制梁架。</strong> 三开间要四榀。假设每间宽 300 cm，沿面宽放到 0、300、600、900 cm。相邻两间共享边界上的柱和梁。若把一整间连同左右两榀一起平移，接缝处会多出一榀，近看会闪烁。</li>
+<li><strong>把各榀连成房。</strong> 五道檩沿面宽贯通对应檩位，纵向接头落在梁架上。前后柱列各用枋联系。同一柱头有两根方向不同的木件时，先画出承托面和接榫位置，再决定哪一根连续、哪一根在柱侧收头。露在外面的两个完整木方不能占同一块空间。</li>
+<li><strong>顺坡铺椽。</strong> 从脊檩到中间檩再到檐檩，椽底依次坐到各檩上，并继续伸出檐檩。椽顶铺望板，板上留出灰背等铺垫层，再放瓦。近看檐底应能分辨椽头、板边和瓦口。可对照故宫博物院的<a href="https://www.dpm.org.cn/lemmas/240389.html" target="_blank" rel="noopener noreferrer">望板说明</a>和<a href="https://www.dpm.org.cn/Uploads/File/pdf/d7/62/a1/d762a1ac7876313b7af591799ab5e12d.pdf#page=1" target="_blank" rel="noopener noreferrer">苫背工艺剖面</a>。游戏里可以合并隐藏的夹层，保留外露厚度。</li>
+<li><strong>把门窗填进柱间。</strong> 左右窗框坐在窗下矮墙或槛木上，门扇轴靠门框，打开时不扫过立柱。让灯绳上端扣住檐下木件，下端接灯笼提梁。移走门窗后，整片屋顶仍有支承。</li>
+</ol>
+<p><strong>圆檩上容易留下一条暗缝。</strong> 在侧视剖面画出椽底线。若它与水平面的夹角为 α，半径为 r 的圆檩应当与这条线相切。沿椽底法线量，圆心到线的距离是 r。若只会竖直移动，保持水平坐标不变，在该处椽底正下方量 <code>r / cos(α)</code>。例如 r 为 8 cm、α 为 30°，要下移约 9.24 cm。若只下移 8 cm，椽底会切进圆檩。设有刻槽的节点应按槽底另算，不能给每个交点都套相切公式。</p>
+<h3>3　瓦纹能平铺，檐口要有厚度</h3>
+<p>先做一段能重复的屋面，再检查它的两头和下沿。凹面朝上的板瓦承水，凸起的筒瓦盖住相邻两列板瓦的缝。沿坡从檐口向上叠铺，让靠脊一片的下端压在靠檐一片的上端。凸垄末端可做圆形勾头，凹槽末端留向下的滴水唇。详见<a href="https://lhsr.sh.gov.cn/jnylwh/20230530/817095876e09454c8bed1a4e68b30e9f.html" target="_blank" rel="noopener noreferrer">上海市《传统建筑基础知识——上房揭瓦》</a>和<a href="https://www.ousn.edu.cn/info/1253/6790.htm" target="_blank" rel="noopener noreferrer">陕西开放大学对秦砖汉瓦博物馆瓦件的说明</a>。部分民居还会用正反板瓦相扣的<a href="https://lhsr.sh.gov.cn/jnylwh/20201013/438fa5d6a412424aa6776554d069db98.html" target="_blank" rel="noopener noreferrer">合瓦做法</a>。本例用筒板瓦解释参考图里连续突出的亮垄，避免凭颜色给房屋断代。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th>操作</th>
+<th>检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中部坡面</td>
+<td>让 UV 的 U 沿檐，V 沿坡。用可平铺材质表现瓦片搭接、色差、细裂和光泽。前后坡分别把水流方向对向各自檐口</td>
+<td>用箭头代替材质试贴一次。从屋脊走到前檐和后檐，箭头都应往下</td>
+</tr>
+<tr>
+<td>第一排和檐底</td>
+<td>用短段实体给出拱顶、瓦唇和端头。把端头中心锁到材质凸垄的中心</td>
+<td>例如 120 cm 的贴图覆盖 4 个周期，垄距就是 30 cm。900 cm 的有效宽度对应 30 个周期。若首个凸峰在半格，圆头中心从 15 cm 开始，每次加 30 cm</td>
+</tr>
+<tr>
+<td>正脊和垂脊</td>
+<td>正脊盖住前后坡交线，垂脊顺两侧坡边封口。小饰件坐在脊座上，端部用单独的脊头过渡</td>
+<td>沿脊端向里看。抬高部分下方应有连续脊座，左右坡面不露天缝。参看<a href="https://www.dpm.org.cn/Uploads/file/2025/02/13/1739432353eIvyvIZcw260.pdf#page=2" target="_blank" rel="noopener noreferrer">故宫博物院屋脊类型图解</a></td>
+</tr>
+<tr>
+<td>浅色补丁</td>
+<td>只中断局部瓦皮和对应的瓦头，露出下层颜色，保留椽和望板</td>
+<td>从正门里向上看。不应透出天空，补丁上也不应悬着整排瓦头</td>
+</tr>
+</tbody>
+</table>
+</div><p>图里最明显的上翘落在正脊端部。先调整脊头和它下面的座层，再判断前檐是否需要起翘。若确实要把檐口挑高，可以参考<a href="https://www.dpm.org.cn/lemmas/239520.html" target="_blank" rel="noopener noreferrer">飞头与檐椽的关系</a>，让椽、板、瓦的边缘一起过渡。只拉高最外层瓦皮会在檐下留下一条楔形的空隙。</p>
+<h3>4　从屋檐走回院门，逐件找支点</h3>
+<p>下表把参考图中的遮挡关系转为可操作的搭法。晒匾的使用有实景资料，棚板、绑绳和木栏引用的现代资料只用于观察接触方式，不据此判断地域或年代。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>构件</th>
+<th>先搭什么，再搭什么</th>
+<th>换个角度验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左边木棚</td>
+<td>立柱托梁，补通长檩木和两端斜撑，再顺坡排宽板。窄压条沿板缝居中，顶部用压脊板盖住两坡交线，可对照<a href="https://www.swedishwood.com/publications/wood-magazine/2014-4/how_to_build_board-on-board_and_shingle_roofs/" target="_blank" rel="noopener noreferrer">木板屋面搭接图</a></td>
+<td>蹲在棚口往上看。压条跨住两块邻板，斜撑两端分别抵住柱与梁。仅改变板尾长度，搭接处保持接触</td>
+</tr>
+<tr>
+<td>门架和木栏</td>
+<td>两根粗门柱落地。横杆按图绑在柱身一侧。栅栏以较粗立桩分段，上下横档先接桩，再把细竖条靠在横档外侧。可查<a href="https://scouting.university/scouts-bsa/ranks/first-class/guide/req3c/" target="_blank" rel="noopener noreferrer">方形绑扎的绕绳路径</a>和<a href="https://at.govt.nz/media/164390/0408-typical-picket-fence-detail-a.pdf#page=1" target="_blank" rel="noopener noreferrer">奥克兰交通局木栏构造图</a></td>
+<td>顶视两根完整圆木相贴时，轴线前后错开两个半径之和。例如柱半径 9 cm、杆半径 6 cm，错开 15 cm。绳绕过两件，再在交叉处收紧。只套在柱上的圆环绑不住横杆</td>
+</tr>
+<tr>
+<td>晒架和圆匾</td>
+<td>支腿托边梁，边梁上铺横条，横条上放竹匾，谷物收进匾沿。可参考<a href="http://ent.people.com.cn/n1/2024/0826/c1012-40305757.html" target="_blank" rel="noopener noreferrer">人民日报篁岭晒架实景</a>和<a href="https://www.xinhuanet.com/politics/2018-09/23/c_129959399.htm" target="_blank" rel="noopener noreferrer">新华社皖南晒场记录</a></td>
+<td>匾底至少跨两根横条，中心落在两条支点之间。若平底直径 54 cm、两条中心距 36 cm，对中时每边还剩 9 cm。按平底算，外翻的匾沿不算支承</td>
+</tr>
+<tr>
+<td>三脚吊盘</td>
+<td>三脚分开站稳，上端错开绑扎。吊点垂线落在三脚围成的三角形内。盘沿分三处引绳到吊点</td>
+<td>从门侧看，绳不穿木杆，盘底悬在地上方。把三脚和吊盘一起移出跑动线，避免只移动某条腿</td>
+</tr>
+</tbody>
+</table>
+</div><h3>5　最后把画面检查和通行检查分开做</h3>
+<p>下面是建议的验收方法，数值只供练习，不表示工程已通过实测。</p>
+<ol>
+<li><strong>检查接触。</strong> 在侧视图量柱脚与石础、梁和柱头、晒匾与横条。对原本应紧贴的平面，练习时以绝对间隙不超过 0.2 cm 为目标。有意的榫入、埋地或搭瓦另列。实体接触处删去多余的重合表面，避免两层面在屏幕上争抢深度。</li>
+<li><strong>量最窄的净空。</strong> 在 UE 的角色蓝图中找到 Capsule Component，读取实际缩放后的半径 R 和半高 H。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCapsuleComponent/GetScaledCapsuleHalfHeight" target="_blank" rel="noopener noreferrer">半高包括两端半球在内的总高度的一半</a>。把柱脚、绳结、吊盘和台阶都算进去。假设 R 为 42 cm，H 为 96 cm，每侧留 20 cm，上方留 15 cm，直行预留宽度为 124 cm，高度为 207 cm。角色变了就重算。</li>
+<li><strong>检查碰撞。</strong> 刚练习时给门柱和门楣各设一个简单碰撞，门洞中间应当为空。成品的固定构件用网格表面参与碰撞，见实跑课。用与角色大小一致的<a href="https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?lang=zh-CN" target="_blank" rel="noopener noreferrer">胶囊形状追踪</a>沿路线分段扫过。单根射线穿过门缝只证明一条线能过去。再以真实角色从门外跑入，沿左边、正中、右边各跑一遍。</li>
+<li><strong>检查镜头。</strong> 跑到门楣正下方时抬头，过门后转身，贴近晒架时把镜头转向两侧。若人物能走、相机却穿柱，检查障碍物对 <a href="https://dev.epicgames.com/documentation/zh-cn/unreal-engine/collision-response-reference-in-unreal-engine" target="_blank" rel="noopener noreferrer">Camera 通道的响应</a>，以及<a href="https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/USpringArmComponent?application_version=5.5" target="_blank" rel="noopener noreferrer">弹簧臂的碰撞测试、探针半径和探针通道</a>。发现镜头猛缩，先检查门洞是否被一整个碰撞盒封住。</li>
+</ol>
+<p>建议记录三张对照图。门外看全院，检查三栋屋面的高低关系。门楣下仰视，检查绳结、椽底和瓦口。进院后回望，检查栅栏背面、晒架底部和门外地面。每张图写下观察位置、发现的问题和修改后复查的结果。</p></div>
+<label class="ck"><input type="checkbox" value="frame"><span><strong>完成这一步</strong>　从瓦到柱础逐件指出承托关系，分清观察到的轮廓与推测的结构。</span></label>
+<div class="chapnav"><a href="#notes">← 对照图 · 找门和柱</a><a class="go" href="#bay">手搭一开间 →</a></div></section>
+<section id="bay" hidden><div class="sub">跟练 / 04　Blender → UE</div><h2>不用脚本，从一榀木架搭出第一间房</h2><div class="deck">二　建模和组装　·　手搭一开间</div><div class="text"><p>这一课只做正房最左边的一间。最后按下 UE 的播放键，角色能从侧面跑进檐下，走到窗前停住，再从另一侧跑出去。中间保留一扇真正挖空的窗，仰头可以顺着椽子找到托住它的圆檩。</p>
+<p><strong>一榀</strong>是一组前后柱和上面的梁架。从侧面看，它像一幅房屋剖面。沿屋脊摆第二榀，两榀轴线之间就是<strong>一开间</strong>。下面两张图取自成品，可以先数一数四榀之间有几间，再看有多少根圆木沿屋脊的方向摆放。</p>
+<p><img alt="成品拆开墙面后，可见支撑屋顶的四榀木架" src="bent.jpg" loading="lazy">
+<span class="explain">成品拆开墙面后，可见支撑屋顶的四榀木架</span><img alt="从侧面分辨横跨两榀的檩和顺着坡铺的椽" src="side.jpg" loading="lazy"><span class="explain">从侧面分辨横跨两榀的檩和顺着坡铺的椽</span></p>
+<p>这间游戏建筑是依据参考图推演的。柱网、梁高、檩径、屋坡、窗洞和贴图尺度取自晒秋小院工程。练习保留两侧和背面开敞，简化柱础轮廓、墙端收口、斜撑与瓦口，用整坡顶面试瓦纹。成品另有山墙、窗扇、离地 18 厘米的室内石台、分段瓦垄和屋脊。想先认构件，可以看<a href="#frame">木构剖面与实物依据</a>。</p>
+<h3>1　设好单位，在空文件里放下第一块垫石</h3>
+<ol>
+<li>在 Blender 选 <strong>File → New → General</strong>。鼠标移进 3D 视图，按 <code>A</code> 全选默认场景里的方块、灯和相机，按 <code>X</code> 确认删除。<code>Ctrl+Shift+S</code> 另存成 <code>FirstBay.blend</code>，放在自己的练习文件夹。</li>
+<li>右侧 <strong>Scene Properties → Units</strong>，把 Unit System 设为 <strong>Metric</strong>，Unit Scale 设为 <strong>1.0</strong>，Length 设为 <strong>Centimeters</strong>。以下每组三个数按 X、Y、Z 排列，分别填入三个输入框，长度全用厘米。框里可以直接打 <code>44 cm</code>。小数点用英文句点。</li>
+<li><code>Shift+S → Cursor to World Origin</code> 把游标归零。用 <code>Shift+A → Mesh → Cube</code> 添加方块，<code>N → Item</code> 展开变换面板。把 <strong>Dimensions</strong> 改成 <code>(44,44,6)</code>，<strong>Location</strong> 改成 <code>(0,0,3)</code>。按 <code>Ctrl+A → Scale</code> 应用缩放，<code>F2</code> 命名 <code>Foot_Front</code>。这就是第一块垫石。</li>
+<li>按小键盘 <code>.</code> 聚焦选中物体，滚轮缩放，按住中键旋转，<code>Shift</code> 加中键平移。小键盘 <code>1</code> 看 XZ 剖面，<code>7</code> 看 XY 平面，<code>3</code> 看 YZ 墙面。没有小键盘就用 <strong>View → Viewpoint</strong> 和 <strong>View → Frame Selected</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>过关</strong>　垫石的中心高 3、厚 6，底面恰在 Z=0。应用缩放后 Scale 应为 <code>(1,1,1)</code>。如果 Dimensions 显示 4400 cm，先修单位和尺寸再复制。</p>
+</blockquote>
+<p><strong>把原点放在第一根前柱脚下。</strong> 从这里往屋里走是 Blender 的 +X，沿前檐往下一榀走是 −Y，往上是 +Z。这一课的 Blender 表格已做好方向换算。后面导出的 FBX 在 UE 里只需要平移。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>Blender 练习坐标</th>
+<th>UE 练习关卡坐标</th>
+<th>UE 成品关卡坐标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一根前柱脚</td>
+<td>(0,0,0)</td>
+<td>(0,0,0)</td>
+<td>(1110,−438,0)</td>
+</tr>
+<tr>
+<td>第二根前柱脚</td>
+<td>(0,−330,0)</td>
+<td>(0,330,0)</td>
+<td>(1110,−108,0)</td>
+</tr>
+<tr>
+<td>第一根后柱脚</td>
+<td>(680,0,0)</td>
+<td>(680,0,0)</td>
+<td>(1790,−438,0)</td>
+</tr>
+<tr>
+<td>窗洞中心</td>
+<td>(0,−165,160)</td>
+<td>(0,165,160)</td>
+<td>(1110,−273,160)</td>
+</tr>
+</tbody>
+</table>
+</div><p>从表里的 Blender 厘米数算成品位置，<code>X成品 = 1110 + X练习</code>，<code>Y成品 = −438 − Y练习</code>，Z 不变。工程代码用米写入 Blender 数据，所以 330 厘米会写成 3.3 米。手填带单位的数时不用再除以 100。</p>
+<h3>2　把两根柱子坐在石头上</h3>
+<p>先只做前柱。每次新建物体前，看左上角是否显示 <strong>Object Mode</strong>。若显示 Edit Mode，按 <code>Tab</code> 切回。处在编辑模式时添加的几何会连在当前对象里。</p>
+<ol>
+<li>选中垫石，在右侧 <strong>Material Properties → New</strong> 新建材质，命名 <code>Stone</code>。后续石件从材质名称旁的下拉列表选它。第一次做木件时同样建 <code>Timber</code>。用两种不同的 Base Color，按 <code>Z → Material Preview</code> 就能分辨。看完按 <code>Z → Solid</code> 回到实体显示。这里先约定好材质槽，正式材质稍后在 UE 里指派。</li>
+<li><code>Shift+A → Mesh → Cylinder</code>，立刻按 <code>F9</code> 调出刚才的操作。Vertices 填 <strong>16</strong>，Radius 填 <strong>21 cm</strong>，Depth 填 <strong>19 cm</strong>，封口选 <strong>N-Gon</strong>。到 <code>N → Item</code> 把位置填成 <code>(0,0,15.5)</code>，命名 <code>Plinth_Front</code>，选 <code>Stone</code>。石础占 Z=6 至 25。</li>
+<li><code>Shift+A → Mesh → Cone</code>，<code>F9</code> 把 Vertices 设为 <strong>20</strong>，Radius 1 填 <strong>15 cm</strong>，Radius 2 填 <strong>13 cm</strong>，Depth 填 <strong>271.306 cm</strong>，封住两端。把位置设为 <code>(0,0,160.653)</code>，命名 <code>Column_Front</code>，选 <code>Timber</code>。第二个半径让柱子向上略收。</li>
+<li>在右上角大纲中用 <code>Shift</code> 加单击选中这三件。按 <code>Alt+D</code> 关联复制，接着按 <code>X</code>、<code>=</code>，输入 <code>680cm</code> 再按回车。等号会打开<a href="https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/control/numeric_input.html" target="_blank" rel="noopener noreferrer">可输入单位的变换模式</a>。也可以直接 <code>Alt+D</code> 后右键取消跟随鼠标的移动，再按 <code>G</code>、<code>X</code>、<code>=</code>，输入 <code>680cm</code> 回车。</li>
+</ol>
+<p><strong>过关</strong>　选后柱核对 X=680，Y=0，Z=160.653。两根柱底都是 <code>160.653 − 271.306 ÷ 2 = 25</code>，柱顶都是 296.306。小键盘 <code>1</code> 看剖面，按 <code>Alt+Z</code> 开启 X-Ray 透显，确认柱脚没有浮在柱础上方，再按一次关闭。成品柱础有几级收分，练习圆柱只保留上下标高和最大半径。</p>
+<h3>3　从柱顶往上搭完一榀</h3>
+<p>继续用第 1 节做垫石的方法建长方体。每次都<strong>先填尺寸和位置，再应用 Scale</strong>，材质选 <code>Timber</code>。表内两处 X 值代表两件，先做左边，<code>Alt+D</code> 后右键，单独改副本的 Location X 就行。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>构件</th>
+<th>Dimensions</th>
+<th>Location</th>
+<th>从哪里托到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大梁</td>
+<td>(722,25,32)</td>
+<td>(340,0,312.306)</td>
+<td>两柱顶 → 328.306</td>
+</tr>
+<tr>
+<td>两根短柱</td>
+<td>(21,21,92.3)</td>
+<td>(170,0,374.456) 和 (510,0,374.456)</td>
+<td>大梁顶 → 420.606</td>
+</tr>
+<tr>
+<td>上梁</td>
+<td>(387,23,25)</td>
+<td>(340,0,433.106)</td>
+<td>短柱顶 → 445.606</td>
+</tr>
+<tr>
+<td>脊下短柱</td>
+<td>(21,21,117.3)</td>
+<td>(340,0,504.256)</td>
+<td>上梁顶 → 562.906</td>
+</tr>
+</tbody>
+</table>
+</div><p>按 <code>A</code> 选中这一榀，按 <code>M → New Collection</code>，命名 <code>Bent_A</code>。在大纲里右击这个集合，选 <strong>Select Objects</strong>，回到 3D 视图按 <code>Alt+D</code>、<code>Y</code>、<code>=</code>，输入 <code>-330cm</code>，回车。只保持新副本被选中，按 <code>M</code> 新建 <code>Bent_B</code> 集合。</p>
+<p><a href="https://docs.blender.org/manual/en/5.0/scene_layout/object/editing/duplicate_linked.html" target="_blank" rel="noopener noreferrer">关联复制</a>让两个物体共用同一份网格。在对象模式移动一根柱，另一根仍留在原处。进入编辑模式改柱头，同网格的柱头会一起变。想做一根单独破损的柱，可先选中它，在 <strong>Object → Relations → Make Single User → Object &amp; Data</strong> 拆开关联。</p>
+<p><strong>过关</strong>　每个集合应有 11 个网格对象，共 22 个。顶视图里大梁端头在 X=−21 和 701，两头各挑出 21。两榀的 Y 分别为 0、−330。若柱与梁之间有缝，先算大梁底 <code>312.306 − 32 ÷ 2 = 296.306</code>。</p>
+<h3>4　架五根沿屋脊走的圆檩</h3>
+<p>前檐比前柱向外挑 90。椽底在前檐高 295，每往屋内走 100 升高 69。前柱上方的椽底高 <code>295 + 90 × 0.69 = 357.1</code>。圆檩半径为 13，半径要沿<strong>垂直于坡面</strong>的方向量。若保持 X 不动，檩心应从椽底竖直下移</p>
+<pre><code class="language-text">13 × √(1 + 0.69²) ≈ 15.794 cm
+前檩中心高 = 357.1 − 15.794 = 341.306
+大梁顶高   = 341.306 − 13 = 328.306
+</code></pre>
+<p>这就是上节梁高的来历。竖直只减 13，会把檩心抬高约 2.79 厘米，侧面能看出椽底切进了圆木。</p>
+<ol>
+<li>在大纲选场景根集合，右键选 <strong>New Collection</strong>，改名 <code>Purlins</code> 后单击集合名称激活它。添加 Cylinder，<code>F9</code> 设为 <strong>32 边、半径 13 cm、深 480 cm</strong>。按 <code>R</code>、<code>X</code>、<code>90</code>、回车，把原本竖起的圆柱放倒。<code>Ctrl+A → Rotation &amp; Scale</code>，选 <code>Timber</code>。</li>
+<li>第一根放到 <code>(0,−165,341.306)</code>。每次用 <code>Alt+D</code> 后右键留下副本，再用 <code>N → Item</code> 逐根填写下表的 X、Z。所有 Y 都是 −165。</li>
+<li>小键盘 <code>1</code> 看端面。为免被别的对象挡住，可在大纲逐个点眼睛暂时隐藏墙和屋面。<code>Alt+H</code> 显示回之前用 <code>H</code> 隐藏的对象。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>所在位置</th>
+<th style="text-align: right;">前檐柱上</th>
+<th style="text-align: right;">前短柱上方</th>
+<th style="text-align: right;">屋脊</th>
+<th style="text-align: right;">后短柱上方</th>
+<th style="text-align: right;">后檐柱上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">680</td>
+</tr>
+<tr>
+<td>檩心 Z</td>
+<td style="text-align: right;">341.306</td>
+<td style="text-align: right;">458.606</td>
+<td style="text-align: right;">575.906</td>
+<td style="text-align: right;">458.606</td>
+<td style="text-align: right;">341.306</td>
+</tr>
+<tr>
+<td>檩底 Z</td>
+<td style="text-align: right;">328.306</td>
+<td style="text-align: right;">445.606</td>
+<td style="text-align: right;">562.906</td>
+<td style="text-align: right;">445.606</td>
+<td style="text-align: right;">328.306</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>过关</strong>　第一根的尺寸为 <code>(26,480,26)</code>。两端 Y=75、−405，在两榀外各伸 75。五个圆底依次坐在大梁、上梁、脊下短柱、上梁、大梁上。32 边圆是近似，成品在接触坡面的角度额外插了两个顶点。若改为三间，四榀共用五根长檩，长度是 <code>3 × 330 + 2 × 75 = 1140</code>。每间各铺一根 480 长的檩会在中间重复。</p>
+<h3>5　剪出一根椽，沿檐排成 16 根</h3>
+<p>前坡从 X=−90 走到 340，水平走了 430，升高 <code>430 × 0.69 = 296.7</code>。要保留竖直端面，可以只抬高方块靠屋脊的四个顶点。</p>
+<ol>
+<li>新建并激活 <code>Roof_Front</code> 集合。建一个尺寸 <code>(430,9.4,10.5)</code>、位置 <code>(125,60,300.25)</code> 的方块，选 <code>Timber</code>，应用 Scale，命名 <code>Rafters</code>。</li>
+<li>小键盘 <code>1</code>，看屏幕右上角坐标轴，+X 应朝右。<code>Tab</code> 进入编辑模式，按主键盘 <code>1</code> 切到选点，<code>Alt+A</code> 取消选择。按 <code>Alt+Z</code> 开启 X-Ray 透显，<code>B</code> 框选最右端上下两个角，前后重合的点要一起选中。可在 <strong>Overlays → Statistics</strong> 确认选了 <strong>4/8</strong> 个点。</li>
+<li>按 <code>G</code>、<code>Z</code>、<code>=</code>，打 <code>296.7cm</code>，回车。再按 <code>Alt+Z</code> 关掉透显，稍微转动视图确认整张端面都升高了。若只有两个点被抬起，用 <code>Ctrl+Z</code> 重来。</li>
+<li>仍在编辑模式，<code>A</code> 选中整根椽，<code>Shift+D</code>、<code>Y</code>、<code>=</code>，输入 <code>-30cm</code> 回车。先别点别处，接着按 <strong>14 次</strong> <code>Shift+R</code> 重复上次复制。现在是一件网格里 16 根椽。<code>A</code> 全选应有 <strong>128 个顶点</strong>，<code>Tab</code> 回对象模式。</li>
+<li>再建下表两块方板。每块都应用 Scale，重复第 2、3 步抬高右端四点，随后回到对象模式。<strong>板只抬高一次，整块已经铺满 480 厘米。</strong></li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>构件</th>
+<th>变形前 Dimensions</th>
+<th>变形前 Location</th>
+<th>檐口下缘 → 上缘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>望板，直接压住椽</td>
+<td>(430,480,4.5)</td>
+<td>(125,−165,307.75)</td>
+<td>305.5 → 310</td>
+</tr>
+<tr>
+<td>瓦下垫层，用顶面试瓦纹</td>
+<td>(430,480,4.5)</td>
+<td>(125,−165,312.25)</td>
+<td>310 → 314.5</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>过关</strong>　从屋底看，第一根和最后一根椽的中心 Y=60、−390，中心距为 30。椽底从前檐 Z=295 升到屋脊 Z=591.7，顶层最高处为 Z=611.2。切回小键盘 <code>1</code>，放大看圆檩与斜线的接触处。若只有脊檩悬空，核对脊下短柱高 117.3 和檩心高 575.906。</p>
+<p><img alt="成品从檐下向上看，椽子与望板之间的关系" src="bottom.jpg" loading="lazy"><span class="explain">成品从檐下向上看，椽子与望板之间的关系</span></p>
+<h3>6　给板瓦定方向，再复制后坡</h3>
+<p>一张<a href="#designer">灰瓦四方连续贴图</a>覆盖 240 × 240 厘米，沿檐有 8 垄。此处檐宽 480，所以 U 要走 2 次。瓦片顺着斜坡流水，坡长要用 <code>√(430² + 296.7²) = 522.428</code>，V 走 <code>522.428 ÷ 240 = 2.176783</code> 次。如果按水平投影 430 算，瓦就会被顺坡拉长。</p>
+<ol>
+<li>选中瓦下垫层，先把整个物体的材质设成 <code>Timber</code>。在 <strong>Material Properties</strong> 点材质槽旁的 <strong>+</strong>，再点 <strong>New</strong>，命名 <code>Roof</code>。切到顶部 <strong>UV Editing</strong> 工作区。查看右边 3D 视图左上角。若仍显示 Object Mode，鼠标移进该视图按 <code>Tab</code> 切到 Edit Mode。主键盘 <code>3</code> 选面，确保 X-Ray 已关闭。小键盘 <code>7</code> 顶视，<code>Alt+A</code> 后单击垫层的斜顶面。只选 <strong>1 个面</strong>，选材质槽 <code>Roof</code> 后点 <strong>Assign</strong>。</li>
+<li>保持顶视，在 3D 视图按 <code>U → Project from View (Bounds)</code>。若菜单只有 <strong>Project from View</strong>，选它后用 <code>F9</code> 勾 <strong>Scale to Bounds</strong>。<a href="https://docs.blender.org/manual/en/5.1/modeling/meshes/editing/uv.html" target="_blank" rel="noopener noreferrer">投影说明</a>里也能看到这两个选项的关系。顶视图左边是檐，右边是脊，上方为 +Y。</li>
+<li>左侧 UV 编辑器关掉 <strong>UV Sync Selection</strong>，用顶点选择模式。若启用 <strong>UV → Constrain to Image Bounds</strong>，先关闭。手动修改 UV 之前，按 <code>Alt+A</code> 取消全选。按 <code>N</code> 展开 <strong>Item</strong>，一次单击一个角，把 UV Vertex 的 X、Y 改成下表的 U、V。按表格顺序改，避免两个点挤到一起。若显示像素坐标，先在 UV 编辑器侧栏 <strong>View</strong> 中关闭像素坐标显示。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>初始方形的角</th>
+<th>对应模型边界</th>
+<th style="text-align: right;">U</th>
+<th style="text-align: right;">Blender 的 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左下</td>
+<td>前檐，Y=−405</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−1.176783</td>
+</tr>
+<tr>
+<td>右下</td>
+<td>屋脊，Y=−405</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>左上</td>
+<td>前檐，Y=75</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1.176783</td>
+</tr>
+<tr>
+<td>右上</td>
+<td>屋脊，Y=75</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div><ol start="4">
+<li>鼠标在 UV 编辑器按 <code>Home</code> 看全图。UV 超出 0 到 1 可让平铺纹理重复。这个导出流程里 <code>V_UE = 1 − V_Blender</code>，所以 UE 里从脊到檐的 V 是 0 到 2.176783。先看<a href="roof-basecolor.png">灰瓦底色小样</a>，确认每道槽从上往下走。</li>
+<li>回到 <strong>Layout</strong> 和 Object Mode，选中前坡的椽、望板、垫层 <strong>3 个对象</strong>。在 <code>N → View → 3D Cursor</code> 把游标设到 <code>(340,−165,0)</code>。在 3D 视图顶部把 <strong>Transform Pivot Point</strong> 设为 <strong>3D Cursor</strong>。<code>Shift+D</code> 后右键，马上按 <code>R</code>、<code>Z</code>、<code>180</code>、回车。把新三件移入 <code>Roof_Back</code> 集合。将轴心恢复为 <strong>Median Point</strong>，<code>Shift+S → Cursor to World Origin</code>。</li>
+</ol>
+<p><strong>过关</strong>　后檐到 X=770，前后坡在 X=340 的同一根脊檩上方合拢。两坡各有 16 道瓦垄，脊线平直，水流方向分别指向两边的檐。成品在这层上另铺有横截面起伏的瓦垄，瓦头再伸出 6 厘米。本练习不叠加一张与垫层顶面共面的平面，以免闪烁。</p>
+<h3>7　用几块木料围出一扇窗</h3>
+<p>这面墙放在前柱线上，<strong>所有方块的 X 都是 0</strong>。先建 <code>Window</code> 集合。小键盘 <code>3</code> 看墙面，若屋顶挡住操作，先在大纲点掉屋顶集合的眼睛。按第 1 节方法逐件加方块。下表已经把相对窗心的距离换成了可直接填写的 Blender 坐标。相同尺寸的成对件用 <code>Alt+D</code> 后右键，改副本位置 Y。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th>Dimensions</th>
+<th>Y</th>
+<th style="text-align: right;">Z</th>
+<th>材质槽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>窗下矮墙</td>
+<td>(17,295,82)</td>
+<td>−165</td>
+<td style="text-align: right;">41</td>
+<td>Stone</td>
+</tr>
+<tr>
+<td>窗台横木</td>
+<td>(23,298,10)</td>
+<td>−165</td>
+<td style="text-align: right;">87</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>两端立木</td>
+<td>(17,9,164)</td>
+<td>−20 和 −310</td>
+<td style="text-align: right;">174</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>靠两端的实心木板</td>
+<td>(14,56,136)</td>
+<td>−52.5 和 −277.5</td>
+<td style="text-align: right;">160</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>洞口两侧的边框</td>
+<td>(16,7,136)</td>
+<td>−84 和 −246</td>
+<td style="text-align: right;">160</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>窗上封板</td>
+<td>(15,281,28)</td>
+<td>−165</td>
+<td style="text-align: right;">242</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>额枋</td>
+<td>(20,300,40)</td>
+<td>−165</td>
+<td style="text-align: right;">276</td>
+<td>Timber</td>
+</tr>
+<tr>
+<td>枋上补板</td>
+<td>(16,304,32.306)</td>
+<td>−165</td>
+<td style="text-align: right;">312.153</td>
+<td>Timber</td>
+</tr>
+</tbody>
+</table>
+</div><p>窗台最高处是 <code>87 + 10 ÷ 2 = 92</code>，窗上封板最低处是 <code>242 − 28 ÷ 2 = 228</code>，两道边框的内缘在 Y=−87.5、−242.5。这里把实心木板裁到边框边缘，窗上封板裁到两端立木之间。练习保留柱边的安装余量。成品另做收边条、装饰层与两扇带合页的格窗。</p>
+<p><strong>过关</strong>　窗洞净宽 <strong>155</strong>、净高 <strong>136</strong>。从前后两个方向都能看穿洞口。墙面当中若仍有完整木板，先把它隐藏，看看剩下的 11 件能否独立围出窗洞。不要留一块贯穿整墙的底板。</p>
+<h3>8　导出一份只用于试走的 FBX</h3>
+<p>先把大纲里隐藏的集合全部显示，回到对象模式。若严格按本课做，场景中有 <strong>44 个网格对象</strong>，两榀 22、圆檩 5、前后坡 6、窗墙 11。箭头指示的对象原点可能分布在各处，导入时会把它们统一到场景原点。保存 <code>FirstBay.blend</code>，后面要改开间仍回到这份文件。</p>
+<ol>
+<li>选中屋面，打开 <strong>Viewport Overlays → Face Orientation</strong> 检查朝外的面。若从外侧看到红面，选中有问题的物件，<code>Tab</code> 进编辑模式，<code>A</code> 全选，<code>Shift+N</code> 重算法线，再 <code>Tab</code> 退出。检查通过后关掉这个显示。</li>
+<li>鼠标移回 3D 视图，<code>A</code> 全选，<strong>File → Export → FBX (.fbx)</strong>，文件名填 <code>SM_Practice_FirstBay.fbx</code>。仅导出静态网格，按下表设置。未列出的项保持默认。</li>
+<li>点击 <strong>Export FBX</strong>。只在本次练习中把一间房一起送入 UE。正式场景把 <code>Plinth</code>、<code>Column</code>、<code>Bent</code>、<code>Purlin</code>、<code>WindowBay</code> 等分别导出，在 UE 里多次摆放同一资源。整间平移 330 会让内侧两根柱和屋檐重叠。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>Blender 导出区域</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Include</td>
+<td>勾 Selected Objects，Object Types 只选 Mesh</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>Scale 1.00，Apply Scalings 选 FBX Units Scale，勾 Apply Unit</td>
+</tr>
+<tr>
+<td>轴向</td>
+<td>Forward 选 <strong>−Y Forward</strong>，Up 选 <strong>Z Up</strong>。Apply Transform 留空</td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>Smoothing 选 Face，关 Apply Modifiers、Tangent Space。本课已在编辑模式做实体复制</td>
+</tr>
+<tr>
+<td>文件与动画</td>
+<td>Path Mode 选 Strip，关嵌入图片和 Bake Animation</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>过关</strong>　顶视图最外缘 X=−90 到 770，Y=−405 到 75。侧面最低处 Z=0，最高处 Z=611.2。导入后预期尺寸约 <strong>860 × 480 × 611 cm</strong>。若改用阵列修改器做椽，先在保存的副本里应用阵列，再按表导出。</p>
+<h3>9　用 UE 的传统 FBX 导入器接住坐标和材质</h3>
+<p>使用本案例的 UE 5.9 工程，或者新建 <strong>Games → Third Person → Blueprint</strong> 的基础模板工程。进入内容浏览器，在 <strong>Content</strong> 下新建 <code>Practice/FirstBay</code> 文件夹。本课的资产和关卡都放这里，保留原来的小院关卡。</p>
+<ol>
+<li>打开 <strong>Window → Output Log</strong>，在底部命令框先输入 <code>Interchange.FeatureFlags.Import.FBX</code> 看原值，记下来。再输入 <code>Interchange.FeatureFlags.Import.FBX 0</code> 回车。这是案例选择<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine" target="_blank" rel="noopener noreferrer">传统 FBX 导入器的会话开关</a>。在练习文件夹点 <strong>Import</strong> 选 FBX，看到 <strong>FBX Import Options</strong> 再继续。完成导入后用同一命令加原值恢复。</li>
+<li>按下表设置，找不到的选项展开对应区域的 <strong>Advanced</strong>。选 <strong>Import</strong>，双击生成的静态网格体。左上角的 <strong>Approx Size</strong> 应与上一节基本一致。若没看到，打开视口统计信息。尺寸大或小 100 倍时回查 Blender 的单位和导出缩放，保持 UE Actor 的 Scale 为 1。</li>
+<li>在静态网格体的 <strong>Material Slots</strong> 里按名字指定材质。若已有小院内容，在 <code>Content/Harvest/Materials</code> 找 <code>MI_HC_Stone</code>、<code>MI_HC_Timber</code>、<code>MI_HC_Roof</code>，对应 <code>Stone</code>、<code>Timber</code>、<code>Roof</code>。用槽旁的 <strong>Highlight</strong> 检查 <code>Roof</code> 应只高亮两块坡顶。本课的非瓦面沿用基础体 UV，只用来辨认材质分区。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-import-options-reference-in-unreal-engine" target="_blank" rel="noopener noreferrer">FBX Import Options</a></th>
+<th>本练习的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网格类型</td>
+<td>Static Mesh，关 Skeletal Mesh、Build Nanite、Auto Generate Collision</td>
+</tr>
+<tr>
+<td>Mesh → Advanced</td>
+<td>勾 Combine Meshes、Transform Vertex to Absolute，关 Bake Pivot in Vertex、Generate Lightmap UVs。练习用动态光</td>
+</tr>
+<tr>
+<td>法线</td>
+<td>Normal Import Method 选 Import Normals</td>
+</tr>
+<tr>
+<td>Transform 和 Miscellaneous</td>
+<td>平移与旋转归零，Import Uniform Scale 1，勾 Convert Scene、Convert Scene Unit，关 Force Front XAxis</td>
+</tr>
+<tr>
+<td>材质</td>
+<td>Material Import Method 选 Do Not Create Material，关 Import Textures</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>如果只有第三人称模板</strong>，先下载<a href="roof-basecolor.png">瓦面底色小样</a>到练习文件夹，导入 UE。内容浏览器空白处右键新建 <strong>Material</strong>，叫 <code>M_Practice_Roof</code>。双击打开，拖入这张图，把 Texture Sample 的 <strong>RGB</strong> 接到 <strong>Base Color</strong>，按住 <code>1</code> 单击空白处建常量，填 <strong>0.6</strong> 接到 <strong>Roughness</strong>。点 <strong>Apply → Save</strong>，把这个材质给 <code>Roof</code> 槽。余下两槽可以先保持默认灰。这个 512 像素小样只用来核对纹理朝向，完整法线和粗糙度见<a href="#designer">材质课</a>。</p>
+<p><strong>过关</strong>　得到一个静态网格体，含石、木、瓦三类槽。瓦垄沿坡指向檐口，檐宽方向重复两张图。若纹路横着走，回第 6 节逐个检查四角。若只有中间一块有纹理、边缘被抹开，检查贴图 Address X / Y 是否都为 <strong>Wrap</strong>。</p>
+<h3>10　让第三人称角色在这一间里走一圈</h3>
+<p><strong>先做静态建筑碰撞。</strong> 在静态网格体编辑器的 Details 搜索 <strong>Collision Complexity</strong>，选 <strong>Use Complex Collision As Simple</strong>。勾 <strong>Double Sided Geometry</strong>，保存。视口 <strong>Show → Complex Collision</strong> 查看三角面，窗洞和侧面通道应当是空的。这个设置适合本课固定不动的试验房，保持 <strong>Simulate Physics</strong> 关闭。后面若要让窗扇单独摆动，拆开窗扇后再给它做简单碰撞。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/simple-versus-complex-collision-in-unreal-engine" target="_blank" rel="noopener noreferrer">UE 简单与复杂碰撞说明</a></p>
+<ol>
+<li><strong>File → New Level → Basic</strong>，立刻另存到 <code>Content/Practice/FirstBay/L_Practice_FirstBay</code>。只在这张新关卡里处理默认的 Floor 和 Player Start，保留天空与光源。移走默认地板，从 <strong>Place Actors → Shapes → Cube</strong> 拖一个标准 100 厘米方块充当地面。把位置设为 <code>(340,165,−10)</code>，缩放设为 <code>(20,20,0.2)</code>，旋转清零，Collision Presets 选 <strong>BlockAll</strong>。顶面就在 Z=0。</li>
+<li>把 <code>SM_Practice_FirstBay</code> 拖进关卡，选中它，在右侧 <strong>Details → Transform</strong> 把位置和旋转全设 0，缩放全设 1。Mobility 选 <strong>Static</strong>，Collision Presets 选 <strong>BlockAll</strong>。这时窗墙在 X=0，屋内从 X=0 往 +X 延伸。</li>
+<li>找到已有 <strong>Player Start</strong>，若没有就从 <strong>Place Actors</strong> 拖入一个。只保留一个，位置设为 <code>(340,−320,100)</code>，旋转只改 Z 轴的 <strong>Yaw=90°</strong>。蓝色箭头朝 +Y，正对第一榀的侧面开口。若出现 BADsize，检查起点有没有埋进地面或撞上别的模型。</li>
+<li>打开 <strong>Window → World Settings → GameMode Override</strong>，选 <code>BP_ThirdPersonGameMode</code>。案例路径是 <code>Content/ThirdPerson/Blueprints</code>。若从空项目开始，先在内容浏览器 <strong>Add → Add Feature or Content Pack</strong> 添加第三人称模板，或直接用上节的<a href="https://dev.epicgames.com/documentation/unreal-engine/third-person-template-in-unreal-engine?lang=en-US" target="_blank" rel="noopener noreferrer">第三人称模板工程</a>。在播放菜单把生成位置设为 <strong>Default Player Start</strong>，模式选 <strong>Selected Viewport</strong>，按 <code>Alt+P</code>。</li>
+<li>单击游戏画面，用 <code>W</code> 朝前跑到两榀中间，转动鼠标看向窗。走到矮墙前继续按 <code>W</code>，然后后退，朝另一侧开口跑出。<code>Esc</code> 返回编辑器。若只能飞，检查是否误选 Simulate，再确认<a href="https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-game-mode-in-unreal-engine?lang=en-US" target="_blank" rel="noopener noreferrer">关卡游戏模式</a>的 Default Pawn Class 是 <code>BP_ThirdPersonCharacter</code>。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>到哪里检验</th>
+<th>期望看到什么</th>
+<th>失败先查哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沿 X≈340 从 Y=−320 跑到 165</td>
+<td>穿过第一榀，不会撞到看不见的面</td>
+<td>是否给整间自动生成了一个封闭凸包，是否选对 Collision Complexity</td>
+</tr>
+<tr>
+<td>从 (340,165) 走向 (0,165)</td>
+<td>视线能穿窗，角色停在窗台前</td>
+<td>窗台高 92，检查碰撞预设是否阻挡 Pawn</td>
+</tr>
+<tr>
+<td>返回 X≈340，沿 +Y 走过 330</td>
+<td>跑出第二榀，回头能看见完整背坡</td>
+<td>检查第二榀位置和后坡旋转轴心</td>
+</tr>
+<tr>
+<td>贴近柱脚绕半圈，仰看屋底</td>
+<td>柱脚贴地，檩下有梁，视角不会跑到屋面里面</td>
+<td>检查相机臂 Do Collision Test 和建筑对 Camera 的响应</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>过关</strong>　在 <code>BP_ThirdPersonCharacter</code> 里点 Capsule Component，看 Capsule Radius 和 Capsule Half Height。案例实测分别是 <strong>35、90 厘米</strong>，角色全高约 180。Character Movement 的 Max Step Height 为 45，Camera Boom 的臂长 400、探头半径 12，启用碰撞检查。练习版一圈走完才去做入口。成品在中间开间另建门洞，门外出生点设在 <code>(−340,0,96)</code>，朝 +X 走，路线详见<a href="#notes">晒秋小院制作笔记</a>。</p></div>
+<label class="ck"><input type="checkbox" value="bay"><span><strong>完成这一步</strong>　搭出两榀木架和两坡屋顶，UE 中能从开敞面进入并在窗前停下。</span></label>
+<div class="chapnav"><a href="#frame">← 木构 · 力从哪里传</a><a class="go" href="#kit">拆出一个可用模块 →</a></div></section>
+<section id="kit" hidden><div class="sub">跟练 / 05　枢轴、单位、FBX</div><h2>打开晒秋小院的 Blender 文件，单独拿出一只竹篓</h2><div class="deck">二　建模和组装　·　拆出一个可用模块</div><div class="text"><p>这次从已有的 <code>HarvestCourtyard.blend</code> 开始。你会找到院里共用同一份网格的 12 只竹篓，取其中一只做独立副本，导出一个 FBX，在 UE 里用它摆出两只大小不同的篓子。全程使用界面，不需要装脚本。</p>
+<p>准备 Blender 4.5、UE 5.9 和一个空的练习文件夹。下面用 Blender 默认键位。菜单保留英文，方便在不同语言的界面里搜索。</p>
+<h3>1　先打开副本，认清画面里有什么</h3>
+<ol>
+<li>如果拿到的是压缩包，先解压。在 Blender 里选 <strong>File → Open</strong>，选中 <code>HarvestCourtyard.blend</code>。想看到下文的初始机位，保留 <strong>Load UI</strong>。文件里没有需要执行的脚本，<strong>Trusted Source</strong> 可以保持关闭。</li>
+<li>打开后立即按 <code>Ctrl+Shift+S</code>，另存为 <code>Courtyard_Lab01.blend</code>。看标题栏，确认是新文件名再继续。练习中始终保留原始文件。若已有同名练习，换一个编号。</li>
+<li>初始视角是相机 <code>Reference</code>，显示模式为 <strong>Solid</strong>，用材质颜色区分构件。鼠标移到 3D 视图，按小键盘 <code>0</code> 退出相机视图。没有小键盘时用 <strong>View → Cameras → Active Camera</strong>。按住中键旋转，<code>Shift</code> 加中键平移，滚轮缩放。</li>
+<li>打开右侧 <strong>Scene Properties → Units</strong>，核对 <strong>Metric</strong>、<strong>Unit Scale 1.0</strong>、<strong>Length Centimeters</strong>、角度 <strong>Degrees</strong>。这里已经设好。不要为了看到厘米把 Unit Scale 改成 0.01。</li>
+</ol>
+<p>这份文件里有 <strong>1,021 个网格对象、68 份网格数据、35 个材质</strong>，另外还有相机 <code>Reference</code> 和太阳光 <code>Sun</code>。右上角 <strong>Outliner</strong> 是大纲。展开场景集合，里面的 13 个集合都在同一级。名字中的斜线是名称的一部分，找 <code>02_House/Frame</code> 时直接在大纲搜索框输入 <code>Frame</code>。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>想看哪一块</th>
+<th>可搜索的集合名称</th>
+<th style="text-align: right;">对象数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门架与栅栏</td>
+<td><code>01_Entry</code>、<code>01_Entry/Fence</code></td>
+<td style="text-align: right;">8、16</td>
+</tr>
+<tr>
+<td>梁架、墙与窗、灯笼</td>
+<td><code>02_House/Frame</code>、<code>02_House</code>、<code>02_House/Lanterns</code></td>
+<td style="text-align: right;">31、20、4</td>
+</tr>
+<tr>
+<td>屋底、瓦面</td>
+<td><code>02_House/Deck</code>、<code>02_House/Tiles</code></td>
+<td style="text-align: right;">14、34</td>
+</tr>
+<tr>
+<td>两侧棚子</td>
+<td><code>03_Sheds</code></td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>晒架、竹篓等道具与地面散料</td>
+<td><code>04_Harvest</code>、<code>04_Harvest/Scatter</code></td>
+<td style="text-align: right;">122、14</td>
+</tr>
+<tr>
+<td>地面、外围地形</td>
+<td><code>05_Land</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>草簇、田地作物</td>
+<td><code>06_Garden/Skirt</code>、<code>06_Garden/Crops</code></td>
+<td style="text-align: right;">157、572</td>
+</tr>
+</tbody>
+</table>
+</div><p>可以先点最后两组右边的眼睛，暂时隐藏草簇和作物。再点一次可以恢复。这份 Blender 文件包含小院自制构件。SpeedTree 树木、Fab 配景、UE 天空、动态光照和玩家角色在引擎阶段加入。打开文件后看不到这些内容是正常的。</p>
+<h3>2　选中一只，再找到仍与它关联的另外 11 只</h3>
+<ol>
+<li>在大纲搜索 <code>Basket_0236</code>。单击这个对象的名称，图标为橙色三角形。清空搜索框，然后把鼠标移回 3D 视图。左上角应为 <strong>Object Mode</strong>。</li>
+<li>按小键盘 <code>.</code>，或选 <strong>View → Frame Selected</strong>，把视图对到它身上。若大纲里明明选中了对象，快捷键却搜不到，先检查鼠标是否仍在大纲或文本框内。</li>
+<li>右侧属性编辑器点绿色三角图标 <strong>Object Data Properties</strong>。顶部网格数据名为 <code>SM_HC_Basket</code>，旁边显示用户数 <strong>12</strong>。对象名 <code>Basket_0236</code> 说明它是院子里的哪一只，网格名说明这一只使用哪份几何。</li>
+<li>在 3D 视图按 <code>Shift+L</code>，选 <strong>Object Data</strong>。再按小键盘 <code>.</code> 看全组选中的篓子。可打开视口右上角 <strong>Overlays → Statistics</strong> 看选中数。若不足 12，先退出局部视图并恢复 <code>04_Harvest</code> 的可见性。选 <strong>Material</strong> 会连用同种编织材质的别的道具一起选中。</li>
+<li>回到对象模式，按 <code>Alt+A</code> 取消选择，再从大纲单独选回 <code>Basket_0236</code>。<strong>只选一只再继续。</strong> 此时不要进入编辑模式改顶点，12 只篓子还共用一份网格。</li>
+</ol>
+<h4>看看竹编和绑绳是怎样分开的</h4>
+<p>按 <code>Z</code> 选 <strong>Material Preview</strong>，等材质编译完。选中竹篓后点右侧红色球形图标 <strong>Material Properties</strong>，看到 <code>Straw</code> 和 <code>Rope</code> 两个槽。想知道哪部分用了绑绳材质，可以先按 <code>Tab</code> 进入编辑模式，主键盘 <code>3</code> 切到选面，<code>Alt+A</code> 全部取消选择，点 <code>Rope</code> 槽下面的 <strong>Select</strong>。选中的面就是这个槽负责的部分。看完按 <code>Tab</code> 回对象模式。这里点 <strong>Select</strong>，不要点会改写分配关系的 <strong>Assign</strong>。</p>
+<p>这份文件已经打包 8 张底色图。切到 <strong>Shading</strong> 工作区，检查竹篓的材质节点，可以看到 <code>T_Weave_BC.tga</code> 经过乘色节点进入 <strong>Principled BSDF → Base Color</strong>。在材质预览中看到编织和深浅关系就够了。UE 的法线、粗糙度、积灰与相机距离衰减要在引擎材质里重建。看完回 <strong>Layout</strong>，按 <code>Z</code> 选 <strong>Solid</strong>。</p>
+<h3>3　记下原位置，判断 Y 轴和缩放</h3>
+<p>在 3D 视图按 <code>N</code>，打开 <strong>Item → Transform</strong>。再点右侧 <strong>Object Properties → Custom Properties</strong>。竹篓上有三个标记。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>本件的值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module</code></td>
+<td><code>Basket</code></td>
+<td>对应整组篓子的原型</td>
+</tr>
+<tr>
+<td><code>UE_cm</code></td>
+<td><code>(342, −114, 0)</code></td>
+<td>生成场景时记录的 UE 世界坐标，单位是厘米</td>
+</tr>
+<tr>
+<td><code>collision</code></td>
+<td>开启</td>
+<td>表示原关卡希望这个对象挡住角色。FBX 不会据此自动生成碰撞</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>先把下表抄下，再清变换。</strong> 自定义属性随复制一起带到新对象上，手动移动后 <code>UE_cm</code> 仍保留旧值，实时位置以 <strong>Item</strong> 里的数为准。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>Blender 的 Location，界面显示 cm</th>
+<th style="text-align: right;">Blender 的 Rotation Z</th>
+<th>UE 的 Location，cm</th>
+<th style="text-align: right;">UE 的 Yaw</th>
+<th style="text-align: right;">三轴等比缩放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Basket_0236</code></td>
+<td>(342, 114, 0)</td>
+<td style="text-align: right;">−28°</td>
+<td>(342, −114, 0)</td>
+<td style="text-align: right;">28°</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td><code>Basket_0237</code></td>
+<td>(418, 218, 0)</td>
+<td style="text-align: right;">−11°</td>
+<td>(418, −218, 0)</td>
+<td style="text-align: right;">11°</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr>
+<td><code>Shutter_0032</code></td>
+<td>(1110, 350.4, 92)</td>
+<td style="text-align: right;">73°</td>
+<td>(1110, −350.4, 92)</td>
+<td style="text-align: right;">−73°</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div><p>本例这些对象没有父对象，只绕 Z 轴旋转。从 Blender 的<strong>厘米显示值</strong>手填到 UE，X 和 Z 原样抄，Y 和绕 Z 的角度各反号一次，Scale 照抄。若界面改为显示米，第一只篓子的位置会读作 <code>(3.42, 1.14, 0) m</code>，先乘 100 再换 Y 的符号。若抄的是 <code>UE_cm</code>，直接填到 UE 的 Location。</p>
+<p>这套换算用于手填关卡位置。FBX 自身按下文约定处理坐标轴，导出前不做 Y 轴镜像。只要看到 Scale Y 变成负值，先检查是否把位置的负号错填到了缩放上。</p>
+<h3>4　制作独立的导出副本，把原点送回零点</h3>
+<p>在对象模式重新单选 <code>Basket_0236</code>。此时 <strong>Dimensions</strong> 约为 <strong>38.714 × 38.714 × 52.710 cm</strong>，这是放进院里缩小过的一只。</p>
+<ol>
+<li>鼠标移回 3D 视图，按 <code>Shift+D</code>，立刻单击右键取消跟随鼠标的移动。副本仍然存在，并与原件暂时重合。保持新副本被选中，按 <code>F2</code> 改名为 <code>SM_Lab_Basket01</code>。按 <code>M → New Collection</code>，给它单独建一个 <code>Export_Lab</code> 集合。</li>
+<li>确认副本的绿色三角图标下已换成独立网格，默认会看到近似 <code>SM_HC_Basket.001</code> 的名字。副本网格应只有一个用户，单用户时通常不显示人数按钮。如果仍与原件共用，选 <strong>Object → Relations → Make Single User → Object &amp; Data</strong>。<a href="https://docs.blender.org/manual/en/4.5/scene_layout/object/editing/relations/make_single_user.html" target="_blank" rel="noopener noreferrer">单用户操作说明</a>里也列出了材质的单独处理选项。这里不改共享材质。</li>
+<li>保持只选副本，按小键盘 <code>/</code>，或点 <strong>View → Local View → Toggle Local View</strong> 进入<a href="https://docs.blender.org/manual/en/4.5/editors/3dview/navigate/local_view.html" target="_blank" rel="noopener noreferrer">局部视图</a>。院子暂时消失。局部视图只改变当前视口里能看到什么，导出时还要勾选仅导出所选对象。</li>
+<li>在 <strong>Object Mode</strong> 下依次按 <code>Alt+G</code> 清除位置、<code>Alt+R</code> 清除旋转、<code>Alt+S</code> 清除缩放。副本会移到世界原点，可能移出画面，再按小键盘 <code>.</code> 聚焦。无快捷键时用 <strong>Object → Clear</strong> 逐项操作。</li>
+<li>检查位置和旋转均为 <code>(0,0,0)</code>，缩放为 <code>(1,1,1)</code>。尺寸现在为 <strong>42.543 × 42.543 × 57.923 cm</strong>。朝向正前方看，篓底落在 Z = 0，橙色对象原点位于底面中央。绿色三角图标下的 <strong>UV Maps</strong> 中应有一层 <code>SurfaceUV</code>。</li>
+</ol>
+<p><strong>为什么这里用 Clear？</strong> 缩放 0.91 只属于第一只竹篓。Clear Scale 可以恢复 1 倍原型。若使用 <code>Ctrl+A → Scale</code>，0.91 会写进网格，右边的 Scale 虽然也显示 1，高度却仍只有 52.71 cm。再给 UE 对象填 0.91 就会缩小第二次。应用变换时没有永久的“反应用”按钮。误按后立刻 <code>Ctrl+Z</code>，或从原件重新复制。若确实要做一个固定小号的新网格，另存一份独立副本后再应用它的缩放，导入后保持 1 倍。</p>
+<h4>如果之前把篓子的原点改到了半空</h4>
+<p>原文件中的篓底已有原点，通常可以直接跳过。最稳妥的恢复方式是重新取一个干净副本。若已经做了造型修改，只想修复这只篓子的枢轴，可在独立副本上这样做。</p>
+<ol>
+<li>先另存一个新的练习版本。恢复零旋转和单位缩放，进入局部视图，<code>Tab</code> 切到编辑模式，主键盘 <code>1</code> 选点，<code>Alt+A</code> 全部取消。用 <strong>View → Viewpoint → Bottom</strong> 从下往上看，关闭 X-Ray。</li>
+<li>本件篓底有一个正中心顶点。只选这个点，<code>Shift+S → Cursor to Selected</code>。回到对象模式，选 <strong>Object → Set Origin → Origin to 3D Cursor</strong>，再按 <code>Alt+G</code>。此时篓底中心和世界原点重合。</li>
+<li>从侧面复查篓底并按 <code>Shift+S → Cursor to World Origin</code> 归位游标。若底面已重新拓扑、没有这个点，请改从保留的原件取基准。窗扇的原点在合页边，换成几何中心会使开窗动作绕中间打转。</li>
+</ol>
+<h3>5　导出这一个 FBX</h3>
+<p>再次确认 3D 视图左上角为 <strong>Object Mode</strong>，选中的只有 <code>SM_Lab_Basket01</code>。选 <strong>File → Export → FBX (.fbx)</strong>，在练习目录下新建 <code>SM_Lab_Basket01.fbx</code>。右侧设置按下表填写。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Include</td>
+<td>勾 <strong>Selected Objects</strong>，关 Active Collection，只保留 <strong>Mesh</strong>，关 Custom Properties</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>Scale <strong>1.00</strong>，Apply Scalings 选 <strong>FBX Units Scale</strong>，开启 Apply Unit 和 Use Space Transform，关闭 Apply Transform</td>
+</tr>
+<tr>
+<td>轴向</td>
+<td>Forward 选 <strong>−Y Forward</strong>，Up 选 <strong>Z Up</strong></td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>Smoothing 选 <strong>Face</strong>，关闭 Apply Modifiers、Tangent Space。本件没有修改器</td>
+</tr>
+<tr>
+<td>文件与动画</td>
+<td>Path Mode 选 <strong>Strip</strong>，关闭 Embed Textures 和 Bake Animation</td>
+</tr>
+</tbody>
+</table>
+</div><p>点 <strong>Export FBX</strong>。这份 FBX 保留几何、UV 和材质槽，贴图不嵌入。导出后可以再按 <code>/</code> 回到全局视图，点掉 <code>Export_Lab</code> 集合的眼睛，免得世界原点冒出一只额外的篓子。原来的 12 只不会因此消失。</p>
+<p><strong>可选的小测试。</strong> 启动第二个 Blender 窗口或保存练习副本后新开空文件。删除默认物体，通过 <strong>File → Import → FBX</strong> 导入刚才的文件。应只出现一个对象。若单位显示为米，高度应约 0.57923 m。若需要看原始网格统计，打开 <strong>Overlays → Statistics</strong>。本例有 5,606 个顶点、4,684 个多边形，三角化后 9,312 个三角形。这三个数字代表不同的统计项。</p>
+<h3>6　在 UE 新建网格资产，摆出两只篓子</h3>
+<h4>导入前先隔开练习目录</h4>
+<ol>
+<li>在 UE 内容浏览器的 <strong>Content</strong> 下新建 <code>Practice/Basket</code>。点进该目录，确认没有同名网格。若已有 <code>SM_Lab_Basket01</code>，先用新编号命名 FBX，避免覆盖既有资产。</li>
+<li>本课按 UE 5.9 的传统 FBX 导入窗口写。若当前已经使用 <strong>FBX Import Options</strong>，可以跳过这一步。若弹出的是 Interchange 界面，取消导入，打开 <strong>Window → Output Log</strong>，在命令框输入 <code>Interchange.FeatureFlags.Import.FBX</code>，记录原值。再输入 <code>Interchange.FeatureFlags.Import.FBX 0</code>。本次导完后用同一命令加原值恢复。具体入口见 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 的 Interchange 说明</a>。</li>
+<li>在练习目录点 <strong>Import</strong>，选择 FBX。核对下表，选 <strong>Import</strong>。如果出现替换提示，先取消并检查目录与名字。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-import-options-reference-in-unreal-engine" target="_blank" rel="noopener noreferrer">FBX Import Options</a></th>
+<th>本例设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesh</td>
+<td>Static Mesh，关 Skeletal Mesh、Build Nanite、Auto Generate Collision</td>
+</tr>
+<tr>
+<td>Mesh → Advanced</td>
+<td>勾 Combine Meshes、Transform Vertex to Absolute，关 Bake Pivot in Vertex、Generate Lightmap UVs。本练习使用动态光</td>
+</tr>
+<tr>
+<td>Normal Import Method</td>
+<td><strong>Import Normals</strong></td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>Import Translation 和 Rotation 全为 0，Import Uniform Scale <strong>1</strong></td>
+</tr>
+<tr>
+<td>Miscellaneous</td>
+<td>勾 Convert Scene、Convert Scene Unit，关 Force Front XAxis</td>
+</tr>
+<tr>
+<td>Material</td>
+<td><strong>Do Not Create Material</strong>，关 Import Textures</td>
+</tr>
+</tbody>
+</table>
+</div><p>右键网格，若导入器给它加了额外后缀，按 <code>F2</code> 改回 <code>SM_Lab_Basket01</code>，然后保存。现在内容浏览器中应该能搜到独立的静态网格 <code>/Game/Practice/Basket/SM_Lab_Basket01</code>。这就是在 UE 项目中建立可复用的新网格资产。无需手工编辑资产注册表，也无需把 FBX 拷进引擎项目的 Content 目录。</p>
+<h4>检查尺寸、材质和碰撞</h4>
+<ol>
+<li>双击网格，查看 LOD 0 的 <strong>Approx Size</strong>，约 <strong>43 × 43 × 58 cm</strong>。核对 9,312 个三角形、一层 UV 和两个材质槽。UE 可能因法线和 UV 边界拆分渲染顶点，所以顶点数可以与 Blender 不同。</li>
+<li>在 <strong>Material Slots</strong> 里按名称分配。<code>Straw</code> 对应 <code>MI_HC_Straw</code>，<code>Rope</code> 对应 <code>MI_HC_Rope</code>。小院工程里可在 <code>Content/Harvest/Materials</code> 找到。若用空白工程，先用两个颜色不同的测试材质，或逐槽打开 <strong>Highlight</strong> 看分区。不要因为 FBX 首次呈灰色就改 UV。</li>
+<li>若要与案例的固定道具一致，在静态网格的详情里搜索 <strong>Collision Complexity</strong>，选 <strong>Use Complex Collision As Simple</strong>，并勾选 <strong>Double Sided Geometry</strong>。保存资产。只检查尺寸时可先关闭关卡对象的碰撞。如果准备用物理模拟让篓子滚动，需要另做简单碰撞。</li>
+<li>新建一张 <strong>Basic</strong> 练习关卡，另存为 <code>L_Lab_Basket</code>。只在练习关卡里将地面替换为标准 100 cm 的 Cube，位置设为 <code>(400, −160, −5)</code>，缩放设为 <code>(4,4,0.1)</code>。地面顶面恰好在 Z = 0。原小院里已有这两只竹篓，在原位置上再拖两只会重叠。</li>
+</ol>
+<h4>让同一份网格出现两次</h4>
+<p>从内容浏览器把新网格拖到练习关卡，在 <strong>Details → Transform</strong> 中输入第一行数据。按 <code>W</code> 切到移动工具，按住 <code>Alt</code> 拖动一个<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/transforming-actors-in-unreal-engine" target="_blank" rel="noopener noreferrer">移动轴箭头来复制关卡对象</a>。在副本上输入第二行。两个对象的 Static Mesh 栏都应指向同一份 <code>SM_Lab_Basket01</code>。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>关卡对象</th>
+<th>Location cm</th>
+<th style="text-align: right;">Rotation 的 Z / Yaw</th>
+<th>Scale X、Y、Z</th>
+<th style="text-align: right;">预期高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>篓一</td>
+<td>(342, −114, 0)</td>
+<td style="text-align: right;">28°</td>
+<td>(0.91, 0.91, 0.91)</td>
+<td style="text-align: right;">52.71 cm</td>
+</tr>
+<tr>
+<td>篓二</td>
+<td>(418, −218, 0)</td>
+<td style="text-align: right;">11°</td>
+<td>(0.76, 0.76, 0.76)</td>
+<td style="text-align: right;">44.02 cm</td>
+</tr>
+</tbody>
+</table>
+</div><p>两只篓底都应贴地。选第一只，看移动工具的坐标轴是否落在底部中心。临时将 Scale 三个值改成 1，高度应恢复约 57.92 cm，底部留在同一位置。按 <code>Ctrl+Z</code> 退回 0.91。如果篓底跟着升降，检查导出前是否把篓子移到了世界零点。若高约 58 m 或 0.58 cm，检查 FBX 单位换算，不要在每个对象上补一个 100 倍的缩放。</p>
+<h3>7　这次手工操作对应项目里的哪一步</h3>
+<ul>
+<li>制作时先为每种构件生成<strong>一份位于原点的网格</strong>，逐件导出 FBX。生产清单中有 70 种原型，其中 <code>TileRun6</code> 和 <code>Deck9</code> 在这次摆放中没有用到，所以重新打开文件能找到 68 种。这里的复制、隔离和清变换，是从已摆好的 1,021 个对象中取回单件原型的办法。</li>
+<li>组装清单 <code>plan.json</code> 把网格尺寸、材质槽与每次摆放的坐标、偏航、缩放分开保存。生产脚本从清单读取 UE 厘米数，写入 Blender 时转换为米并反转 Y 与偏航。手工从 Blender 回到 UE 时使用第 3 节的反向换算。</li>
+<li>引擎的批量导入步骤按材质槽名绑定材质实例，设置碰撞和构建选项，检查包围盒。已有同名网格时流程会复用它。手工导入到练习目录不会改写旧网格，也不会把新网格自动加入原来的摆放清单。</li>
+<li>配套的 18 件 FBX 练习包用于拼木屋和晒架，竹篓需按本课从完整 Blender 场景中取出。以后换一件构件也可照做，但别把所有枢轴都自动移到几何中心。</li>
+</ul>
+<p><strong>复核记录。</strong> 本课在 Blender 4.5.2 中从发布版文件提取独立副本，清除变换、导出后回读，并与项目原型 <code>SM_HC_Basket.fbx</code> 分别回读比较。两者尺寸、顶点数、多边形数、三角形数、<code>SurfaceUV</code> 及两个材质槽一致。UE 数据来自项目原型的实际导入记录。练习名下的新资产没有另行写入交付关卡。</p></div>
+<label class="ck"><input type="checkbox" value="kit"><span><strong>完成这一步</strong>　复制竹篓并导出单件。原件尺寸和摆放没有变化，试件在 UE 的底心能对齐地面。</span></label>
+<div class="chapnav"><a href="#bay">← 手搭一开间</a><a class="go" href="#seam">排错 · 山墙透天 →</a></div></section>
+<section id="seam" hidden><div class="sub">跟练 / 06　屋面交接与避让</div><h2>实例排错　从屋里看见山墙透天</h2><div class="deck">二　建模和组装　·　排错 · 山墙透天</div><div class="text"><p>正面看起来完整，站在屋里朝左右山墙抬头，却能从屋面下缘看见室外。第一版把上部山墙拆成 34 块、每块 20 cm 宽的直板。为了避开檩木，板顶都停在圆檩下沿。这样一来，檩木两侧、上方和斜坡接头就空出来了。两侧各取 330 个断面，沿屋脊方向向外发射探测线，第一版每个断面都能找到透缝。这就是为什么检查建筑时要进屋回头看。</p>
+<h3>先拿一块板试做</h3>
+<ol>
+<li>在 Blender 里隔离一侧山墙、五道檩木和两坡望板。切到沿檩木轴线看的正交视图。把木板放在梁架外面、下一道椽子里面，保留原来 5.6 cm 的厚度。</li>
+<li>选一块没有遇到檩木的板，移动左右两列顶点，分别贴到望板下表面。坡度为 0.69 时，沿水平方向走 20 cm，板顶两侧应差 13.8 cm。用一条水平边切平，会留下三角缝。</li>
+<li>把这块板复制到下一格，直到碰到檩木。暂时复制一份檩木当切刀，让这份切刀从板的正反两面伸出去。选中板，添加 <strong>Boolean</strong> 修改器，运算选 <strong>Difference</strong>，对象选切刀，求解器选 <strong>Exact</strong>。先隐藏切刀查看开孔，再决定是否应用修改器。保留原来的檩木，千万别把承托屋面的那一根删了。</li>
+<li>从山墙外侧和屋内各看一次。孔的上半圈和下半圈都要留板，孔壁有厚度，圆檩从开孔中穿出。若有细碎亮缝，核对开孔的边数与檩木截面。把孔改成更圆、更大的圆形，反而可能在多边形木材外留下缝。</li>
+</ol>
+<h3>这次脚本怎样批量处理</h3>
+<p>脚本里的山墙原点在建筑进深中间，局部 X 从 -340 到 340 cm。上部木板中心位于局部 Y=-19.2，外表面约为 -22，内表面约为 -16.4。与五道檩木相遇的位置依次是 X 为 -340、-170、0、170、340 cm。</p>
+<ul>
+<li>先算每一列顶点的板顶高度，单位为 cm。计算式是 <code>295 + 0.69 × (430 − |X|) + 10.5</code>。前两项给出椽底斜线，10.5 是本例椽子的竖向厚度。板顶最终贴在望板底面。</li>
+<li>拿出实际檩木端面的多边形。把多边形每个顶点的 X、所有板缝的位置和微倒角的位置合在一起排序。在每个 X 上作竖线，遇到檩木时记下两个交点，下交点以下和上交点以上各留一段木板。</li>
+<li>将每段轮廓沿厚度方向连接起来。孔内壁、底面、顶面和左右端头需要封边，相邻木板之间的内部重合面不要再留。正面与反面的顶点顺序相反，木纹沿竖直方向走。</li>
+<li>下面的砖墙也要贴合收细的木柱。第一版在屋内 220 cm 高度能穿过柱边看到室外。沿着柱子迎墙的四个小平面做一条窄木收口，从柱础顶一直收到梁下，避免把一根宽方木整个塞进圆柱。</li>
+</ul>
+<h3>怎么知道补好了</h3>
+<p>在 Blender 后台将左右两侧山墙和五道檩木放回实际位置。横向每隔 0.5 cm 取一列，从望板底向下每隔 0.49 cm 取一点，在屋面下约 85 cm 的范围内检查。两侧合计 470,992 条射线都击中了木板或檩木。墙下部另在 40、110、220 cm 高度检查两侧边缝。</p>
+<p>有一个容易忽略的误判。第一次复测把射线终点放在檩木的端头里面，部分射线起点和终点都在同一根木头内部，找不到穿过的表面。这会被误报成漏光。把探测线延伸到檩木端面以外，再核对到底击中了哪件物体，才能区分开孔和真正的缺口。</p>
+<p>最终一件山墙有 3,040 个三角面，其中上部斜切板占 2,440 个。检查未发现完全重合面、零面积三角形或零面积 UV 三角形。以上是网格和指定探测线路的结果，最终光照效果仍需在 UE 中复看。</p></div>
+<label class="ck"><input type="checkbox" value="seam"><span><strong>完成这一步</strong>　能找出檩下、檩两侧和椽底三种可能的缝隙。</span></label>
+<div class="chapnav"><a href="#kit">← 拆出一个可用模块</a><a class="go" href="#props">晒匾、绑绳和吊盘 →</a></div></section>
+<section id="props" hidden><div class="sub">跟练 / 07　圆匾与三脚架</div><h2>先做一只晒匾，再搭出一院晒货</h2><div class="deck">二　建模和组装　·　晒匾、绑绳和吊盘</div><div class="text"><p>从院门跑进来，最先经过的是人腰高的架子。这个距离能看见匾底、绳结和横条之间的空隙。先把一个空匾放稳，再换晒物，最后复制架子，比从一开始摆满院子更容易排查悬空。</p>
+<p><img alt="原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。" src="set02.jpg" loading="lazy"><span class="explain">原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。</span></p>
+<p>上图用 Blender 4.5、纯色材质和两盏面光检查造型。它把 14 件原型集中展示，实际场景的灯光与贴图另看 UE 实机画面。照片中的圆匾、浅色晒货、黄色晒货、红色晒货、深色晒货和局部遮挡能看清。圆匾内部的做法、三脚架背后那条腿和作物品种是这次的设计推断。晒匾与木架的使用方式可对照<a href="http://ent.people.com.cn/n1/2024/0826/c1012-40305757.html" target="_blank" rel="noopener noreferrer">篁岭晒秋的现场记录</a>和<a href="https://www.xinhuanet.com/politics/2018-09/23/c_129959399.htm" target="_blank" rel="noopener noreferrer">新华社皖南晒场报道</a>。</p>
+<h3>第一步　把可以替换的东西拆开</h3>
+<p>这组道具按厘米制作，原点放在每件道具底部的中心。局部 X 轴指向正房，Y 轴朝画面右边，Z 轴朝上。表中的名称是脚本传给导出器的名称。在 UE 内容浏览器里按名称中间的英文搜索即可。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>成组的部分</th>
+<th>保持独立的部分</th>
+<th>拆分依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长架的四条腿、两条边梁、横条和撑木</td>
+<td>架面上的两只匾</td>
+<td>架子的位置固定，晒物可按配色替换</td>
+</tr>
+<tr>
+<td>三层架的四根竹竿、各层横杆和绑绳</td>
+<td>三个高度各放一只匾</td>
+<td>可以空一层，也能交换上下顺序</td>
+</tr>
+<tr>
+<td>匾底、匾沿、绑线和该款晒物</td>
+<td>黄花、浅色切片、红椒、豆子和空匾五个版本</td>
+<td>在脚本里共用匾身，导出时每款合成一件，摆放时不用再逐粒搬运</td>
+</tr>
+<tr>
+<td>三脚杆、吊索、木盘与勺</td>
+<td>谷堆和零散谷粒</td>
+<td>吊点和脚位不能拆散，谷粒需要绕过通道单独补</td>
+</tr>
+</tbody>
+</table>
+</div><h3>第二步　沿着匾的剖面做形</h3>
+<ol>
+<li>在 Blender 的场景属性里设为公制，确认输入 <code>42 cm</code> 时得到半径 42 厘米。为了看到内壁，先把视图切到正交前视。以竖直 Z 轴为旋转轴，在 XZ 平面画一条从中心向外、翻到口沿、再回到中心的截面线。可以使用 <strong>Screw</strong> 修改器，角度 360°、螺距 0、步数 44，合并首尾。手工建模时也可以逐圈挤出圆边。</li>
+<li>先做平底。匾底中心高 0.8 cm，半径 31.7 至 32.4 cm 的一圈压到 Z=0，当作落在横条上的底圈。随后经过半径 35.5、高 0.8 的点，再经过半径 40、高 3.4 的点，到达半径 41.3、高 6.6 的外沿。翻回内侧，最后在高 1.64 的位置收回中心。完整坐标可在代码的 <code>basket_rim</code> 函数里逐个找到。</li>
+<li>沿口加一根主圈和两根较细的绕线。主圈的大半径为 40.94 cm，小半径为 1.06 cm，外径正好 84 cm。围绕圆心每隔 <code>360° ÷ 14</code> 做一对短绑绳，绳子要翻过内外两面。最外侧绑线让成品总宽增至约 84.94 cm。检查架子能否容纳它时，要把这多出来的一点也算进去。</li>
+<li>匾底的竹编用两组互相垂直的浅凸条，每隔 3.65 cm 排一条。遇到交点，一组凸起，另一组压低，下一格交换顺序。手工做时可以先画两格，一上一下，复制后隔行错开一格。模型用连续底面封住小缝，凸条只表现编织起伏。装满作物时省去被盖住的内侧编纹，保留玩家从架下看得到的底纹。</li>
+<li>打开面朝向检查，绕到下面再看一次。发现匾壁内侧或底面整片消失，先检查面朝向和回折的剖面方向。底圈应当是最低点，编纹最低处应比底圈高。</li>
+</ol>
+<h3>第三步　让四种晒物有不同的轮廓</h3>
+<p>先在匾内做一层边缘参差的薄堆，边缘约高 2.8 cm，中心约高 4.9 cm。用半径控制高度，再给表层加小起伏。外圈略收在匾沿里面，留下能看见竹编的边。若整片颜色一直顶到口沿，斜看时很像液体。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>表层造型</th>
+<th style="text-align: right;">三角面数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TrayEmpty</code></td>
+<td>内外都做浅浮雕编纹</td>
+<td style="text-align: right;">9,848</td>
+</tr>
+<tr>
+<td><code>TrayGold</code></td>
+<td>132 朵花，每朵一圈 14 个交替长短的点围住深色花心</td>
+<td style="text-align: right;">15,432</td>
+</tr>
+<tr>
+<td><code>TrayPale</code></td>
+<td>194 片不等大的薄片，边缘微翘，厚度方向单独留一圈皮色</td>
+<td style="text-align: right;">15,024</td>
+</tr>
+<tr>
+<td><code>TrayChili</code></td>
+<td>172 根弯椒，从粗肩到尖头逐段收细，蒂梗另做</td>
+<td style="text-align: right;">19,736</td>
+</tr>
+<tr>
+<td><code>TrayBeans</code></td>
+<td>468 粒扁豆，深紫色里混少量浅色</td>
+<td style="text-align: right;">17,400</td>
+</tr>
+</tbody>
+</table>
+</div><p>表面分布使用固定种子。第 i 个点的半径按 <code>可用半径 × sqrt((i + 0.5) / 总数)</code> 计算，极角每次转约 137.5°，最后再加少量随机偏移。可以先把总数降到 20 观察。把根号去掉会让中心堆得很密，周边露出大块空面。改回根号后，同样数量的点能较均匀地铺满圆面。近景再给大小和朝向加变化。</p>
+<h3>第四步　放到架上，再验证落点</h3>
+<p>先让架子不旋转，缩放保持 1。下面是匾底相对于架子原点的位置。若架子已经旋转，先把匾作为同组物件或子物体放好，再一起旋转，不能直接把局部 X 偏移加到世界 X 上。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>架子</th>
+<th>承托做法</th>
+<th>每只匾底的位置，单位 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DryingRack</code></td>
+<td>两根边梁中心高 77、厚 5，梁顶高 79.5。上面放 17 条厚 2.5 的横条，承托面高 82</td>
+<td><code>(-50, 0, 82)</code>、<code>(50, 0, 82)</code></td>
+</tr>
+<tr>
+<td><code>DryingTower</code></td>
+<td>四根竹柱分布在 X、Y 各为 ±34 的四角。每层先绑两根托杆，再在 X 为 ±18 的位置铺承条</td>
+<td><code>(0, 0, 29)</code>、<code>(0, 0, 67)</code>、<code>(0, 0, 105)</code></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>在 UE 里试摆一组。</strong> 在空地上拖入长晒架，记下“细节 → 变换 → 位置”。假设它的位置是 <code>(400, -250, 0)</code>，拖入空匾后将位置改为 <code>(350, -250, 82)</code>。复制一次，把第二只改为 <code>(450, -250, 82)</code>。选中后一只，在静态网格体组件的网格栏换成 <code>TrayGold</code>。底圈应留在原处。最后把三件一起移到合适的位置。若只用整个模型的最高点定位，会读到 82.08 cm，那是边缘的木钉帽。</p>
+<p><strong>别只看正面。</strong> 从上方量出每根竹柱到匾心的距离，约为 <code>34 × √2 = 48.08 cm</code>。保守地扣除 2.98 cm 的竹节外半径和约 42.48 cm 的匾沿绑线半径，还剩约 2.62 cm。这点余量不适合再把匾横移四五厘米。想打破重复感，优先转动匾本身，或换一款晒物。再切到侧视，检查匾底是否恰好落在两侧承条上。</p>
+<h3>第五步　用同样的方法补足生活道具</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>造型和接触重点</th>
+<th style="text-align: right;">三角面数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DryingRack</code></td>
+<td>约 210 × 106 cm，腿与边梁之间的斜撑分别做平头和竖直肩口</td>
+<td style="text-align: right;">3,108</td>
+</tr>
+<tr>
+<td><code>DryingTower</code></td>
+<td>最高 122 cm，竹节、顶部空腔和绕过两件竹木的绑绳可见</td>
+<td style="text-align: right;">6,544</td>
+</tr>
+<tr>
+<td><code>GrainHeap</code></td>
+<td>约 172 × 173 cm，高约 36 cm，顶点偏离正中。用实际三角面上的坐标撒谷粒</td>
+<td style="text-align: right;">15,552</td>
+</tr>
+<tr>
+<td><code>GrainSpill</code></td>
+<td>约 109 × 67 cm，几簇稀密不同的散粒。放在平坦处，避开台阶断边</td>
+<td style="text-align: right;">3,088</td>
+</tr>
+<tr>
+<td><code>TripodPan</code></td>
+<td>高 188 cm，三杆在接近顶端的位置靠拢并错开。盘缘三只绳眼共用上方吊点</td>
+<td style="text-align: right;">4,080</td>
+</tr>
+<tr>
+<td><code>WineJar</code></td>
+<td>先旋转出圈足、肚、肩和口沿，红布褶边贴着肩部收口，再绕两圈绳</td>
+<td style="text-align: right;">5,146</td>
+</tr>
+<tr>
+<td><code>Basket</code></td>
+<td>上窄下宽，纵向竹篾与横向凸带交叠。两侧提手回接筐沿</td>
+<td style="text-align: right;">9,312</td>
+</tr>
+<tr>
+<td><code>GrainBin</code></td>
+<td>木板分层，四角内衬立木。谷面在立木处留缺口</td>
+<td style="text-align: right;">5,634</td>
+</tr>
+<tr>
+<td><code>FishLine</code></td>
+<td>两根支柱托起横杆，悬挂三条长短不同的鱼，绳子在头部收住</td>
+<td style="text-align: right;">3,672</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>谷粒为什么能贴着斜面？</strong> 对谷堆上的一个三角面，记下三个顶点 A、B、C。取两个 0 到 1 的随机数 u、v，若它们的和大于 1，就同时把它们替换为 <code>1-u</code>、<code>1-v</code>。用 <code>u×A + v×B + (1-u-v)×C</code> 得到三角面上的位置。这样取到的高度跟着真实坡面走，即使后来把堆顶移偏也不会按旧的圆锥高度撒粒。谷粒的下半部略埋在堆里，边沿最后一圈限制在地面以上。</p>
+<p><strong>三根木杆为什么不能都指向同一点？</strong> 如果把三根圆杆的轴线交到一个点，绳子下面会有三根木头占着同一处。这里先在地面画半径 83 cm 的圆，三根腿相隔 120°。每根杆沿各自的切线平移 3.78 cm，向上经过 154 cm 高的绑扎区，再露出三截高低不同的杆头。最后沿杆外绕绳。模型复查时测三对轴线之间的最短距离，减去两根上段杆的保守半径后，最小还余约 0.14 cm。数值用于检查游戏模型的穿插，未模拟真实绑扎受力。</p>
+<h3>最后一遍检查</h3>
+<p>第一次检查发现，粮斗相邻木板和鱼尾两片分叉合起来有 15 对完全重合的内部面。成对移除这些面，再检查三角化后的面积和 UV。第二次检查发现，红布下沿的一块四边面在三角化后翻折。让内缘跟着外缘偏移，保持同一圈褶皱后再检查。</p>
+<p>最终在 Blender 4.5 后台重建了 14 件原型，合计 133,576 个三角面，未计重复摆放。脚本逐面检查未发现完全重合面、零面积三角形、零面积 UV 三角形或反折四边面。两个长架匾位分别有 40 个不同的底圈顶点落在横条顶面，三个立架匾位各有 8 个，四个象限都有支点。检查对象是原型和上表中的标准摆法。在关卡里缩放、旋转或把架子挪到斜坡后，还要重新看柱脚、匾底和角色通道。</p></div>
+<label class="ck"><input type="checkbox" value="props"><span><strong>完成这一步</strong>　托架与匾底有实际支点，检查过三条支脚和吊绳的关系。</span></label>
+<div class="chapnav"><a href="#seam">← 排错 · 山墙透天</a><a class="go" href="#aisle">排错 · 让开通道 →</a></div></section>
+<section id="aisle" hidden><div class="sub">跟练 / 08　摆放与支承检查</div><h2>给晒架找落点，给角色留路</h2><div class="deck">二　建模和组装　·　排错 · 让开通道</div><div class="text"><p>以下是道具摆入院子后的第一次位置复核。只改了摆放函数中的数字，没有改门、墙、棚或角色参数。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>改法</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>室内货架有 8 只匾离开了层板，其中两只擦进上层支撑</td>
+<td>室内地面高 18 cm，货架缩放 0.78。两层横板的局部中心高 37、108 cm，板厚均为 5 cm。匾底高度用地面高度加上板顶高度乘缩放</td>
+<td><code>18 + (37 + 2.5) × 0.78 = 48.81 cm</code>。另一层是 104.19 cm。每只匾底各有 64 个采样点与货架等高</td>
+</tr>
+<tr>
+<td>右侧陶罐卡在木墙和架腿里</td>
+<td>一只陶罐 Y 从 659 移至 691 cm，另一只从 555 移至 585 cm</td>
+<td>棚墙和架腿都不再与陶罐相交</td>
+</tr>
+<tr>
+<td>室内箩筐与粮斗、陶罐重叠</td>
+<td>其中一排的 X 从 1531 改为 1456 cm，靠左一排的 Y 从 -235 改为 -180 cm</td>
+<td>千万别把箩筐挪到门洞中间。回头看门和货架之间还能通行</td>
+</tr>
+<tr>
+<td>竹筐和金色晒匾压进谷堆，谷堆和长架侵入中间通道</td>
+<td>分开两筐与谷堆，金色匾由 (434, 349) 改为 (399, 363)，中间长架向左移 9 cm，调整两侧谷堆的位置和尺寸</td>
+<td>这批道具在中线左侧最近 83.037 cm，右侧最近 87.181 cm。用各自旋转后的局部包围盒再量一次，左右分别为 78.328、77.406 cm</td>
+</tr>
+</tbody>
+</table>
+</div><p>Blender 4.5 将 121 个道具实例分别和已放置的建筑、栅栏、棚架及其他道具比较。检测出的 83 组接触里，58 组是架面或屋内地面的正常承托，25 组是散粒与谷堆、散粒之间的交叠。离地的 58 件都能从底部命中支承面。庭院地面按 Z=0 计算，未计后加的景观和植被。以上数据只说明这一批摆位，通道还需要用实际角色和镜头验证。</p></div>
+<label class="ck"><input type="checkbox" value="aisle"><span><strong>完成这一步</strong>　量清最靠近通道的杆脚和器皿。移动任何一件之后重新核查。</span></label>
+<div class="chapnav"><a href="#props">← 晒匾、绑绳和吊盘</a><a class="go" href="#designer">SD · 瓦、木、泥 →</a></div></section>
+<section id="designer" hidden><div class="sub">跟练 / 09　Substance 3D Designer</div><h2>晒场小院 · 从一片灰瓦学会做三套材质</h2><div class="deck">三　材质和地表　·　SD · 瓦、木、泥</div><div class="text"><p>在屋脊上方拍一张图，再从院门仰拍一张。第一张主要看成片瓦垄是否连续，第二张却能看见瓦口内壁。两张图提示我们怎样分工。用模型留住边缘和遮挡，用 Designer 做坡面上的大片重复，再把地面接触位置交给 UE。</p>
+<p>本节用 <strong>Substance 3D Designer 15.1.0</strong> 编译和导出。三张原生母图只依赖 Designer 内置库，不需要外部照片。文件中的数字是为这个院子选的游戏尺度，不代表古建定制。先看<a href="#reference">实物取样和取舍</a>。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>一次重复覆盖的实物尺寸</th>
+<th>打开节点图</th>
+<th>直接调参的编译包</th>
+<th>贴图方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>灰瓦 240 × 240 cm</td>
+<td><a href="HC_Roof.sbs" download="">HC_Roof.sbs</a></td>
+<td><a href="HC_Roof.sbsar" download="">HC_Roof.sbsar</a></td>
+<td>U 沿屋檐，V 由脊到檐</td>
+</tr>
+<tr>
+<td>旧木 200 × 200 cm</td>
+<td><a href="HC_Wood.sbs" download="">HC_Wood.sbs</a></td>
+<td><a href="HC_Wood.sbsar" download="">HC_Wood.sbsar</a></td>
+<td>U 顺长纹</td>
+</tr>
+<tr>
+<td>院地 300 × 300 cm</td>
+<td><a href="HC_Earth.sbs" download="">HC_Earth.sbs</a></td>
+<td><a href="HC_Earth.sbsar" download="">HC_Earth.sbsar</a></td>
+<td>XY 平铺，单位厘米</td>
+</tr>
+</tbody>
+</table>
+</div><p>三张图用于同一个场景，可先横向比较未打光的底色。网页小样为单独导出的 512² 位图，UE 生产贴图为 2048²。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>屋面</th>
+<th>门柱、木架、棚板</th>
+<th>院地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="青灰瓦的底色" src="roof-basecolor.png" loading="lazy"></td>
+<td><img alt="顺长轴的旧木底色" src="wood-basecolor.png" loading="lazy"></td>
+<td><img alt="硬土地面的底色" src="earth-basecolor.png" loading="lazy"></td>
+</tr>
+<tr>
+<td><a href="roof-height.png">看高度</a> · <a href="roof-normal_dx.png">看 DX 法线</a></td>
+<td><a href="wood-height.png">看高度</a> · <a href="wood-normal_dx.png">看 DX 法线</a></td>
+<td><a href="earth-height.png">看高度</a> · <a href="earth-normal_dx.png">看 DX 法线</a></td>
+</tr>
+</tbody>
+</table>
+</div><h3>先做一个能看懂结果的实验</h3>
+<ol>
+<li>用 Designer 打开 <code>HC_Roof.sbs</code>。在 Explorer 展开包，双击同名图。保留原件，在自己的目录里另存副本。</li>
+<li>沿图找到最右侧的 <strong>08 输出</strong> 框。双击 <code>Height</code> 前一节点，在 2D 视图查看灰度。亮处高，暗处低。横向应能数到 8 条宽亮带。</li>
+<li>查看图本身的 Properties，展开 <strong>Input Parameters → Preview</strong>。将“搭接排数” <code>Rows</code> 从 12 改成 9，核对纵向瓦口数量变了，横向仍是 8 垄。恢复 12。</li>
+<li>将“瓦口高差” <code>Lap</code> 从 0.72 改到 0。宽亮带仍在，横向叠口的高度落差消失。底色里的逐片色差仍会保留。再把 <code>Lap</code> 调回 0.72。</li>
+<li>退出 Preview 前决定是否保留。临时试值无需保存，想把它当新默认值时再点 <strong>Apply</strong> 并另存。若 Preview 置灰，先退出上下文编辑，单独打开源图。<a href="https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter?lang=en" target="_blank" rel="noopener noreferrer">Adobe 的参数预览说明</a></li>
+</ol>
+<p>刚才三个操作分别改变了排数、叠口和默认值。后面每次只改一个量，保留同样的 UV、相机和光线，才容易判断哪一层出了问题。</p>
+<h3>第一课 · 灰瓦，先做剖面</h3>
+<p><img alt="屋面各阶段的实渲中间图和连接关系" src="roof-flow.svg" loading="lazy"><span class="explain">屋面各阶段的实渲中间图和连接关系</span></p>
+<h4>跟着 01 和 02 框搭出一垄</h4>
+<ol>
+<li>在图的空白处按空格搜索 <strong>Gradient Linear 1</strong>。一条渐变代表从一端走到另一端。用 <strong>Transformation 2D</strong> 转 90°，使变化沿 U 横穿屋面。</li>
+<li>接 <strong>Gradient Map</strong>，把五个示范灰度点设在下表位置，再接 <strong>Grayscale Conversion</strong>。这个简化截面能先搭通流程。成品图在两肩多加了几段，保留偏陡的瓦脚。</li>
+<li>在 <strong>Tile Generator Grayscale</strong> 中把 Pattern 选成 <strong>Image Input</strong>，将截面接到第一路图案输入。X Amount 设 8，Y Amount 设 12。先关掉随机旋转和位置扰动。</li>
+<li>单独用原来的纵向渐变经另一组 <strong>Gradient Map</strong> 做上缘薄、下缘厚的搭接坡。近底端留一个很窄的快速落差。把它也送进 8 × 12 阵列。若瓦口上翻，先检查模型 V 的方向。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>横向位置 U</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">0.25</th>
+<th style="text-align: right;">0.5</th>
+<th style="text-align: right;">0.75</th>
+<th style="text-align: right;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>示例灰度</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.025</td>
+</tr>
+</tbody>
+</table>
+</div><p>灰度 1 位于筒瓦冠部。两侧边界同高，刚好与相邻单元共同围成凹槽。240 cm ÷ 8 得到 30 cm 的垄距，240 cm ÷ 12 得到 20 cm 的<strong>可见</strong>排距。被盖住的部分不用再加进排距里。</p>
+<h4>让瓦口、阴缝和颜色对齐</h4>
+<ul>
+<li><strong>02 阵列</strong>里同一根剖面还接一条 Levels，提取高起的筒瓦范围。把板瓦的叠口沿坡移 0.31 排，再用这张遮罩在两路叠口之间切换。这样不会出现一道横线穿过整片屋面。</li>
+<li><strong>03、04 框</strong>用 Perlin Noise 和少量斑点驱动 Directional Warp。将相同的方向扰动给瓦口和窑色分区，避免颜色越过搭接边。小心 <code>Drift</code> 变大后产生的破碎感，先从 1.65 试起。</li>
+<li><strong>05、06 框</strong>将顺坡细纹限制在局部灰区。单瓦深浅和陶胎色分别调，<code>Stain</code> 控制积灰。镜头里明亮的反光由法线、粗糙度和光源共同决定，别在底色中画一道白光。</li>
+<li><strong>07、08 框</strong>让积灰处更哑，用高度生成 AO 和两种格式的法线。UE 用 <code>normal_dx</code>。粗糙度控制 <code>Rough</code> 默认 0.405，加入表面变化后的实测均值约 0.478。</li>
+</ul>
+<p><strong>上模型</strong>。筒瓦中心在 U = (i + 0.5) ÷ 8，i 从 0 到 7。第一垄宽亮带的中心离左边 15 cm。若一个可复用屋面模块宽 120 cm，它应占 0.5 个 U 周期，刚好排 4 垄。相邻模块从上块的终点接着走。V 用顺坡弧长除以 240 cm，避免屋檐弯起处突然变密。靠近檐头、垂脊和屋脊单独收边，实体瓦口中心与上方亮带逐垄对齐。</p>
+<h3>第二课 · 旧木，把纹理顺到构件上</h3>
+<p><img alt="从年轮和节眼到可平铺木材的实渲节点路径" src="wood-flow.svg" loading="lazy"><span class="explain">从年轮和节眼到可平铺木材的实渲节点路径</span></p>
+<p><strong>先给两根梁做试片。</strong> 取一根 4 m 横梁和一根 3 m 竖柱。把两者的长轴都展开到 U，横梁 U 跨 2，竖柱 U 跨 1.5。纹理本身没有板缝，可以共用。板与板之间的分割、转折、端面和倒角仍靠模型处理。近景木材横断面需要单独处理年轮，这套长纹不含端纹图。</p>
+<ol>
+<li><strong>01 木节</strong>用 Tile Generator 的钟形图案疏密地排开。对同一张木节图沿 V 分别偏移 +0.0048 和 −0.0048，再取有正负的差，映射到中灰附近。中灰处不推，亮暗两侧将木纹向相反方向挪开。</li>
+<li><strong>02 生长线</strong>用 Gradient Linear 1 重复 23 组，Gradient Map 控制宽浅带与窄深带。叠加两档 Anisotropic Noise，试用 14 × 297 和 23 × 752。Y 方向变化频繁，长线自然沿 X，也就是 U。</li>
+<li><strong>03 纹理会合</strong>让年轮、细丝、短裂经过同一组弯曲与绕节。把 <code>Bow</code> 从 11.6 降到 0，观察主纹趋直。将 <code>Cull</code> 推到 1，木节和绕节变化应在一起消失。恢复为 0.64。</li>
+<li><strong>04、05 框</strong>先用 Levels 取出少量暗丝，再乘一个变化缓慢的灰度遮罩。只有选中的裂口才下切到高度里。默认 <code>Checks</code> 为 0.39。试验中将其调到 0，约 4.91% 的高度像素发生明显变化。</li>
+<li><strong>06、07 框</strong>用同一组木纹分别映射出暖褐色与晒灰色。将 <code>Weather</code> 从 0.83 改为 0，颜色变暖，木节位置应当保持。晒灰程度与裂口深度互相独立。</li>
+</ol>
+<p><strong>检查</strong>。若木板出现横向环纹，先看 UV 长轴。若整个木棚都有一条笔直的黑缝，排查是否把整套分板材质又贴到了单板上。木节按固定间距重复时，可给不同木件添加沿 U 的相位偏移，同一根贯通木梁要保持连续。</p>
+<h3>第三课 · 院地，先看两层高度再铺粉土</h3>
+<p><img alt="土床、碎砾、压实层和浮尘遮罩的节点关系" src="earth-flow.svg" loading="lazy"><span class="explain">土床、碎砾、压实层和浮尘遮罩的节点关系</span></p>
+<ul>
+<li><strong>01 土床</strong>用 Perlin Noise 和 Clouds 2 摆出大尺度的缓起伏。把它映射到一个 3 m 的正方形。若只观察 10 cm 的局部，很难判断大块分布是否重复。</li>
+<li><strong>02 土块</strong>用两档 Cells 3 形成疏密不同的土皮。要保留开阔平整的晒场，所以只在云斑选中的区域出现深碎边。将 <code>Crust</code> 从 0.43 改到 0 可检查它对地面的贡献。</li>
+<li><strong>03 砂砾</strong>用 39 × 39 的钟形阵列做少量颗粒，再用 Crystal 1 小幅推歪轮廓。把 <code>PebbleCull</code> 从 0.47 拉到 1 会去掉这一组较大颗粒，细土仍然保留。</li>
+<li><strong>04、05 两层高度</strong>。压实层有土皮和颗粒，粉土层沿用同一张大土床，细节更碎、更缓。先把粉土高度缩小到一半并加 0.5，再减去一半压实层高度。就算结果为负，灰度中仍能保留差异。用 Add Sub 把居中的差值加回低洼遮罩，经 Levels 选出积粉区，再乘上 <code>Silt</code>。</li>
+<li><strong>06、07 颜色和反光</strong>。把同一张积粉遮罩接进高度、色彩和粗糙度分支，再根据最终高度生成法线。否则会出现碎砾已经被粉土盖住，反光里仍然突起的现象。</li>
+</ul>
+<p><strong>试验</strong>。将 <code>Silt</code> 从 0.67 降到 0。512² 试验图约 18.99% 的高度像素发生了超过一个 8 位色阶的变化。若整片路都变成一样的浅灰，先单看 05 框最后的遮罩，检查黑白方向和 Levels 范围。</p>
+<h3>导出给 UE</h3>
+<h4>用 Designer 界面</h4>
+<p>在 Explorer 右击图，选择 <strong>Export Outputs as bitmaps</strong>。确定输出分辨率为 2048 × 2048，选择 <code>basecolor</code>、<code>normal_dx</code>、<code>RMAH</code>，以 8 位每通道 TGA 导出。RMAH 要保留 Alpha。需要高精度高度时另导出 16 位 <code>height</code>。<a href="https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps" target="_blank" rel="noopener noreferrer">Adobe 导出说明</a></p>
+<h4>用随附的命令行工具</h4>
+<p>下载并解压 <a href="HC_Substance.zip" download="">Designer 母图与导出脚本包</a>，保留 <a href="Export-Harvest.ps1" download="">Export-Harvest.ps1</a> 与 <code>source</code> 的相对位置。在解压目录用 PowerShell 7 运行。下面的安装目录替换成自己电脑上能找到 <code>sbsrender.exe</code> 的文件夹，输出选一个全新的绝对路径。</p>
+<pre><code class="language-powershell">$designer = Read-Host '粘贴 Designer 安装目录'
+$dest = Read-Host '输入新的输出目录绝对路径'
+./Export-Harvest.ps1 -DesignerDir $designer -Destination $dest
+</code></pre>
+<p>这次直接烘焙编译好的三个 SBSAR。若修改过原图，同时有 <code>sbscooker.exe</code> 与标准库，可以用另一条命令复编并单独导出屋面。</p>
+<pre><code class="language-powershell">$test = Read-Host '另选一个新目录保存试片'
+./Export-Harvest.ps1 -DesignerDir $designer -Destination $test -Materials Roof -Recompile -Size 512 -Set @{ Lap = 0 }
+</code></pre>
+<p>这条试验不会改写 SBS 母图。测试完后移除 <code>-Set</code> 并将尺寸换回 2048，再导入生产贴图。</p>
+<h4>连接材质</h4>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>以后缀识别</th>
+<th>纹理设置</th>
+<th>材质连接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_BC</code></td>
+<td>sRGB 开，默认压缩</td>
+<td>RGB → Base Color</td>
+</tr>
+<tr>
+<td><code>_N</code></td>
+<td>sRGB 关，Normalmap，绿色通道不再翻转</td>
+<td>RGB → Normal</td>
+</tr>
+<tr>
+<td><code>_RMAH</code></td>
+<td>sRGB 关，Masks，保留 Alpha</td>
+<td>R → Roughness，G → Metallic，B → Ambient Occlusion，A 留作高度</td>
+</tr>
+</tbody>
+</table>
+</div><p>在 UE 内容浏览器导入这三张图。创建材质后把纹理拖入图内，按表接线。三种材料的金属度都为 0。若一块干土亮得像金属，先查看 RMAH 有没有按另一种通道顺序误接。做新实例时可将三个采样都转成 Texture Sample Parameter 2D，再给每种材料指定成套贴图。<a href="https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine?lang=en-US" target="_blank" rel="noopener noreferrer">Epic 的遮罩说明</a>和<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine" target="_blank" rel="noopener noreferrer">材质实例步骤</a>可用于核对设置。</p>
+<h3>加练 · 让柱脚积灰跟着地面走</h3>
+<p>单张参考图不能证明原作使用了哪一种材质算法。下面是在平坦院地单独搭建的<strong>练习接法</strong>，不要求改变原有场景。先在测试柱上预览黑白遮罩，再按需要把它用于木材底色和粗糙度。</p>
+<ol>
+<li>取 Absolute World Position 的 B 通道得到世界高度 Z。用 Scalar Parameter 保存该柱脚接触的地面高度 <code>GroundZ</code>。地面起伏时，按世界 XY 采样已校准的地面高度图。模型自身的 RMAH.A 描述的是局部起伏，不能替代世界地面高度。</li>
+<li>接 <strong>Subtract → Abs</strong> 得到离地距离 d。令作用高度 <code>Band</code> 为 25 cm，用木头的局部高度 H 在边界处增加最多 3 cm 的起伏。材质中的数学关系如下。</li>
+</ol>
+<pre><code class="language-text">d = abs(WorldZ - GroundZ)
+u = saturate(1 - (d + (H - 0.5) * 6) / max(Band, 1))
+mask = u * u * WoodOnly
+</code></pre>
+<ol start="3">
+<li>暂时把 mask 接到一个无光照测试材质的 Emissive。设 H = 0.5，WoodOnly = 1，离地 0、12.5、25 cm 时，灰度依次应为 1、0.25、0。移动相机，灰带应该留在原处。</li>
+<li>用 mask 驱动 <strong>Linear Interpolate</strong>。A 接原木底色，B 接略偏土色的木材。另一路让干尘粗糙度小幅升高。WoodOnly 只允许木作参与，金属、屋瓦、灯笼和悬空楼板都要排除。</li>
+</ol>
+<p>相机距离适合控制远处细节淡出。要找侧面最近的遮挡物，可另学 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine" target="_blank" rel="noopener noreferrer">Distance To Nearest Surface</a>。该节点需要生成网格距离场，接收面自身也可能进入距离场。它与柱脚到地表的竖向距离是两个不同的测量。</p>
+<h3>完成检查</h3>
+<ul>
+<li>在两个屋面模块交界处数瓦垄。中心间距保持 30 cm，檐口的实体盖瓦要与凸起对齐。</li>
+<li>检查门柱、横梁和棚板。木纹各自顺着构件延伸，位置和粗糙度同时换材质。</li>
+<li>从院门跑到院中，转身再看一次。检查地面是否有明显平铺边界，柱根污迹是否随镜头漂移，斜看瓦口是否露出空隙。</li>
+</ul>
+<p><a href="#proof">读取 27 个调参试验和换目录复编记录</a> · <a href="verify.json" download="">下载逐项核对数据</a></p></div>
+<label class="ck"><input type="checkbox" value="designer"><span><strong>完成这一步</strong>　打开一张母图，能从灰度变化追到高度、底色和法线三种输出。</span></label>
+<div class="chapnav"><a href="#aisle">← 排错 · 让开通道</a><a class="go" href="#weather">UE · 距离与积污 →</a></div></section>
+<section id="weather" hidden><div class="sub">跟练 / 10　材质节点与计算练习</div><h2>在 UE 里做柱脚积污、门口湿泥和远处法线衰减</h2><div class="deck">三　材质和地表　·　UE · 距离与积污</div><div class="text"><p class="insight">先用 <a href="distance-lab.html">距离计算器</a> 拖动三个滑块，随后返回这页连节点。这里从初版数值起步，<a href="#version">最终值见对照表</a>。</p><p>从院门跑到晒架旁，门柱根部的暗色应该停在原地，地上的湿斑也应留在原处。随着相机后退，原本清晰的纹理可以逐渐变柔。这三种变化各自需要一种距离。</p>
+<p>以下讲解对应 <strong>HarvestCourtyard</strong> 的两个父材质和创建实例时的参数。参考图只告诉我们画面看起来怎样，无法证明原作内部使用了哪种算法。文中的数值例子已按本案例公式复算，其中设为 0.5 的贴图采样是为了方便手算，不能当作实景截图的像素读数。</p>
+<p><img alt="三种距离的 UE 材质节点连线图" src="distance.svg" loading="lazy"><span class="explain">三种距离的 UE 材质节点连线图</span></p>
+<p><a href="distance.svg">放大查看中文连线图</a></p>
+<h3>准备一根门柱和一块地面</h3>
+<p>在内容浏览器打开 <code>内容 / Harvest / Materials</code>。双击材质实例，看 Details 里的 Parent，沿着父级打开节点图。用查找功能定位表内参数。父材质决定计算方式，实例负责给同一套计算指定贴图和参数。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>观察对象</th>
+<th>父材质</th>
+<th>从这个实例开始</th>
+<th>查找的参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门口立柱的圆木</td>
+<td><code>M_HC_Surface</code></td>
+<td><code>MI_HC_Log</code></td>
+<td><code>Soil</code>、<code>FootLevel</code>、<code>DirtHeight</code></td>
+</tr>
+<tr>
+<td>正房柱身</td>
+<td><code>M_HC_Surface</code></td>
+<td><code>MI_HC_Timber</code></td>
+<td><code>Relief</code>、<code>FarRelief</code></td>
+</tr>
+<tr>
+<td>院地</td>
+<td><code>M_HC_ThreshingGround</code></td>
+<td><code>MI_HC_Earth</code></td>
+<td><code>Center_Gate</code>、<code>Spread_Rack</code>、<code>WetStrength</code></td>
+</tr>
+</tbody>
+</table>
+</div><ol>
+<li>复制要试验的模型到测试区，复制材质实例并改名，在该模型的对应材质槽里换成副本。先勾选实例中参数左边的启用框再改数值，试验完关闭覆盖就能回到父材质的默认值。注意，父材质默认值与原实例覆盖值可能不同。</li>
+<li>想逐根接线时，另复制父材质，在副本上重建一条支路。为副本创建一个实例，照表填入目标实例的数值，再赋给测试模型。练习门口湿斑时，把测试平面放到指定的世界坐标附近，或把湿斑中心一起移到测试区。</li>
+<li>单看遮罩时，在测试副本里临时把 Shading Model 改成 Unlit，把灰度结果接 Emissive Color。黑色表示 0，白色表示 1。保持曝光固定，观察变化范围。要核对确切数值，可用下面的常量输入单独复算。屏幕经过色调映射，直接量截图亮度会引入误差。</li>
+</ol>
+<p>三张公共纹理分别叫 <code>Albedo</code>、<code>NormalDX</code>、<code>Packed</code>。它们使用 TexCoord 0。Packed 是线性数据，R 是粗糙度，G 是金属度，B 是 AO，A 是材质相对高度。<strong>Packed.A 是一张灰度图，世界坐标 Z 才有厘米单位。</strong></p>
+<h3>练习一 · 离相机越远，细纹越柔</h3>
+<p>这条支路在两个父材质中都有。用门口立柱的 <code>MI_HC_Log</code> 练习。</p>
+<h4>搭节点</h4>
+<ol>
+<li>放两个输入节点 <strong>Absolute World Position</strong> 和 <strong>Camera Position WS</strong>。接到 <strong>Distance</strong> 的 A、B，得到相机到当前表面像素的三维距离 d。它会随镜头移动。</li>
+<li>将 d 接 <strong>Subtract</strong> 的 A，B 接标量参数 <code>NearCm</code>，值 360。结果送进 <strong>Divide</strong> 的 A，B 接 <code>FadeCm</code>，值 1450。继续接 <strong>Saturate</strong>，将输出限制到 0～1。这个输出记作 t。</li>
+<li>建立 <strong>Linear Interpolate</strong>，简称 <strong>Lerp</strong>。A 接 1，B 接 <code>FarRelief</code>，Alpha 接 t。再乘 <code>Relief</code> 得到强度 S。</li>
+<li>再建一个 Lerp，A 接常量三维向量 (0, 0, 1)，B 接法线采样 <code>NormalDX</code>，Alpha 接 S。送到材质的 <strong>Normal</strong> 口。这里用切线空间里的平法线作起点。</li>
+</ol>
+<pre><code class="language-text">t = saturate((distance(WorldPosition, CameraPositionWS) - NearCm) / FadeCm)
+S = Relief * lerp(1, FarRelief, t)
+Normal = lerp((0,0,1), NormalDX, S)
+</code></pre>
+<p><strong><code>FadeCm</code> 表示过渡长度。</strong> 从 360 cm 开始，到 360 + 1450 = 1810 cm 时过渡结束。它必须大于 0。门柱实例的 <code>Relief</code> 是 0.86，<code>FarRelief</code> 是 0.5。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>d</th>
+<th style="text-align: right;">t</th>
+<th style="text-align: right;">强度 S</th>
+<th>应该看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>360 cm</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.86</td>
+<td>近处保留主纹</td>
+</tr>
+<tr>
+<td>1085 cm</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.645</td>
+<td>细纹开始柔和</td>
+</tr>
+<tr>
+<td>1810 cm 及更远</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.43</td>
+<td>保留约一半的近处强度</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>动手核对。</strong> 把 Distance 的输出临时换成 1085，预览 Saturate 应得到 0.5。接回相机后，保持看向同一根柱的节眼，沿视线后退。若柱脚积污也跟镜头后退，检查是否把相机距离误接进了第二条支路。</p>
+<p>这里衰减的是材质法线，轮廓、碰撞和网格三角面数都不随之改变。案例把 t 限制在 0～1，S 没有再限幅。例如屋面实例 <code>MI_HC_Roof</code> 的近处强度是 1.32，远处乘 0.8 得 1.056，两个值均高于 1，Lerp 会沿原方向继续增强。换新贴图时若高光闪烁，可从降低 <code>Relief</code> 开始对照。</p>
+<h3>练习二 · 把积污留在世界高度附近</h3>
+<p>院地中间设为 <strong>Z = 0 cm</strong>。通用父材质以世界高度为基准，默认从 <code>FootLevel = 1 cm</code> 起向上衰减，作用高度 <code>DirtHeight = 53 cm</code>。它不会自动寻找每一根柱子下面的台基。</p>
+<h4>搭节点</h4>
+<ol>
+<li>从 <strong>Absolute World Position</strong> 接 <strong>Component Mask</strong>，只勾 B，得到世界 Z。世界位置的 R、G、B 分别代表 X、Y、Z。</li>
+<li>取 <strong>Packed</strong> 的 A，减 0.5，再乘常量 23。将结果加到 Z 上。这样高度图会让积污边缘上下变化，极限偏移为 ±11.5 cm。</li>
+<li>减去标量 <code>FootLevel</code>，除以 <code>DirtHeight</code>，送入 <strong>Saturate → OneMinus</strong>。低处接近 1，高处逐渐回到 0。乘实例的 <code>Soil</code> 得到实际混合权重。</li>
+<li>将原底色 C 接 Lerp 的 A，C 乘 (0.24, 0.19, 0.15) 接 B，Alpha 接积污权重。另一只 Lerp 从原粗糙度过渡到 0.9，复用同一权重。两路分别接 <strong>Base Color</strong> 与 <strong>Roughness</strong>。</li>
+</ol>
+<pre><code class="language-text">zWarp = WorldZ + (Packed.A - 0.5) * 23
+dirt = (1 - saturate((zWarp - FootLevel) / DirtHeight)) * Soil
+C = Albedo.rgb * Tint
+R = saturate(Packed.R * RoughGain)
+BaseColor = lerp(C, C * (0.24,0.19,0.15), dirt)
+Roughness = lerp(R, 0.9, dirt)
+</code></pre>
+<h4>把一根门柱算清楚</h4>
+<p>把 Packed.A 暂时替换为常量 0.5。门柱圆木实例 <code>MI_HC_Log</code> 把 <code>Soil</code> 覆盖为 0.55，通用父材质的默认值是 0.42。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>世界 Z</th>
+<th>计算过程</th>
+<th style="text-align: right;">最终积污权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 或 1 cm</td>
+<td>低于或刚好到达起点</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td>27.5 cm</td>
+<td>(1 − 26.5 ÷ 53) × 0.55</td>
+<td style="text-align: right;">0.275</td>
+</tr>
+<tr>
+<td>54 cm</td>
+<td>(1 − 53 ÷ 53) × 0.55</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div><p>把中间一点的高度采样改成 0.75。局部被视作升高 5.75 cm，该点权重降到约 0.215。接回真实纹理后，原本笔直的污边会出现凹凸。</p>
+<p><strong>为什么正房柱脚颜色较浅？</strong> 正房 <code>SM_HC_Column</code> 的摆放基点在 Z = 25 cm，木作走 <code>MI_HC_Timber</code>，其 <code>Soil</code> 为 0.48。若在 Z = 25 cm 处取 H = 0.5，权重约为 (1 − 24 ÷ 53) × 0.48 = 0.263。把整根柱移高 60 cm，原有深色带会离开柱身。需要按不同台基自动跟随时，可以为不同高度的物件单设实例，或把地表高度图接入参考高度。这属于扩展做法。</p>
+<h3>练习三 · 在院门和晒架旁各画一块湿泥</h3>
+<p>院地父材质用世界 XY 放置中心，沿 Y 压窄范围。用同一张 Packed 的两次额外采样打破规则轮廓。它们都来自 UV0。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>采样</th>
+<th>接线</th>
+<th>在本案例的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始</td>
+<td>TexCoord 0</td>
+<td>读取正常尺度的粗糙、金属、AO</td>
+</tr>
+<tr>
+<td>大尺度</td>
+<td>TexCoord 0 × 0.318 → Packed.A</td>
+<td>改变湿斑边界、道路两侧分布和底色明暗</td>
+</tr>
+<tr>
+<td>小尺度</td>
+<td>TexCoord 0 × 2.14 → Packed.A</td>
+<td>给最终地面颜色叠加细微变化</td>
+</tr>
+</tbody>
+</table>
+</div><p>院地的原始贴图每 300 cm 重复一次。两次额外采样约每 943 cm 和 140 cm 重复，作用范围由湿区的世界坐标计算决定。</p>
+<h4>先做好一个椭圆</h4>
+<ol>
+<li>新建向量参数 <code>Center_Gate</code>。按 <strong>数值</strong> 输入 (126, 57, 0)，这些分量表示厘米。中心参数放在 <strong>Palette</strong> 组里，别把 126 和 57 当作显示颜色换算到 0～1。</li>
+<li>用 <strong>Subtract</strong> 计算世界位置减中心点，乘三维常量 (1, 1.85, 0)。第三个分量置零，使地表高度不参与水平方向的距离计算。把向量接 <strong>Distance</strong> 的 A，B 接 (0, 0, 0)。</li>
+<li>从大尺度 Packed 的 A 减 0.5 再乘 210，得到扰动 <code>delta</code>。加到刚算出的距离上，再除以 <code>Spread_Gate = 145</code>，依次接 <strong>Saturate → OneMinus</strong>。</li>
+<li>复制这一支，改用晒架的参数。两个结果相加再 <strong>Saturate</strong>，得到总湿度 wet。下面表里的半轴是扰动为零时的值。真实湿区由贴图变化打破轮廓。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>向量参数与 XYZ</th>
+<th style="text-align: right;">Y 系数 k</th>
+<th style="text-align: right;">Spread</th>
+<th style="text-align: right;">理想半轴 X / Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门口</td>
+<td><code>Center_Gate</code> = (126, 57, 0)</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;"><code>Spread_Gate</code> = 145</td>
+<td style="text-align: right;">145 / 78.4 cm</td>
+</tr>
+<tr>
+<td>晒架</td>
+<td><code>Center_Rack</code> = (702, 397, 0)</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;"><code>Spread_Rack</code> = 168</td>
+<td style="text-align: right;">168 / 102.4 cm</td>
+</tr>
+</tbody>
+</table>
+</div><pre><code class="language-text">delta = (macro.A - 0.5) * 210
+v = (WorldPosition - Center) * (1, k, 0)
+spot = 1 - saturate((distance(v, (0,0,0)) + delta) / Spread)
+wet = saturate(spotGate + spotRack)
+</code></pre>
+<h4>让湿区同时改变颜色、反光和细纹</h4>
+<p>在进入湿泥运算前，底色已乘 Tint 和大尺度明暗系数。湿区再做三件事。</p>
+<pre><code class="language-text">C = lerp(C, C * (0.39,0.51,0.73), wet * WetStrength)
+R = lerp(R, 0.145, wet)
+S = S * lerp(1, 0.28, wet)
+</code></pre>
+<p>最后把 C 乘以 <code>0.76 + 0.5 × micro.A</code>，再输出底色。R 接 Roughness，S 回到第一条法线支路的最后一个 Lerp。</p>
+<p><strong>动手核对。</strong> 在测试副本里用常量 0.5 替代 macro.A，令原粗糙度为 0.78。近处 <code>MI_HC_Earth</code> 的 <code>Relief</code> 是 0.85。在门口沿世界 X 方向移动，只看 y = 57 的一条线。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>世界位置 XY</th>
+<th style="text-align: right;">wet</th>
+<th style="text-align: right;">粗糙度 R</th>
+<th style="text-align: right;">法线强度 S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(126, 57)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.238</td>
+</tr>
+<tr>
+<td>(198.5, 57)</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.4625</td>
+<td style="text-align: right;">0.544</td>
+</tr>
+<tr>
+<td>(271, 57)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.85</td>
+</tr>
+</tbody>
+</table>
+</div><p>在第二个点改成 macro.A = 0.6，扰动为 +21 cm，湿度就变为 1 − (72.5 + 21) ÷ 145 ≈ 0.355。再去晒架测 (786, 397)，保持 macro.A 为 0.5，得到 1 − 84 ÷ 168 = 0.5。</p>
+<p><strong>把 <code>WetStrength</code> 设成 0，为什么仍有亮斑？</strong> 这个参数默认是 0.86，只影响改色。粗糙度和法线仍然读取 wet。要做完整干湿对照，在测试副本里把最终 wet 临时换成 0，再统一换回去。</p>
+<h4>院路两侧为何还有色差</h4>
+<p>从世界位置的 G 取 Y，接 <strong>Abs</strong> 得到距路中线 Y = 0 的横向距离。与 <code>delta</code> 相加后除以 180，再限制到 0～1，并乘 <code>EdgeDust</code>，默认 0.32。这个权重让颜色乘数从白色过渡到 (0.7, 0.74, 0.72)。在大尺度明暗处理中，底色还会乘 <code>0.68 + 0.67 × macro.A</code>。因此关闭湿区改色时，仍可能看见地表自然的明暗分区。</p>
+<h3>最后从院门走一遍</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>试验</th>
+<th>预期</th>
+<th>出现问题先查哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相机前后走，始终盯住同一处木节</td>
+<td>法线强弱渐变，污边留在木头原高度</td>
+<td>Camera Position WS 是否只进入第一条支路</td>
+</tr>
+<tr>
+<td>将测试柱抬高 60 cm</td>
+<td>柱脚逐渐离开世界高度污带</td>
+<td>若污迹跟着移动，检查是否误用了物体局部坐标</td>
+</tr>
+<tr>
+<td>只改 <code>Center_Rack</code> 的 X，增加 100 cm</td>
+<td>晒架湿区沿世界 X 移动约 1 m，细碎边界会变化，门口中心不动</td>
+<td>是否把中心向量当成了颜色或两支误用同一个参数名</td>
+</tr>
+<tr>
+<td>暂时将 wet 换成 0</td>
+<td>湿区的降粗糙度和减弱法线一起消失</td>
+<td>三条输出是否共享同一 wet</td>
+</tr>
+</tbody>
+</table>
+</div><p>以上各支路都没有使用 <strong>Distance To Nearest Surface</strong>。那个节点采样全局距离场，适合查询附近参与距离场的物体，并需要开启网格距离场。要让积灰响应任意靠近的墙或石块，可以另搭距离场试验，先确认采样点与接收面自身的关系。它无法直接替代这个院子里固定的地面高度和两处指定的湿泥中心。</p>
+<p>坐标与节点的官方说明可查 <a href="https://dev.epicgames.com/documentation/unreal-engine/coordinates-material-expressions-in-unreal-engine?lang=en-US" target="_blank" rel="noopener noreferrer">Epic 坐标表达式</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/math-material-expressions-in-unreal-engine" target="_blank" rel="noopener noreferrer">数学表达式</a>和<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine" target="_blank" rel="noopener noreferrer">最近表面距离</a>。实例覆盖的操作见 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 材质实例教程</a>。</p></div>
+<label class="ck"><input type="checkbox" value="weather"><span><strong>完成这一步</strong>　移动相机时柱脚和地面污迹留在原处，只有远处细节逐渐减弱。</span></label>
+<div class="chapnav"><a href="#designer">← SD · 瓦、木、泥</a><a class="go" href="#ground">UE · 画一张控制图 →</a></div></section>
+<section id="ground" hidden><div class="sub">跟练 / 11　R、G、B、A 分工</div><h2>在 UE 里画出晒场的脚印、撒粮和地边</h2><div class="deck">三　材质和地表　·　UE · 画一张控制图</div><div class="text"><p>站在门口，向前走几米。地上的谷粒应该围着粮堆散开，路面应在常走的位置变得平顺，靠近栅栏的边缘才逐渐发绿。把这些痕迹全画进一张反复平铺的泥土底色，走三米就会再看到同一堆谷粒。</p>
+<p>这个院子给泥土和使用痕迹分配了两套坐标。<strong>小尺度土纹按模型 UV 平铺，大尺度痕迹按世界坐标只铺一次。</strong> 以下按本案例实际建图和组件绑定讲解。参考图提供的是画面目标，无法据此确认原作的材质算法。</p>
+<p><img alt="世界坐标投影和四个通道的实际灰度图" src="ground.svg" loading="lazy"><span class="explain">世界坐标投影和四个通道的实际灰度图</span></p>
+<p><a href="ground.svg">放大查看四个通道</a></p>
+<h3>第一步 · 先找对脚下的材质</h3>
+<ol>
+<li>在关卡的大纲里搜索 <code>YardSoil</code>，选中院地。展开 Details 的 Static Mesh Component 和 Materials，找到 <strong>Earth</strong> 槽。关卡在组件上把这个槽指定为 <strong>MI_HC_FarmSurface</strong>。旁边的 <code>GrassSoil</code> 是另一套处理。</li>
+<li>打开实例，查看 Parent，应指向 <strong>M_HC_CourtyardEarth</strong>。初版的 <code>MI_HC_Earth</code> 和 <code>M_HC_ThreshingGround</code> 仍可用于分解湿区算法。组件上的覆盖决定玩家最终踩到哪一版。</li>
+<li>在父材质中查找 <code>UseMask</code>、<code>DriedGrain</code>、<code>Spilled</code>。它们都在 <strong>Yard</strong> 组。实例没有勾选某个纹理时，沿父级检查继承值。</li>
+<li>复制实例作为练习版，只在测试地面组件上改这个实例。要改连线时再复制父材质，并让测试实例指向副本。记下组件原来的槽位和实例，做完可以恢复。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>输入</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Albedo</code>、<code>NormalDX</code>、<code>Packed</code></td>
+<td><code>T_Earth_BC</code>、<code>T_Earth_N</code>、<code>T_Earth_RMAH</code></td>
+<td>三米一遍的土壤底材</td>
+</tr>
+<tr>
+<td><code>UseMask</code></td>
+<td>实例选用 <code>T_Yard_Use_Final</code>，父材质默认 <code>T_Yard_Use</code></td>
+<td>院内各处的使用痕迹，世界投影</td>
+</tr>
+<tr>
+<td><code>DriedGrain</code></td>
+<td><code>T_Seed_BC</code></td>
+<td>只给散粮区域提供颜色</td>
+</tr>
+<tr>
+<td><code>Spilled</code></td>
+<td>父材质 0.83，实例 0.86</td>
+<td>控制散粮底色混入多少</td>
+</tr>
+</tbody>
+</table>
+</div><p>在 <code>L_HarvestCourtyard</code> 保存时，院地实例的 <code>Tint</code> 为 (0.582, 0.668, 0.88)，<code>RoughGain</code> 为 1，<code>Relief</code> 为 0.93，<code>FarRelief</code> 为 0.52。颜色向量按材质里的线性乘数填写。早期课堂图 <code>L_Study04</code> 的 Tint 为 (0.74, 0.81, 0.90)。改色不影响世界投影的位置。</p>
+<h3>第二步 · 单独看 R、G、B、A</h3>
+<p>在内容浏览器的 <code>Harvest / Textures</code> 打开 <code>T_Yard_Use_Final</code>。原图尺寸是 2048 × 2048，<strong>sRGB 关闭，Compression Settings 选择 Masks，保留 Alpha</strong>。如果导入时丢掉 Alpha，就无法还原院边。</p>
+<ol>
+<li>在纹理编辑器的 RGBA 通道按钮中，只保留 R，关闭 G、B、A。应该看见集中在院心的一组亮斑。再依次只保留 G、B、A，和上方四张灰度图对照。<a href="https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 纹理编辑器说明</a></li>
+<li>想知道它们落在世界里的什么位置，在<strong>练习材质</strong>中把 Shading Model 暂设为 Unlit，把 UseMask 的单个输出针脚接到 Emissive Color。按 <strong>Apply</strong> 后回关卡看。换通道时保持同一视点和曝光。检查完成后恢复原材质或直接换回原实例。</li>
+<li>检查两个常混淆的 A。<strong>Packed.A 是泥土局部高度，UseMask.A 是地边染色权重</strong>。两张图都带 Alpha，这个不透明地面并没有把它们接到 Opacity。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>只看这一层</th>
+<th>亮区在哪里</th>
+<th>对画面做了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R 散粮</td>
+<td>粮堆脚、洒落点以及少量补画区域</td>
+<td>把已有底色混向小粒谷物的颜色</td>
+</tr>
+<tr>
+<td>G 接触</td>
+<td>门柱、酒坛、架脚、篮子周围和斑驳的土面</td>
+<td>局部压暗、偏褐。这里没有改 AO 输出</td>
+</tr>
+<tr>
+<td>B 踩踏</td>
+<td>约沿 X 延伸的弯曲通道</td>
+<td>改色、推动粗糙度、减弱微法线</td>
+</tr>
+<tr>
+<td>A 地边</td>
+<td>离开主路后的两侧与院门外侧</td>
+<td>把地面调向暗灰绿。它不会自动生成草，也不控制透明度</td>
+</tr>
+</tbody>
+</table>
+</div><p>图中的小样直接从源 TGA 分通道取得，每 8 × 8 个像素求平均用于展示。以原图灰度大于 0.35 为阈值，四个通道在整张图中的覆盖率约为 2.90%、5.08%、2.51%、61.51%。这个统计包含院外区域，不能把最后一个数字当成院内植被覆盖率。</p>
+<h4>为什么还要给实例换一张图</h4>
+<p>早期版本把篮子摆在世界 (176, 175) cm。后来将它搬到 (89, 227) cm，地上的暗斑还在原位。于是按新摆放重新绘制，给实例的 <code>UseMask</code> 勾选覆盖并指定 <code>T_Yard_Use_Final</code>。把新旧两张原图逐像素比较，只有 G 的 8732 个像素改变。下表从左上角的 (0, 0) 起算。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>2K 原图像素索引</th>
+<th style="text-align: right;">旧图 G</th>
+<th style="text-align: right;">新图 G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧篮位 (800, 1141)</td>
+<td style="text-align: right;">191</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>新篮位 (742, 1175)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">183</td>
+</tr>
+</tbody>
+</table>
+</div><p>离线练习包只收录新版。如果只有新版，也可以复制一份，把新篮位的 G 暂时压暗到接近黑色。在练习实例里交替指定两张图，观察同一块土会怎样变亮。</p>
+<h3>第三步 · 让遮罩固定在地上</h3>
+<p>材质中用于读取 UseMask 的链路，可以在副本里从头接一遍。</p>
+<ol>
+<li>放一个 <strong>Absolute World Position</strong>，取得当前像素的世界 XYZ，单位厘米。</li>
+<li>接 <strong>Add</strong>，另一个输入接 Constant3Vector (1024, 1536, 0)。这一步把控制图左上角的世界坐标 (−1024, −1536) 平移到 (0, 0)。</li>
+<li>接 <strong>Multiply</strong>，另一端是 1 ÷ 3072，约 0.0003255208333。只想先试结果，也可以用 <strong>Divide</strong> 除以 3072。</li>
+<li>用 <strong>Component Mask</strong> 勾选 R、G，取出前两个分量。将这个二维坐标接到 <strong>Texture Sample Parameter 2D</strong> 的 UVs，参数名 <code>UseMask</code>，Sampler Type 为 Masks，Sampler Source 选 <strong>Shared: Clamp</strong>。</li>
+<li>G、A、B 从该采样各自取出使用。R 留到最后用。超出范围时，Clamp 会沿用边缘像素。生成器还把原图四边都压到黑色，避免院外再次出现粮堆。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/SamplerSourceMode" target="_blank" rel="noopener noreferrer">Epic 采样模式说明</a></li>
+</ol>
+<pre><code class="language-text">U = (WorldX + 1024) / 3072
+V = (WorldY + 1536) / 3072
+</code></pre>
+<p>这张图宽 30.72 m，横向覆盖 X = −1024～2048 cm，纵向覆盖 Y = −1536～1536 cm。以图像左上角为原点，<strong>+X 向右，+Y 向下</strong>。Z 没有进入采样，所以同一个 XY 的高低点读到相同的控制值。涂到墙面时会沿竖直方向拉伸，这条投影只适合这里的地表。</p>
+<h4>不会换算坐标时，用这三个点检查</h4>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>场景中的 XY，单位 cm</th>
+<th>目标 UV</th>
+<th>图上位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(−1024, −1536)</td>
+<td>(0, 0)</td>
+<td>左上角</td>
+</tr>
+<tr>
+<td>(512, 0)</td>
+<td>(0.5, 0.5)</td>
+<td>图片正中</td>
+</tr>
+<tr>
+<td>门口 (0, 0)</td>
+<td>(1/3, 0.5)</td>
+<td>左起约三分之一，垂直居中</td>
+</tr>
+</tbody>
+</table>
+</div><p>把 X 往正方向挪 150 cm，相当于图上向右 100 px。因为 3072 ÷ 2048 = 1.5 cm/px，绘制落点可以直接套下面这两行。</p>
+<pre><code class="language-text">画布横坐标 = (X + 1024) / 1.5
+画布纵坐标 = (Y + 1536) / 1.5
+</code></pre>
+<p><strong>用 1K 练习包时</strong>，世界范围仍为 3072 cm，材质里的投影参数都保留。画布换成 1024 × 1024 后，每像素覆盖 3 cm，把上面两行的 1.5 换成 3，笔刷宽度减半。1K 版按 2 × 2 像素平均，不能直接套用下文 2K 原图的单点数值。</p>
+<p>程序按整数格点生成原图，纹理采样器按像素中心插值。想精准对照原文件中从零开始的第 (i, j) 个像素，可用世界位置 <code>((i + 0.5) × 1.5 − 1024, (j + 0.5) × 1.5 − 1536)</code> 作测试点。实际画面仍会受纹理压缩、过滤和 Mip 层级影响。</p>
+<h3>第四步 · 真正在图上画一遍</h3>
+<h4>没有生成脚本时，先画一个测试斑</h4>
+<ol>
+<li>在 Photoshop 新建 2048 × 2048、RGB、8 位每通道的黑色画布。打开<strong>窗口 → 通道</strong>，新增 Alpha 通道并填黑。保持四个通道独立。也可以复制已有控制图，另存一个练习版。<a href="https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/create-alpha-channel-masks.html" target="_blank" rel="noopener noreferrer">Adobe 关于手绘 Alpha 通道的说明</a></li>
+<li>只选红通道，先画一处可量的撒粮。把参考点定在世界 (210, 62) cm，算出画布位置约 (823, 1065) px。画一个宽 140 px、高 88 px 的柔边椭圆，中心灰度约 173。边缘用小号颗粒笔刷打断，外圈散几粒不相连的小点。</li>
+<li>只选绿通道，在门柱世界 (0, −126) cm 对应的 (683, 940) px 附近画一块约 71 × 82 px 的柔边暗斑遮罩。灰度越亮，实际地面压得越暗。不要在所有物件四周画等宽黑圈。</li>
+<li>只选蓝通道。门口从图像中线附近出发，沿图的水平方向画一条有宽窄变化的柔边带。先用约 190 px 宽的浅灰笔，再用约 73 px 宽的较亮笔断续提亮中心。两次笔迹稍有错位，让它像走出来的路。</li>
+<li>只选 Alpha，先从距主路中心左右各约 276 px 的位置开始画，沿 Y 分别向图的上方和下方渐渐提亮，过渡宽约 189 px。保持中间的跑线较黑。四周最后留出一圈黑边。</li>
+<li>保存可编辑源文件。另存为 <strong>32 位 TGA</strong>，即每个 RGBA 通道 8 位。重新打开检查 Alpha 仍在。<a href="https://helpx.adobe.com/photoshop/desktop/save-and-export/save-files/save-in-bmp-cineon-targa-and-raw-formats.html" target="_blank" rel="noopener noreferrer">Adobe 的 Targa 保存说明</a></li>
+<li>将新图以不同名称导入 UE。确认 sRGB、Masks 和 Alpha，赋给练习实例的 <code>UseMask</code>。只看红通道时，第一块亮斑应落在院门以内、偏离路中心约 62 cm 的一侧。若亮斑朝反方向，先查 Y 与 V 的方向。</li>
+</ol>
+<h4>本案怎么从摆放表生成四张灰度图</h4>
+<p>本案按道具落点批量绘制，再加专门指定的撒粮点。这样可以用同一把尺子核对图和模型。下列数量取自生成这张图时的摆放表。</p>
+<ul>
+<li><strong>R</strong> 取离地不高于 4 cm 的 9 个粮堆和 32 个散粮落点。大堆按半径 118 × 107 cm 乘摆放比例，每堆再加 9 个偏心碎斑。小散粮的半径为 56 × 31 cm 乘比例。另补 7 个指定落点，上面的 (210, 62) 就是其中一个。重叠时保留较亮的一笔。</li>
+<li><strong>G</strong> 先收集 42 个低位物件基点，包括门柱、棚架、晾架塔、酒坛和篮子。一般物件用约 53.2 × 61.6 cm 的半径，晾架塔用约 77.9 × 90.2 cm。接触遮罩乘 0.73，再加不规则的土色噪声乘 0.45，限制到 0～1。它是静态绘制的暗斑，挪动物件后要核对原落点和新落点。</li>
+<li><strong>B</strong> 用一宽一窄两条带。宽带中心随 X 轻摆，窄带增加一次更慢的摆动。窄带乘 0.63，宽带乘 0.26，叠加后限制到 0～1。它负责常走的路线，门口的两处椭圆湿泥仍由材质单独计算。</li>
+<li><strong>A</strong> 大致从 <code>abs(Y) = 414 cm</code> 开始，向外经过约 284 cm 渐变，再在院门外两侧单独加深。使用噪声让边界高低错落，保留门口通行位置。</li>
+</ul>
+<p>笔刷的核心是先算归一化的椭圆距离，加入几档尺度的扰动，再从内部向外渐隐。半径和柔边用不同参数。可以把下面的伪代码和手绘做法逐项对照。</p>
+<pre><code class="language-text">d = sqrt(((X - cx) / rx)^2 + ((Y - cy) / ry)^2)
+笔迹 = 强度 × saturate((1 - d + 边界扰动) / 柔边宽度)
+画布 = max(画布, 笔迹)
+</code></pre>
+<p>四张图最后共用一个边缘衰减，避免取到最边缘时仍有显眼颜色。以 (512, 0) 为中心，取 <code>max(abs(Y), abs(X - 512))</code>，超过 1307 cm 开始渐隐，到 1480 cm 变黑。此处量的是方形范围，和单个椭圆的距离算法不同。</p>
+<h3>第五步 · 按正确的顺序接回去</h3>
+<p>先保留原来的土纹、相机衰减、路肩色差和两处湿泥。把这时的底色记为 C，粗糙度记为 Rough，法线混合强度记为 S。以下 R、G、B、A 全部取自 <strong>UseMask</strong>。可用 <strong>Linear Interpolate</strong> 节点实现 <code>lerp</code>，第三个参数对应 Alpha。</p>
+<pre><code class="language-text">C = C × lerp((1,1,1), (0.37,0.28,0.26), G)
+C = C × lerp((1,1,1), (0.32,0.44,0.25), A)
+C = C × lerp((1,1,1), (0.67,0.75,0.90), B)
+
+Rough = lerp(Rough, 0.39, B)
+S = S × lerp(1, 0.51, B)
+
+粮色 = DriedGrain(UV0 × 4.61538).rgb × (0.93,0.74,0.50)
+BaseColor = lerp(C, 粮色, R × Spilled)
+Normal = lerp((0,0,1), NormalDX, S)
+</code></pre>
+<p>这里 <code>DriedGrain</code> 使用基础 UV0，土纹每 300 cm 重复一次，谷粒约每 65 cm 重复一次。<strong>谷粒有多大</strong>由采样倍率控制，<strong>谷粒出现在哪里</strong>由红通道控制。R 只替换底色，没有额外生成谷粒网格，也没有给散粮换一套独立法线。</p>
+<p><strong>只用练习包时</strong>，包内没有单独的 <code>T_Seed_BC</code>。在最后一个 Lerp 的 B 口临时接 Constant3Vector (0.50, 0.32, 0.08) 作示范粮色。这样可以检验位置和强度，颜色区域里还没有细小的谷粒纹理。</p>
+<p>B 会把粗糙度推向 0.39。一块干土原值 0.78，B 增加会使它更亮滑。一块湿泥原值 0.145，B 增加反而让它更粗糙。只观察一个反光点，容易把这两种情况混淆。</p>
+<h3>第六步 · 做两个能验算的小测试</h3>
+<p><strong>测试 A，散粮浓度。</strong> 原图像素索引 (823, 1065) 的红通道约为 173/255。乘实例的 <code>Spilled = 0.86</code>，得到约 0.583。将 Spilled 改为 0，这一块应该显露下面已处理过的泥土，路带和地边保持。</p>
+<p><strong>测试 B，踩踏权重。</strong> 原图 (1024, 1024) 的 RGBA 为 (6, 36, 110, 0)。蓝通道约为 0.4314。假设在近处，进入踩踏计算前没有椭圆湿度，Rough = 0.78，S = 0.93。代入后得到 Rough ≈ 0.612、S ≈ 0.733。把练习图的 B 暂时填黑，两者回到 0.78 和 0.93。这些是固定输入的算例，实际受光以引擎为准。</p>
+<h3>跑动时看哪几处</h3>
+<ul>
+<li><strong>门口</strong>看粮点是否落在指定位置。每隔三米重复一遍时，多半把 UseMask 接到了 TexCoord 0。</li>
+<li><strong>晒架旁</strong>在同一机位分别关闭湿斑和踩踏。只把 <code>WetStrength</code> 设成 0 会取消湿区改色，湿区粗糙度和法线仍在。要看纯踩踏，需在副本里把最终 wet 值暂设为 0。</li>
+<li><strong>栅栏边</strong>检查 Alpha 是否保持中间暗、边缘亮。若整片地都发绿，先看 Alpha 是否被导出成全白，或在压缩时被丢弃。</li>
+<li><strong>搬过的物件</strong>检查 G 中有没有留在原位置的暗斑。明确要留下的旧痕可以保留，其他位置应跟着新摆放表重绘。</li>
+<li><strong>转身回看</strong>确认纹理只在该有的位置出现。世界坐标绑定地表，移动镜头不会拖动控制图。整体搬迁院子时，投影原点和湿斑中心也要一起调整。</li>
+</ul></div>
+<label class="ck"><input type="checkbox" value="ground"><span><strong>完成这一步</strong>　单独预览四个通道，移动竹篓后能独立修正 G 的接触痕迹。</span></label>
+<div class="chapnav"><a href="#weather">← UE · 距离与积污</a><a class="go" href="#trees">SpeedTree · 生成树 →</a></div></section>
+<section id="trees" hidden><div class="sub">跟练 / 12　树干、分枝和叶簇</div><h2>从院门看树，四次转向检查叶片</h2><div class="deck">四　植被、布光和实跑　·　SpeedTree · 生成树</div><div class="text"><p>先站在门外看一眼正房。左侧棚顶后方有一棵能看见分叉的宽冠树，右侧树梢长得更直。两棵树像画框一样托住屋顶，正脊中央留着天空。进院后，玩家会看见屋檐侧面，也会从另一个方向看叶片。<strong>同一株树转过 90° 还能保住树冠</strong>，是这节练习的过关条件。</p>
+<p>本例用 SpeedTree Modeler 10.2.0 读取本地旧版树库，修改生成器后重新导出。山杨、窄冠杨和枫灌木是按形状选的近似物种。单张图无法证明树种、树高和背面的分叉。没有同一套树库时，准备一棵有主干、侧枝、叶簇的可编辑阔叶树，也能完成下面的对照练习。</p>
+<h3>1　先留出树冠的位置</h3>
+<p>先在 UE 的空白测试区放一个 100 cm 的立方体，检查引擎尺度。放树时把枢轴对准土面，避免将整个包围盒底部抬至地表。表内最高点和最低点都从地面枢轴量起。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>标识</th>
+<th>位置</th>
+<th style="text-align: right;">宽 × 深</th>
+<th style="text-align: right;">最高点</th>
+<th style="text-align: right;">最低枝叶片</th>
+<th style="text-align: right;">这次导出的三角面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aspen</td>
+<td>左棚后</td>
+<td style="text-align: right;">517 × 620 cm</td>
+<td style="text-align: right;">1160 cm</td>
+<td style="text-align: right;">236 cm</td>
+<td style="text-align: right;">9,841</td>
+</tr>
+<tr>
+<td>Poplar</td>
+<td>右屋后</td>
+<td style="text-align: right;">411 × 362 cm</td>
+<td style="text-align: right;">900 cm</td>
+<td style="text-align: right;">158 cm</td>
+<td style="text-align: right;">10,153</td>
+</tr>
+<tr>
+<td>Shrub</td>
+<td>墙根或草带</td>
+<td style="text-align: right;">122 × 116 cm</td>
+<td style="text-align: right;">104 cm</td>
+<td style="text-align: right;">2.8 cm</td>
+<td style="text-align: right;">1,466</td>
+</tr>
+<tr>
+<td>Distant</td>
+<td>山腰</td>
+<td style="text-align: right;">343 × 361 cm</td>
+<td style="text-align: right;">1020 cm</td>
+<td style="text-align: right;">191 cm</td>
+<td style="text-align: right;">1,610</td>
+</tr>
+</tbody>
+</table>
+</div><p>先用简化的柱体占出主树高度和树冠直径。左树的树干先离最近檐边约 3.4 m，右树留 2.5 m。用俯视图确认平面距离，再回到玩家视角。想让叶子遮住一点棚顶时，先转动树干，把短枝朝屋檐，再一点点靠近。把相机移到瓦面高度，检查最低侧枝与瓦片之间是否有空隙。这两个退距只是起点，换品种、缩放或旋转后都要重看。</p>
+<h3>2　看懂一根枝条</h3>
+<ol>
+<li>在 Modeler 打开自己的阔叶树，选择 <strong>File → Save incremental</strong> 保存一版，记下树高和种子。后面的对照保留同一随机种子。</li>
+<li>在 <strong>Generation Editor</strong> 选最后一层叶片，暂时隐藏，再关掉枝片。观察树干到第一处粗分叉是怎么连上的。只改某根枝时选节点，整组都要改时选生成器。</li>
+<li>从主干逐级打开。<strong>Branch</strong> 会长出有截面的木质部。<strong>Frond</strong> 是顺着一根轴弯曲的片，可以表现短枝。<strong>Leaf Mesh</strong> 挂叶簇。旧树库里一个 Spine 能同时承担木质和枝片，图中的第 3 号恰好如此。第 4 号只承托枝片，不能再算一层实体木枝。</li>
+<li>没有现成模型时，在新建的 Games 工程中依次加一根主干、一级 Branch、只保留脊线的子枝和一组 Frond。用自己的透明枝叶材质和叶簇网格绑定到母枝，先看一组三维分叉，再增加数量。用透明卡片时，片根应对着枝端，避免将贴图中心当成叶柄。</li>
+</ol>
+<p><img alt="山杨的生成器、枝片和叶簇如何连接" src="branch-support.svg" loading="lazy"><span class="explain">山杨的生成器、枝片和叶簇如何连接</span></p>
+<p><strong>First 和 Last 量的是各自母枝的长度比例。</strong> 一级枝的 First 为 0.285，表示从主干弧长约 28.5% 开始长侧枝。二级枝的 First 为 0.60 时，沿刚才那根侧枝重新起算。把两者都当作相对地面的高度会让叶团挤到错误位置。<a href="https://docs.unity.com/en-us/speedtree-modeler/10/create-open-or-save-files" target="_blank" rel="noopener noreferrer">Modeler 文件与增量保存</a>介绍了怎样保留多个副本。</p>
+<h3>3　用山杨学会一次只改一个问题</h3>
+<p>下面是这次旧工程里的真实参数。长度和尺寸保留源工程读数，<strong>不等于 UE 厘米数</strong>。不同模板的缩放、单位、曲线和分段会改变结果。教学时先抄变化方向，最后对照自己的网格测量值。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>在哪改</th>
+<th>改了什么</th>
+<th>重新导出后看见什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始</td>
+<td>树库工作副本</td>
+<td>保持种子</td>
+<td>冠宽高比 0.288，左侧过窄</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Level 1 → Generation → First</td>
+<td>0.37 调到 0.285</td>
+<td>第一批枝叶下降，宽高比仅到 0.298</td>
+</tr>
+<tr>
+<td>B</td>
+<td>同一节点的 Spine → Length</td>
+<td>4 调到 8.4</td>
+<td>比值升到 0.483，冠形明显展开</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Level 1 与 Level 2</td>
+<td>起角 0.368，枝片宽 2.55，一级枝半径 0.126，二级轴长 3.9，叶簇尺寸 1.55</td>
+<td>到 0.510，平视时叶簇还有横线</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Leaves</td>
+<td>Size 1.79，Frequency 4.8</td>
+<td>6,538 面。正面带遮罩区域覆盖率约 23.4%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>同一组叶的 Meshes</td>
+<td>采用普通网格朝向。Right rotation 0.28、方差 0.22，Up rotation −0.17、方差 0.70</td>
+<td>保持 6,538 面，正面覆盖率升至 44.8%</td>
+</tr>
+<tr>
+<td>H</td>
+<td>主镜头定稿</td>
+<td>一级枝频率 7，叶簇尺寸 2.08。Right 0.31、方差 0.21，Up −0.17、方差 0.95</td>
+<td>9,841 面，正面 62.3%，侧面 53.0%，主叉仍可见</td>
+</tr>
+</tbody>
+</table>
+</div><p>宽高比取实际导出轴对齐包围盒的较大水平跨度除以总高度。树冠空隙另测。复现时在每一步保存一个后缀，按同一相机重新导出。若 G 已满足自己的镜头，可以停在 G，省下 3,303 面。</p>
+<h3>4　树叶像细线，先转一圈</h3>
+<p><img alt="山杨与窄冠杨四个方位下的叶片覆盖率对照" src="canopy-turn.svg" loading="lazy"><span class="explain">山杨与窄冠杨四个方位下的叶片覆盖率对照</span></p>
+<p>右树的两条叶片路径一条接一级枝，另一条接二级枝。初版在画面上几乎只剩枝干。先改 Up、Right 仍然没有改善。检查后发现两条路径都使用平卡，在本次静态网格里几乎平躺。</p>
+<p>在叶片生成器里找到几何绑定，给两条路径都换上同一张三翼网格 <strong>Tri-Foil</strong>，复用原叶图，保留原本的叶柄位置。这个旧工程中网格标识为 6，你的工程应按名称和形状选择。另存一版，再从正面、45°、侧面和 135° 各看一次。三翼形会增加遮罩重叠，只给画面里有明显轮廓的几株使用。成片山林换远景变体。</p>
+<p><strong>自己动手测一次。</strong> 将网格以地面到树梢 300 像素的高度正交投影，只显示带遮罩的面。把透明度大于 0.30 的像素记成 1，其余记成 0。裁到有叶片的最小外接矩形，用 1 的像素数除以该矩形的总像素数。轮廓很稀时，再看空洞位置和梢端完整性。这个百分比描述投影覆盖，不能当作 GPU 耗时。<a href="https://docs.unity.com/en-us/speedtree-modeler/10/leaf-generator-properties" target="_blank" rel="noopener noreferrer">旧叶片属性</a>和<a href="https://docs.unity.com/en-us/speedtree-modeler/10/leaf-mesh-generator-properties" target="_blank" rel="noopener noreferrer">新版 Leaf Mesh 属性</a>的面板命名有所不同。</p>
+<h3>5　灌木要贴住地，远树要保住梢</h3>
+<p><strong>地面试验。</strong> 在树根的零高度放一个平面。灌木 C 有 22 个带遮罩的三角面完全在地下，最低顶点达到 −21.8 cm。回到 B 的副本，将 Level 1 和 Twigs 两路的 First 从 0.02 提到 0.14，叶簇 First 设为 0.08，Size 为 3.15，Steps 为 7。最终 E 版根部最低 −5.1 cm，枝叶片最低 +2.8 cm。把这株放上斜坡，还要检查背坡一面有无露根。</p>
+<p><strong>远景试验。</strong> 先把山杨主干径向分段从 24 下调到 5，长度分段从 25 下调到 7。一级枝从弧长的 23% 起，径向 3、纵向 2。小枝让给枝片，叶簇尺寸增至 3.85。初稿 A 压到 255 面，叶片只剩 16 面，梢头空了。最终 F 保留 1,610 面，四个方向中 99% 的可见叶像素位于地上高度 94% 至 95% 以下，顶端仍有叶子。它是独立的山腰模型。要让同一棵树随距离自动切换，还需在引擎或 <a href="https://docs.unity.com/en-us/speedtree-modeler/10/level-of-detail" target="_blank" rel="noopener noreferrer">Modeler 的 LOD 设置</a>里单独配置并做移动测试。</p>
+<h3>6　导入 UE，确认根和叶</h3>
+<ol>
+<li>在 Modeler 使用 <strong>File → Export to mesh → Games → Generic FBX</strong>。导出后查看实际生成的贴图和材质记录。本次命令行使用的打包方式以实出文件记录为准，法线没有反转绿色通道。若选原生 ST9 并使用风，请另看 <a href="https://docs.unity.com/en-us/speedtree-modeler/10/import-to-unreal" target="_blank" rel="noopener noreferrer">ST9 导入说明</a>。</li>
+<li>在 Blender 或自己的中转工具复核轴向和厘米比例。应用平移、旋转与缩放，使树根中心位于原点，树梢指向 +Z。若导出中已有一层 0.3048 的比例，先应用这层变换再量高。左树统一缩放至梢顶 1,160 cm。用实际梢顶量值计算等比倍数。</li>
+<li>导出一个静态网格，保留 UV0 和 UV1、法线、切线。导入 UE 时检查单位换算，关闭自动生成整株凸包碰撞。主干如靠近路面，只给木质部做简单阻挡，枝叶和远景关闭碰撞。否则树冠的凸包会挡住走路或跟随相机。</li>
+<li>创建树皮和树叶两个材质。树皮 <strong>Opaque</strong>。树叶 <strong>Masked</strong>、<strong>Two Sided</strong>，可选 <strong>Two Sided Foliage</strong> 着色模型。底色纹理 RGB 接 Base Color，叶片 A 接 Opacity Mask，Clip 先填 0.30。给叶片 Subsurface Color 接一个乘 0.25 的底色作为起点。Normal 贴图使用 Normalmap 压缩，关闭 sRGB。本例的 N 在 UE 勾选一次 Flip Green Channel。已经按 DirectX 约定输出的素材无需再翻。</li>
+<li>打开静态网格编辑器，确认 0 号槽为 <strong>Bark</strong>，1 号槽为 <strong>Leaves</strong>。粗糙度可从 0.69 和 0.61 起步。灌木原先有三套枝叶纹理，合成一张图集后 UV 也要跟着缩放和偏移。原图 UV 超过 1 的部分要留平铺边距，避免叶尖被切掉。</li>
+<li>切到玩家视角，从门外向内跑，进院后回头，再绕到两边屋檐下。检查有无叶片变成大黑方片、主枝切进瓦面、树根浮空、镜头碰到看不见的碰撞体。打开 <strong>Shader Complexity</strong> 和 <strong>Quad Overdraw</strong> 单看叶片开销，再用正常画面决定是否减密。<a href="https://docs.unity.com/en-us/speedtree-modeler/10/games-export-options" target="_blank" rel="noopener noreferrer">游戏导出设置</a>说明了图集和网格分组的取舍。</li>
+</ol>
+<p>这节课的数据来自 Modeler 实际导出、静态网格回读与离线投影。最终游戏运行范围和材质效果以关卡验收为准。<a href="#plantqa">检查记录与排错</a>列出了源工程缓存、实出网格和两个退回案例。</p></div>
+<label class="ck"><input type="checkbox" value="trees"><span><strong>完成这一步</strong>　用相同种子改变一个参数，重新导出，观察四个方向的冠形。</span></label>
+<div class="chapnav"><a href="#ground">← UE · 画一张控制图</a><a class="go" href="#fab">Fab · 草和碎石入院 →</a></div></section>
+<section id="fab" hidden><div class="sub">跟练 / 13　材质、实例、避让</div><h2>在 UE 里给院门添草，给屋檐留空</h2><div class="deck">四　植被、布光和实跑　·　Fab · 草和碎石入院</div><div class="text"><p>从门外往里看，栅栏脚下有成片杂草，院门中间却是常被人踩过的土。先只做门柱外一小块地。把一株草、一株木酢浆草和一块花岗岩摆好，跑过院门再回头看。能看清叶尖、草根接地、角色和镜头都能过，再铺开到整座院子。</p>
+<p>本课以 UE 5.9 的 <code>L_HarvestCourtyard</code> 组装记录为例。坐标用厘米。从院门朝正房是 +X，左手是 −Y，向上是 +Z。文中的项目名、材质名和坐标用于复现实验，换项目时先量自己的门再平移整组。教程不分发 Fab 网格和纹理，替换成自己有权使用的同类资源也可以跟做。</p>
+<h3>1　按用途从已有资源里选</h3>
+<p>在 UE 里打开 <strong>Window → Fab</strong>，进入 <strong>My Library</strong>。有些布局把入口放在内容侧滑菜单的 <strong>Add</strong> 下。找不到时先在 <strong>Edit → Plugins</strong> 检查 Fab 是否启用。按下面的英文名称寻找本账号已有的资源，核对发布者、缩略图和许可记录。也可以直接用自己已经保存的授权离线源文件。先将一款草拖到练习关卡，看看它有没有分开的变体、正反两面的叶片、颜色图的 Alpha 通道，以及能否找到根颈。详见 <a href="https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 的 Fab 窗口说明</a>。</p>
+<p>下表链接指向 Fab 条目，短代码是本例源件中的资产标识。尺寸是这次处理后、UE 缩放为 1 时的实测值。直接添加的 UE 版本可能带有另一套材质、枢轴和 LOD。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>练习用名</th>
+<th>Fab 条目与源件标识</th>
+<th>选择依据</th>
+<th style="text-align: right;">单件三角形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GrassA / B / C</td>
+<td><a href="https://www.fab.com/listings/6b7af6c8-e24b-4beb-a943-4ddb35d2db87" target="_blank" rel="noopener noreferrer">Ribbon Grass</a> · <code>tbdpec3r</code></td>
+<td>变体 A / B / C 露出地面 49.24 / 40.41 / 32.73 cm，共用一套颜色与法线</td>
+<td style="text-align: right;">1,352 / 1,648 / 2,134</td>
+</tr>
+<tr>
+<td>Sorrel</td>
+<td><a href="https://www.fab.com/listings/c30ed226-e544-4a10-9314-6c9601afdaec" target="_blank" rel="noopener noreferrer">Wood Sorrel</a> · <code>wcwmchzja</code></td>
+<td>取变体 C，圆叶，露高 18 cm，适合填窄缝</td>
+<td style="text-align: right;">804</td>
+</tr>
+<tr>
+<td>Granite</td>
+<td><a href="https://www.fab.com/listings/3e441085-0d1d-4476-93bc-e68d184026f2" target="_blank" rel="noopener noreferrer">Granite Rock</a> · <code>ohhaY</code></td>
+<td>154.00 × 124.05 × 79.76 cm，放门外路肩</td>
+<td style="text-align: right;">1,882</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td><a href="https://www.fab.com/listings/37fe30a2-d452-485e-b13a-109c12781f82" target="_blank" rel="noopener noreferrer">Nordic Forest Cluster Rock Large</a> · <code>xisffer</code></td>
+<td>327.42 × 257.22 × 156.54 cm，压住外围地形变化</td>
+<td style="text-align: right;">4,076</td>
+</tr>
+<tr>
+<td>Pebble</td>
+<td><a href="https://www.fab.com/listings/2f62ebda-27ab-49a1-ba28-55a5fe3ae17b" target="_blank" rel="noopener noreferrer">Small Stone</a> · <code>ujihaccva</code></td>
+<td>5.93 × 4.27 × 4.51 cm，只在近处零星铺几颗</td>
+<td style="text-align: right;">1,418</td>
+</tr>
+<tr>
+<td>Plank</td>
+<td><a href="https://www.fab.com/listings/0976b15c-b960-4dff-8e6b-164e7828561e" target="_blank" rel="noopener noreferrer">Historic Bazaar Plank Wood Old</a> · <code>xdghecs</code></td>
+<td>253.83 × 213.26 × 10.53 cm，一组旧板，铺在左棚后</td>
+<td style="text-align: right;">4,056</td>
+</tr>
+</tbody>
+</table>
+</div><p>小石头比 GrassA 的三角形还多。只想让土地有碎石感时，先试地表材质，能改变轮廓或投下近景阴影的位置再放网格。</p>
+<h3>2　让草根落在地面</h3>
+<p>在内容浏览器中建一个独立的练习文件夹。使用已有 UE 资产时先复制一份网格和要改动的材质或贴图，保留原件。自带的材质已经正常时，直接跳到第 4 节。想从源文件完整重建，可按下面这条路径做。</p>
+<ol>
+<li><strong>挑出主网格。</strong> 本例从本地 <code>*_tier_2.gltf</code> 选叶片网格，保留对应的 BIN、图册和顶点色，排除远景 Billboard。用 Blender 导入时让同目录依赖能被找到。切到材质预览，逐个隐藏变体，确保场上只剩一丛。源件分辨率与变体字母是两件事。</li>
+<li><strong>定尺寸与原点。</strong> 用一个边长 1 m 的立方体作参照。以草茎进入土的位置为 Z = 0，在俯视图将原点放到植株基部中央。Blender 中可先把 3D Cursor 放到该点，再用 <strong>Object → Set Origin → Origin to 3D Cursor</strong>，最后把对象位置清零。GrassA 在源尺寸上放大 1.15 倍，Sorrel 放大约 1.809 倍，其他保留原大小。这两次调整在导出前完成。通过 <strong>Ctrl+A → Rotation &amp; Scale</strong> 应用变换。逐个导出 FBX，保留 UV0 和法线。源件缺少法线时先检查方向并补齐，本例叶片法线略朝上。</li>
+<li><strong>导入一个样件。</strong> 内容浏览器点 <strong>Import</strong>，先只导入 GrassA。选静态网格，导入比例 1，启用场景和单位转换，导入模型法线。每个 FBX 内只有同一丛的各个部件时才合并网格。关掉自动材质、纹理和自动碰撞。本练习未启用 Nanite 或自动生成光照 UV。烘焙静态光照需要另做无重叠光照 UV。</li>
+<li><strong>对尺寸。</strong> 双击静态网格，核对包围盒，与 100 cm 立方体并排。GrassA 的完整高度应为 62.22 cm，根部约在 −12.98 cm，最高点约 +49.24 cm。把包围盒底部整体吸到地面会让根颈悬空约 13 cm。相差 100 倍时回到源单位与 FBX 单位转换排查。确认后才批量导入。项目中 8 件 Fab 网格导入前后各轴尺寸最大差为 0.001 cm。</li>
+</ol>
+<p>本次 UE 5.9 使用传统 <code>FbxFactory</code>，启用 <code>Convert Scene</code> 和 <code>Convert Scene Unit</code>。默认 Interchange 界面的选项名称可能不同。复现时以轴向、尺寸、UV 和材质槽结果为准。案例的 Fab 静态网格放在 <code>/Game/Harvest/Fab</code>，SpeedTree 导出的静态网格放在 <code>/Game/Harvest/Foliage</code>，均以 <code>SM_HC_</code> 开头。</p>
+<h3>3　先把花岗岩和草的材质做对</h3>
+<p><img alt="硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图" src="ue-foliage-map.svg" loading="lazy"><span class="explain">硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图</span></p>
+<h4>3.1　花岗岩有三张图</h4>
+<p>双击纹理检查通道。需要修改时先保存再打开材质。颜色图 <code>T_Fab_Granite_BC</code> 的 <strong>sRGB</strong> 开启。法线 <code>T_Fab_Granite_N</code> 选 <strong>Normalmap</strong> 压缩，关闭 sRGB。本例的原始 glTF 法线使用 +Y，UE 端勾选一次 <strong>Flip Green Channel</strong>。已经转换成 DirectX 的图保持原样。看不准时，先让光线擦过石面，检查凸棱的亮暗与网格轮廓是否一致。</p>
+<p>打包图 <code>T_Fab_Granite_ORM</code> 选 <strong>Masks</strong> 压缩，关闭 sRGB。在纹理编辑器里逐一开关 R、G、B。凹处通常在 R 偏暗，G 决定高光宽窄，普通岩石的 B 应接近黑。这里的 <strong>ORM</strong> 与教程里 Substance Designer 自制的 <strong>RMAH</strong> 顺序不同。后者从 R 到 A 依次是粗糙度、金属度、环境遮蔽、高度。换来历不明的图先核对通道说明。</p>
+<ol>
+<li>新建材质 <code>M_HC_Scan</code>，保持 <strong>Opaque</strong>、<strong>Default Lit</strong>。把三张图拖进材质图，右键转成参数，命名为 <code>Albedo</code>、<code>NormalDX</code>、<code>Packed</code>。采样类型依次为 <strong>Color</strong>、<strong>Normal</strong>、<strong>Masks</strong>。三者都用 UV0。</li>
+<li>将 <code>Albedo.RGB</code> 接到 <strong>Base Color</strong>，法线接到 <strong>Normal</strong>。从 <code>Packed</code> 分别把 R 接 <strong>Ambient Occlusion</strong>、G 接 <strong>Roughness</strong>、B 接 <strong>Metallic</strong>。保存并编译，先看到一块正常的石头。可参考 <a href="https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine?lang=en-US" target="_blank" rel="noopener noreferrer">Epic 纹理蒙版说明</a>。</li>
+<li>右键母材质创建实例 <code>MI_HC_Granite_Rock</code>。双击 <code>SM_HC_Granite</code>，在 <strong>Material Slots</strong> 的 <code>Rock</code> 槽指定它。将底色乘上向量参数 <code>Tint</code>，本例实例的线性 RGB 为 <code>(0.82, 0.83, 0.88)</code>。将 AO 改成 <code>Lerp(1, R, 0.74)</code>，G 乘 <code>RoughGain = 1</code> 再过 <code>Saturate</code>，镜面反射设为 0.32。石簇和小石头可以从同一个母材质各建一份实例，换成各自的贴图。</li>
+</ol>
+<h4>3.2　石脚的土色与远处的细节分开调</h4>
+<p>先只做石脚积土。在材质图空白处右键搜索 <strong>World Position</strong>，使用默认的绝对世界位置，取 B 得到世界 Z。用 <strong>Subtract</strong>、<strong>Multiply</strong>、<strong>Add</strong>、<strong>Divide</strong>、<strong>Saturate</strong> 和 <strong>OneMinus</strong> 依次接出第一行。R 取 ORM 的红通道。下面是节点顺序的简写。</p>
+<pre><code class="language-text">dirt = (1 - saturate((WorldZ + (R - 0.5) * 23 - FootLevel) / DirtHeight)) * Soil
+底色 = Lerp(已调色底色, 已调色底色 * (0.24, 0.19, 0.15), dirt)
+粗糙度 = Lerp(原粗糙度, 0.9, dirt)
+</code></pre>
+<p>本例 <code>FootLevel = 1</code>、<code>DirtHeight = 53</code>、<code>Soil = 0.39</code>。先接 <code>dirt</code> 到 Base Color 单独看灰度。令 R 暂时为 0.5，Z 在 1 cm 处权重 0.39，到 54 cm 时衰减为 0。再接回真实 R，交界处上下会有变化。这条线参考世界高度，地形抬高后要同步调整 <code>FootLevel</code> 或另做局部地面高度蒙版。</p>
+<p>再做相机距离衰减。把世界位置和 <strong>Camera Position WS</strong> 接到 <strong>Distance</strong>，减去 360，除以 1450，再接 <strong>Saturate</strong>。用两次 <strong>LinearInterpolate</strong> 控制法线。</p>
+<pre><code class="language-text">fade = saturate((Distance(WorldPosition, CameraPositionWS) - 360) / 1450)
+strength = 0.81 * Lerp(1, 0.51, fade)
+Normal = Lerp((0, 0, 1), NormalDX, strength)
+</code></pre>
+<p>近于 3.6 m 时强度是 0.81，远于 18.1 m 时约为 0.41。后退时细碎的高光应逐渐减弱。积土还留在石脚，叶片的 Alpha 也无需接入这个节点组。</p>
+<h4>3.3　叶片单独做带蒙版的双面材质</h4>
+<ol>
+<li>打开 <code>T_Fab_Grass_BC</code>，只显示 A。应该能看见白色的叶片轮廓和黑色的间隙。这张图来自带 Alpha 的 <code>*_B-O.png</code>。如果整张纯白，先确认取到了主网格对应的带透明度图册，并检查压缩时是否丢了 Alpha。</li>
+<li>新建 <code>M_HC_Foliage</code>。在材质详情中将 <strong>Blend Mode</strong> 改成 <strong>Masked</strong>，勾选 <strong>Two Sided</strong>，<strong>Shading Model</strong> 选 <strong>Two Sided Foliage</strong>，将 <strong>Opacity Mask Clip Value</strong> 设为 0.31。叶片正反面都要看一遍。若看不到 <strong>Subsurface Color</strong> 插口，先核对着色模型。参见 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/shading-models-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 着色模型说明</a>。</li>
+<li>把 <code>Albedo.A</code> 直接接 <strong>Opacity Mask</strong>。把 <code>Albedo.RGB</code> 乘上 <code>Tint</code> 接到 <strong>Base Color</strong>，同一结果再乘 <code>Transmission</code> 接 <strong>Subsurface Color</strong>。<strong>Roughness</strong> 接 <code>Matte</code>，<strong>Specular</strong> 设为 0.18。用 <code>Lerp((0,0,1), NormalDX, Relief)</code> 控制法线。</li>
+<li>将两种母材质的 <strong>Usage → Used with Instanced Static Meshes</strong> 打开并保存。创建 <code>MI_HC_GrassA_Leaves</code>，指定草的颜色和法线，赋给 <code>SM_HC_GrassA</code> 的 <code>Leaves</code> 槽。B、C 可以复用这两张纹理。Sorrel 要换成自己的图册。树木有树皮和枝叶两个槽，只给枝叶槽用这套蒙版。</li>
+<li>练习时只动一个参数。先给叶片逆光，再将透光强度从 0 拉到 0.49，观察叶背是否亮起来。若叶片像一块矩形纸，优先检查 Alpha 连线。若从远处看整丛变秃，检查图册的低级别 mip 和裁切阈值。离线图册筛查用 0.30，UE 本课母材质实际用 0.31。</li>
+</ol>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>实例</th>
+<th>Tint 线性 RGB</th>
+<th style="text-align: right;">Transmission</th>
+<th style="text-align: right;">Matte</th>
+<th style="text-align: right;">Relief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GrassA / B / C</td>
+<td>0.52, 0.68, 0.49</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.68</td>
+</tr>
+<tr>
+<td>Sorrel</td>
+<td>0.52, 0.68, 0.49</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.68</td>
+</tr>
+</tbody>
+</table>
+</div><h3>4　画一小片，再决定哪些要批量放</h3>
+<h4>先用画笔试种</h4>
+<p>进入 <a href="https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine" target="_blank" rel="noopener noreferrer">植被模式</a>，默认快捷键 <strong>Shift+3</strong>。把草网格从内容浏览器拖到植被面板，建立 <strong>Static Mesh Foliage</strong>，保存成独立的 Foliage Type。先只勾选 GrassB。选 <strong>Paint</strong>，将表面过滤器里的 <strong>Static Meshes</strong> 打开。本例地面 <code>SM_HC_YardSoil</code> 是静态网格。过滤器也会选中静态屋顶和台阶，先只显示土面练习，恢复房屋后逐株复查。画笔没有落点时，检查地面是否有可供射线命中的碰撞。</p>
+<p>以下是<strong>徒手练习起点</strong>。将 Brush Size 设为 100，Paint Density 设为 0.25，在选中的植被类型里将实例间距 Radius 设为 24 cm，Uniform Scale 设为 0.60 到 1.10，打开随机偏航。草太密时先缩小笔刷、降低密度，用 <strong>Erase</strong> 擦掉一部分。用 <strong>Select</strong> 选中单株，沿墙根平移。随时从俯视切回视高约 160 cm 的透视视图。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>从门外走向正房</th>
+<th>本例初始撒点范围</th>
+<th>手工操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>栅栏外脚</td>
+<td>X 从 −167 到 −14，离中线 151 至 871 cm</td>
+<td>断续刷两三簇。让门前裸土从画面中间穿过</td>
+</tr>
+<tr>
+<td>正房两翼</td>
+<td>X 从 930 到 1150，离中线 601 至 892 cm</td>
+<td>混合高草和圆叶，避开酒坛、墙角和石础</td>
+</tr>
+<tr>
+<td>院内缝隙</td>
+<td>每个落点周围挑 3 至 8 株，缩放 0.26 至 0.64</td>
+<td>把矮株塞到木柱外侧和铺地边，留出台阶整个踏面</td>
+</tr>
+</tbody>
+</table>
+</div><h4>项目如何重复得到同一片草</h4>
+<p>项目先用固定随机种子 708 生成候选变换。门外按 140 × 130 cm 小块留白，再按约 182 cm 的空间尺度改变草高。贴墙细草单独成组。最后先扣掉门、室内和踏步保留区，检查几何相交，保留每株的旋转和缩放，只移动需要调整的根点。重做时同时保存位置、偏航、缩放和调整记录。单独记住种子仍会受到随机调用顺序影响。</p>
+<p>组装时按网格归类，在 <code>/Game/Harvest/Foliage/Types</code> 中给每类保存一份 <code>FT_HC_*</code>。脚本调用 <code>InstancedFoliageActor.add_instances</code> 一次提交一组世界变换。想手工跟做，只需要把同款草放到同一个植被类型下。<strong>已有实例的关卡不要再叠加一整轮生成结果。</strong> 重做前先复制关卡，在练习副本上清理对应类型。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>最终关卡中提交的植被类型</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GrassA / GrassB / GrassC / Sorrel</td>
+<td style="text-align: right;">117 / 138 / 127 / 190</td>
+</tr>
+<tr>
+<td>自制草簇 Clump0 / Clump1 / Clump2</td>
+<td style="text-align: right;">54 / 52 / 51</td>
+</tr>
+<tr>
+<td>Wheat / Distant / Shrub / Pebble</td>
+<td style="text-align: right;">572 / 138 / 90 / 50</td>
+</tr>
+<tr>
+<td>共 11 类</td>
+<td style="text-align: right;">1,579</td>
+</tr>
+</tbody>
+</table>
+</div><p>4 棵 Aspen 和 7 棵 Poplar 分别作为独立对象摆放，便于从门外精调枝条。Wheat、Distant、Pebble 这三类关闭了投影。这个数量表用于核对本案例的组装结果。帧率、过绘和显存需要在自己的目标机器上实测。</p>
+<h3>5　屋檐和地面分两次查</h3>
+<h4>查高处，先把树放进画面，再绕到侧面</h4>
+<p>在俯视图放下树，再用侧视图看最低一圈树枝与檐口的关系。<strong>树干离墙很远，树冠仍可能碰到屋顶。</strong> 试着沿墙移动根点，绕树干转动偏航，在侧视、门口和院内回望三个角度同时保住轮廓。树长到屋檐上方时，还要从檐下朝上看。确定树的位置后再沿实际土面校正根颈。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>最终位置 (X, Y, Z) cm</th>
+<th>偏航 / 等比缩放</th>
+<th>为什么放这里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aspen</td>
+<td>(1010, −1010, 0)</td>
+<td>5° / 1.09</td>
+<td>原位置 (1120, −1024, 0) 有 6 个叶片三角形碰到附房，朝门口移约 1.1 m 后避开</td>
+</tr>
+<tr>
+<td>Poplar</td>
+<td>(1233, 918, 0)</td>
+<td>28° / 1.04</td>
+<td>较直的树梢从右侧屋面后探出，离开正脊中央</td>
+</tr>
+<tr>
+<td>Shrub</td>
+<td>(520, 1010, 0)</td>
+<td>191° / 0.595</td>
+<td>从 Y = 930 外移 80 cm，避开棚架与板墙</td>
+</tr>
+</tbody>
+</table>
+</div><p>Aspen 的原始露高 1160 cm，放大后约 12.64 m。Poplar 从 900 cm 变成 9.36 m。上表的缩放只应用一次。山腰另用每棵 1,610 个三角形的 Distant 静态网格。这个练习没有启用 SpeedTree 动态风。若以后加入世界位置偏移，要在最大风幅时再核查一次净空。</p>
+<h4>查低处，贴墙保留一缕草</h4>
+<p>在植被模式里用 <strong>Select</strong> 选中单株，沿土面移动根点，保持原偏航和缩放。先把镜头降低到膝盖高度，对着墙面平看，再从踏步往外看。下表给出三次实际调整。可在练习副本中放一个临时静态网格，用详情面板的 Transform 逐项输入两组位置，对照草叶边缘并删除临时对象。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>受影响的物件</th>
+<th>草种 · 偏航 · 缩放</th>
+<th>原位置 cm</th>
+<th>调整后 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门柱</td>
+<td>Sorrel · 130° · 0.282</td>
+<td>(−0.62, −120.05, −0.36)</td>
+<td>(−13.63, −151.46, −0.31)</td>
+</tr>
+<tr>
+<td>台阶</td>
+<td>GrassC · 101° · 0.426</td>
+<td>(1075.33, −66.31, −0.36)</td>
+<td>(1051.29, −90.35, −0.31)</td>
+</tr>
+<tr>
+<td>酒坛</td>
+<td>GrassA · 80° · 1.206</td>
+<td>(1103.52, −601.56, −0.55)</td>
+<td>(1127.56, −625.60, −0.50)</td>
+</tr>
+</tbody>
+</table>
+</div><p>这三次沿地面各移动约 34 cm。另有一株靠酒坛的 Sorrel 只沿 −Y 退了 6 cm，圆叶仍留在坛脚。草根略埋在地里，是为了让斜视时看不到缝。不要把每株都朝地下压到看不出问题。</p>
+<p>同样检查石头和板材。Cluster 扫描底部有开口，本例路肩石簇从地形高度再向下压 <code>28 × 实例缩放</code> cm。绕到坡下朝上看，确认看不到开边。Plank 是由 15 个连通部分组成的旧铺板，底边有缺口。两组铺板缩放 0.96，落在 Z = −7.2 cm 的实地上，仅作表面铺装。棚梁仍用有完整截面的木构件。</p>
+<h3>6　把草丛、碰撞和镜头逐一验收</h3>
+<ol>
+<li><strong>先看穿插。</strong> 门外视点用 (−355, 0, 161)，院内用 (189, −22, 162)。走到檐下 (792, 65, 161)，朝左约 15°、向上约 13° 观察。最后在 (944, 43, 185) 把偏航转到 179° 看回院门。重点找草尖穿踏面、草从室内地板冒出、透明叶片穿檐和树下漏天。</li>
+<li><strong>再看碰撞。</strong> 在视口切换到 <strong>Player Collision</strong>，在静态网格编辑器和植被类型中分别检查碰撞预设。草、木酢浆草和小石子应让角色通过。门外近处大花岗岩应挡住角色。案例的近景花岗岩使用静态网格复杂碰撞，石簇与铺板下的实地承担地面支撑。需要玩家靠近的树干可配简单胶囊，避免让叶片挡住整条路。整批实例的碰撞以 Foliage Type 设置和实跑结果为准。</li>
+<li><strong>最后点 Play。</strong> 从 X = −340 附近出发，经过 (247, −30) 和 (830, −30)，往 (1222, 45) 迈上石阶，在 (1400, 38) 转身。沿 (995, 45)、(450, 30) 返回门外。这里列出的是路线目标点。再贴近左右两侧各跑一次，途中拉动镜头向后看。记录卡住、镜头突然收近或地面漏光的位置，在编辑器里逐一回查。</li>
+</ol>
+<p>本例用半径 35 cm、半高 90 cm 的角色胶囊作参照。还在 Y 为 −35、0、35 cm 三条线上，以 Z = 93 cm 从 X = −390 到 1000 双向扫查。这个测试只检查 <strong>Visibility</strong> 通道，仍需实际角色跑上台阶，确认 <strong>Pawn</strong> 响应和相机弹簧臂都正常。</p>
+<p><strong>本轮离线复核范围。</strong> 对照组装时的几何和摆放表，729 株近院草本与受检建筑、道具、铺板、石头和树干共 443 个对象，没有检出三角形相交或根点误入所划保留区。101 株乔灌木与受检建筑、道具及近处石头、铺板也未检出相交。这里按静态叶片卡片的几何边界计算，允许植物互相交叠。远景树、麦田、地表埋根及运行时风动不在这次相交检查内。换模型、挪墙或启用风后要重做检查。</p></div>
+<label class="ck"><input type="checkbox" value="fab"><span><strong>完成这一步</strong>　草根贴地，格栅和台阶没有冒叶。能查到一种植被实例的准确数量。</span></label>
+<div class="chapnav"><a href="#trees">← SpeedTree · 生成树</a><a class="go" href="#light">UE · 从院外调到屋里 →</a></div></section>
+<section id="light" hidden><div class="sub">跟练 / 14　固定曝光、方向光、反光</div><h2>用同一台相机把光调稳</h2><div class="deck">四　植被、布光和实跑　·　UE · 从院外调到屋里</div><div class="text"><p><img alt="院门斜俯，成品的曝光和色调" src="reference.jpg" loading="lazy"><span class="explain">院门斜俯，成品的曝光和色调</span></p>
+<p>先在视口按 G，关掉图标。把一台相机固定在门外斜上方，再放一台在人眼高度。每次只改一个因素，回到这两个视角。教程图来自 UE 关卡的固定相机截图，游戏角色截图另作标记。下表给的是这张地图的起点，换天空贴图、色调映射或渲染器后要重测。</p>
+<h3>先把画面里的三个明度层次分开</h3>
+<ol>
+<li>在 <strong>Window → Environment Light Mixer</strong> 检查场景里是否已有太阳、天空光、天空大气和指数高度雾。每一种先只留一个。缺少哪个就创建哪个。添加 <strong>Post Process Volume</strong>，在 Details 搜索 Unbound，勾选 Infinite Extent。再搜 EV100。这一版把 Min EV100 和 Max EV100 都设成 <strong>0.426</strong>，两项前面的覆盖框都要勾上。曝光补偿为 0。数值越高画面通常越暗。</li>
+<li>选中主光源 Directional Light。活动性设 Movable，打开 Atmosphere Sun Light，旋转栏的 Pitch = −41.5°、Yaw = −126°，强度填 7.65 lux，Source Angle = 3.1°。站在门外，检查棚投下的阴影能否斜过院地。调 Source Angle 观察影边的软硬。</li>
+<li>Sky Light 选 Movable，勾选 Real Time Capture，Intensity Scale = 2.92，关闭 Lower Hemisphere Is Solid Color。停留几秒等反射和间接光稳定。检查木柱的背光面，先让它和墙区分开。</li>
+<li>添加第二个 Directional Light，命名 <code>HC_Bounce</code>。关闭投影和 Atmosphere Sun Light，把 Specular Scale 降至 0.07，Source Angle 设 20°。转到 Pitch −32°、Yaw 14°，强度 2.77 lux。线性 RGB 输入 (0.763, 0.778, 0.936)。这是为了让阴面可读的美术补光。关闭它，看看檐柱和花格是否连成一块，再决定自己要留多少。</li>
+<li>在 Exponential Height Fog 里设置 Fog Density 0.21，Fog Height Falloff 0.098，Start Distance 1870 cm。雾的 Actor 高度是 240 cm。Fog Inscattering Luminance 线性 RGB 约 (0.047, 0.326, 0.766)。拉开起雾距离，能让屋檐保留清楚的边线，同时让远处崖壁比檐口浅。末尾添加 Volumetric Cloud。在集显上练习时先隐藏它。</li>
+<li>最后再用后期。全局 Saturation 的总量是 0.727，Gain 的 RGB 是 (1, 0.992, 1.035)，Vignette Intensity 0.32，Bloom Intensity 0.22。不要把线性小数当成 8 位十六进制颜色输入。若调不出相同颜色，先查相机是否有额外的后期覆盖。</li>
+</ol>
+<p><img alt="第一轮上色，瓦顶发白且木柱阴影太浅" src="initial.jpg" loading="lazy"><span class="explain">第一轮上色，瓦顶发白且木柱阴影太浅</span></p>
+<p><img alt="第二轮犹如黄昏，檐下信息不足" src="dusk.jpg" loading="lazy"><span class="explain">第二轮犹如黄昏，檐下信息不足</span></p>
+<p>初次上色，固定画面内的屋面小框 RGB 中位数是 166、176、195。第二次变成 47、69、110。参考对应处约 69、79、106。取样框是整幅图宽度的 50% 到 78%，高度的 23% 到 39%。它只检测一小块总体明暗。把屋顶调到一样亮，也不能保证屋面搭接、瓦口的宽度和高光走向正确。</p>
+<h3>从屋脊看到瓦口</h3>
+<p><img alt="站到屋面侧上方看浅叠口和补瓦处" src="ridge.jpg" loading="lazy"><span class="explain">站到屋面侧上方看浅叠口和补瓦处</span></p>
+<p>坡度是每前进 100 厘米升 69 厘米。20 厘米顺坡距离在平面只走约 16.46 厘米。若直接沿水平轴每隔 20 厘米加一个叠口，越靠近屋脊，贴图和模型就越错位。</p>
+<ol>
+<li>先做一段 30 cm 宽的瓦垄。按曲面横断面做出沟底、过渡和高起的筒瓦。把 U 朝屋檐方向展，V 顺坡朝下。</li>
+<li>单独预览 RMAH 的 A 通道。沿每行高度从上往下看，板瓦突变约在一行的 16%，盖瓦约在 86%。在突变两侧加很短的转折，抬起一侧，另一侧慢慢回到底面。板瓦和筒瓦附加量的基准分别为 0.635 cm 和 1.085 cm，两侧边、起点、脊部回到零。中间保留贴图贡献。初次练习可只加一行，侧看不再是一条直亮线后再继续。</li>
+<li>8 垄做成一件，檐口要露出底灰的地方单独转回 1 垄。前檐连续 10 件短瓦从基线向上切回 12、23、31、31、34、31、19、12、19、12 cm。原本有 6 cm 出挑，所以切掉的实际长度还包括出挑。用深灰端面收住瓦厚，下面的灰背和望板仍然连续。</li>
+<li>压条与檐口只保留轮廓需要的几何。左棚两坡各有 24 张板。原先每 60 cm 一根椽，有 8 张板没有直接支点。现在每 30 cm 一根，长向位置从 −360 到 +360，每坡 25 根。瓦棚也沿用同一模块。</li>
+</ol>
+<p><img alt="在檐前仰视，验收真实厚度和背面" src="under.jpg" loading="lazy"><span class="explain">在檐前仰视，验收真实厚度和背面</span></p>
+<h3>走进屋里，避免人物变成纯黑剪影</h3>
+<p><img alt="第一轮第三人称回望，角色背面和梁架发黑" src="dark.jpg" loading="lazy"><span class="explain">第一轮第三人称回望，角色背面和梁架发黑</span></p>
+<p><img alt="补光后的同向固定相机，仍能分辨门外色彩" src="shop.jpg" loading="lazy"><span class="explain">补光后的同向固定相机，仍能分辨门外色彩</span></p>
+<p>先在门窗内侧放三个 Rect Light，灯面朝屋里。再站到背墙前加一盏暖色反射补光。若天花仍是纯黑，最后才加一盏向上返照的灯。表格中的旋转按 Pitch、Yaw 写，Roll 都是 0。强度单位切到 Candelas，尺寸和半径用厘米。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>XYZ</th>
+<th>旋转</th>
+<th>宽 × 高</th>
+<th>强度 / 半径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CourtyardLight</td>
+<td>1138, 57, 195</td>
+<td>−14, 0</td>
+<td>138 × 149</td>
+<td>16 / 640</td>
+</tr>
+<tr>
+<td>EastWindow</td>
+<td>1138, 383, 188</td>
+<td>−12, −19</td>
+<td>126 × 104</td>
+<td>8.5 / 544</td>
+</tr>
+<tr>
+<td>WestWindow</td>
+<td>1138, −274, 188</td>
+<td>−12, 19</td>
+<td>126 × 104</td>
+<td>8.5 / 544</td>
+</tr>
+<tr>
+<td>Reflected</td>
+<td>1600, 22, 255</td>
+<td>−8, 179</td>
+<td>390 × 199</td>
+<td>24 / 682</td>
+</tr>
+<tr>
+<td>CeilingBounce</td>
+<td>1410, 53, 221</td>
+<td>71, 12</td>
+<td>310 × 195</td>
+<td>8.7 / 395</td>
+</tr>
+</tbody>
+</table>
+</div><p>这五盏辅助灯关闭投影，Specular Scale 0.24，Indirect Lighting Intensity 0.27。门窗略蓝，背墙反光略暖。关掉阴影后要从屋外绕看窗台与墙根，避免照到墙的另一侧。若换了房间深度，先收小半径，再决定是否让部分灯投影。檐下灯笼另用小范围点光，避免把灯笼的编织纹理烧成一片白。</p>
+<h3>用回望淘汰看起来不错的远景</h3>
+<p><img alt="试片。门头下方有一片脱离山体的深色岩块" src="rock.jpg" loading="lazy"><span class="explain">试片。门头下方有一片脱离山体的深色岩块</span></p>
+<p><img alt="成品。反向视野留给麦地、灌丛和远坡" src="reverse.jpg" loading="lazy"><span class="explain">成品。反向视野留给麦地、灌丛和远坡</span></p>
+<p>第一版在远处围一圈放大岩石。从正面看像山脊，转身才发现某些扫描碎块脱离地面。最后保留近处岩石，把远景换成连续的地形和一段崖面。先画沿 Y 的山顶折线，再向前放坡脚、台地、陡坎和山顶。相邻的断面共享边界，树根落在山顶实际顶点下方。前后两层树高分开，屋脊中央留出一片浅背景。</p></div>
+<label class="ck"><input type="checkbox" value="light"><span><strong>完成这一步</strong>　正面看得见瓦口起伏，从屋里反看也能分清门框和人物。</span></label>
+<div class="chapnav"><a href="#fab">← Fab · 草和碎石入院</a><a class="go" href="#walk">实跑录像与验收 →</a></div></section>
+<section id="walk" hidden><div class="sub">跟练 / 15　第三人称角色、碰撞和相机</div><h2>跟着角色从院门跑到堂屋</h2><div class="deck">四　植被、布光和实跑　·　实跑录像与验收</div><div class="text"><video playsinline controls preload="none" poster="run-trays.jpg" src="walk.mp4">请下载实录观看</video><p><a download href="walk.mp4">下载实录</a>　·　UE 5.9 编辑器内运行　·　12.63 秒　·　无声</p>
+
+<p>本段由模板角色在 UE 的 Play In Editor 中实跑。用脚本逐帧输入移动方向和观察角度，角色由 Character Movement 驱动。门口、晒架、上台阶、进屋、原地回头和跑出院门都保留在画面中。全程固定游戏步长为 1/30 秒，录像速度不能用来推算电脑的实际帧率。</p>
+<h3>先在自己的关卡走三次</h3>
+<ol>
+<li>在蓝图 <code>BP_ThirdPersonCharacter</code> 中选 Capsule Component，读出半径和半高。这里是 <strong>35 cm 和 90 cm</strong>。再选 Character Movement，最大行走速度 600 cm/s，最大步高 45 cm。不同模板的值可能不同。</li>
+<li>找 Camera Boom 或 Spring Arm，检查 Target Arm Length 400、Probe Size 12、Do Collision Test 开启。确认探针通道为 Camera。跑进屋后转身，跟随镜头在遇到后墙时应当向角色收近。</li>
+<li>单击 Play，在出生点向前。第一次走中间，接近正房时向右移 57 cm。第二次往左错开约 30 cm 入院，返回靠右。第三次左右互换。按 Esc 停止，再按 Alt+C 查看编辑器里的碰撞。走偏了并不一定说明碰撞有错，先看两道门在平面上是否同轴。</li>
+<li>单击门柱、门槛和台阶，在 Details 查 Collision Presets。先用 <strong>BlockAll</strong> 检查固定建筑。双击静态网格，分别打开 Simple Collision、Complex Collision。若一堵有门的墙生成了整块凸壳，先在副本里去掉这块壳，再按墙肢与过梁分别建盒。</li>
+<li>本例经过的固定网格采用 <strong>Use Complex Collision As Simple</strong>，直接按回退网格的形状做阻挡。需要被物理模拟推动的物件要另做简单碰撞。叶片、零散小米粒、贴地布和瓦口装饰关闭了碰撞，下面仍有院地或望板作支承。大件道具不能因为挡住路线就全部取消碰撞。先改位置。</li>
+<li>如果胶囊过门没问题，镜头却碰上门楣，检查弹簧臂与 Camera 的响应。镜头如果只在回头时突然贴近，应先观察镜头后方是否存在墙或晒架，再判断是否误挡。</li>
+</ol>
+<p><img alt="门扇打开后，两侧和横杆要留出完整空间" src="run-gate.jpg" loading="lazy">
+<span class="explain">门扇打开后，两侧和横杆要留出完整空间</span><img alt="从晒架和吊盘之间过，中线没有穿过支脚" src="run-trays.jpg" loading="lazy">
+<span class="explain">从晒架和吊盘之间过，中线没有穿过支脚</span><img alt="跨过台阶和门槛，注意两侧门扇的阴影与背面" src="run-door.jpg" loading="lazy">
+<span class="explain">跨过台阶和门槛，注意两侧门扇的阴影与背面</span><img alt="回头后能辨认角色、地面和窗洞" src="run-shop.jpg" loading="lazy"><span class="explain">回头后能辨认角色、地面和窗洞</span></p>
+<h3>怎样记录“跑过了”</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>这次怎么做</th>
+<th>结果与解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出生点</td>
+<td>起点设在 (−340, 0, 96)</td>
+<td>胶囊落地稳定后中心 Z 约 92.15 cm</td>
+</tr>
+<tr>
+<td>地面连续</td>
+<td>X 从 −400 到 1300，每 10 cm 一次，在 Y=−35、0、35 分三列自上而下打线</td>
+<td>513 次全部找到地面。地台高 18 cm，角色进入后中心 Z 约 110.15 cm</td>
+</tr>
+<tr>
+<td>路线净空</td>
+<td>用半径 35、高 180 的胶囊在 X=−390 到 1000 之间沿三列双向扫过</td>
+<td>6 次无阻挡。扫掠用 Visibility 通道，台阶另用真实角色验证</td>
+</tr>
+<tr>
+<td>镜头</td>
+<td>从相机原点做半径 2.1 cm 的小球检测，在镜头前 1.9 到 10 cm 做半径 5.2 cm 的扫掠，向角色中心上移 45 cm 的点打线</td>
+<td>都用 Camera 通道并排除自己。约束镜头中心附近，不能代表整个屏幕四角</td>
+</tr>
+<tr>
+<td>磁盘回读</td>
+<td>关卡保存后重开，检查世界的游戏模式、材质引用和植被实例数量</td>
+<td>387 个 Actor，81 种在用网格，53 种在用材质，11 组共 1,579 个实例。实例数和 Actor 数不能直接相加</td>
+</tr>
+</tbody>
+</table>
+</div><h3>保存后重开，再从三个位置复跑</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th style="text-align: right;">采样点</th>
+<th style="text-align: right;">贴地</th>
+<th style="text-align: right;">相机探针命中</th>
+<th style="text-align: right;">相机与角色原点最短距离</th>
+<th style="text-align: right;">帧间隔中位数 / 第 95 百分位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中线</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">231.23 cm</td>
+<td style="text-align: right;">16.68 / 29.65 ms</td>
+</tr>
+<tr>
+<td>偏左进、偏右出</td>
+<td style="text-align: right;">465</td>
+<td style="text-align: right;">465</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">239.03 cm</td>
+<td style="text-align: right;">16.68 / 29.70 ms</td>
+</tr>
+<tr>
+<td>偏右进、偏左出</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">227.64 cm</td>
+<td style="text-align: right;">16.67 / 29.47 ms</td>
+</tr>
+</tbody>
+</table>
+</div><p>三次都走完 9 段。相机进屋会缩短，与角色原点的距离还包含相机偏移，不能当作弹簧臂长度读。帧间隔是本机离屏编辑器在开始移动前预热 3 秒、限制 60 帧后记录的 Slate 回调时间，包含转身和停留。不包含离线录制，不能当作发布版 GPU 耗时。</p>
+<p>录像和计时分开进行。早期高分辨率试录曾在回程达到采集时限。延长时限后，在启用 Nanite 的最终关卡里重新跑了一遍，连续录得 379 帧，片长 12.63 秒。表中数据来自保存后重新开图的三次独立验证，三次运行均未再出现下文的队列警告。</p>
+<p>这几次走的是指定的入口路线。两个侧棚、屋后坡地、山顶和屋顶不在通行验收范围内。想扩展为自由探索地图，需要继续检查边界、远端物体、跳跃和镜头抬头的极限位置。</p>
+<h3>地图检查通过，为什么还有警告</h3>
+<p>在 <strong>Window → Developer Tools → Output Log</strong> 或底部命令框执行 <code>MAP CHECK</code>。这次关卡检查为零错误、零警告。进入游戏后还要查运行日志。早期镜头旋转时出现过 Non-Nanite Marking Job Queue overflow。只关闭院地的投影，再走原路，警告仍会出现。于是先还原院地，再修改一组固定的不透明网格。</p>
+<ol>
+<li>选中 Content 下的固定构件，如柱、檩、屋面和篮筐，双击进入静态网格编辑器。先做一件副本，展开 Nanite Settings，勾选 Enable Nanite Support，设置 Fallback Target 为 Percent Triangles，Fallback Percent Triangles 设为 100%，应用并保存。</li>
+<li>比较同一台相机的门洞、檐口和绳结。切回碰撞视图检查门洞。这里保留所有原始回退三角形是为了便于比对。要把项目用在特定设备上，应测过目标设备后按对象控制回退成本。</li>
+<li>本例在入口、房屋、棚和晒场启用 60 份网格，保留原始资产的备份。检查改前改后回退网格的三角形数，重新进行角色往返，单独记录渲染警告。相关机制见 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine" target="_blank" rel="noopener noreferrer">Epic 虚拟阴影贴图说明</a>。</li>
+</ol>
+<p><strong>交作业时保留同机位对照。</strong> 一张白盒，一张最终斜俯，另加门口、檐下和屋里回望三处截图。每张写一句发现了什么、改了哪一件、怎样知道这次修改有效。</p></div>
+<label class="ck"><input type="checkbox" value="walk"><span><strong>完成这一步</strong>　实跑过中心和左右路线。知道哪种碰撞不能靠一次射线检测判断。</span></label>
+<div class="chapnav"><a href="#light">← UE · 从院外调到屋里</a><a class="go" href="#files">文件与模块清单 →</a></div></section>
+<section id="files" hidden><div class="sub">附录 / 16　下载练习文件</div><h2>练习文件与对照表</h2><div class="deck">五　练习库与复核　·　文件与模块清单</div><div class="text"><p>建议先下载木架练习包。手上有 UE，就能导入 18 个 FBX，按表格的 41 行记录摆出一开间、两坡屋面和两组晒架。做完这一步，再打开整院文件去隔离一个构件。</p>
+<div class="downloads"><a href="Kit_Starter.zip" download><span>一开间练习<small>18 件 FBX · 2.1 MB</small></span><span class="downloadmark">↓</span></a><a href="HarvestCourtyard.blend" download><span>整院可编辑模型<small>Blender 4.5 · 23.8 MB</small></span><span class="downloadmark">↓</span></a><a href="HC_Textures_1K.zip" download><span>材质贴图<small>10 张 TGA · 16.8 MB</small></span><span class="downloadmark">↓</span></a><a href="walk.mp4" download><span>角色往返实录<small>MP4 · 1280 × 720</small></span><span class="downloadmark">↓</span></a><a href="modules.csv" download><span>模块清单<small>70 种原型 · CSV</small></span><span class="downloadmark">↓</span></a><a href="placements.csv" download><span>摆放数据<small>1,021 行 · CSV</small></span><span class="downloadmark">↓</span></a><a href="HC_Roof.sbs" download><span>灰瓦母图<small>Designer · SBS</small></span><span class="downloadmark">↓</span></a><a href="HC_Wood.sbs" download><span>旧木母图<small>Designer · SBS</small></span><span class="downloadmark">↓</span></a><a href="HC_Earth.sbs" download><span>泥土母图<small>Designer · SBS</small></span><span class="downloadmark">↓</span></a><a href="Export-Harvest.ps1" download><span>导出脚本<small>PowerShell 7 · PS1</small></span><span class="downloadmark">↓</span></a></div>
+
+<p>想要全部三套源图和编译包，可以<a href="HC_Substance.zip" download="">一次下载 Designer 练习目录</a>。解压后再运行脚本，保留同级的 <code>source</code> 文件夹。</p>
+<h3>打开前先认清各文件的分工</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>需要做什么</th>
+<th>先取哪份</th>
+<th>打开后能看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跟着搭一间房</td>
+<td>Kit_Starter.zip</td>
+<td>先读包里说明。分别导入，照表逐行放置。别使用 Combine Meshes 把整套合成一个物体</td>
+</tr>
+<tr>
+<td>修改整院</td>
+<td>HarvestCourtyard.blend</td>
+<td>Blender 4.5 打开，切到材质预览。68 种已放置网格、1,021 个网格对象和 8 张已打包的底色图</td>
+</tr>
+<tr>
+<td>在 UE 里练接材质</td>
+<td>HC_Textures_1K.zip</td>
+<td>每组 BC、N、RMAH，再加一张院地控制图，共 10 张。底色开启 sRGB，其余按通道说明设置</td>
+</tr>
+<tr>
+<td>改画瓦片或木纹</td>
+<td>HC_Roof、HC_Wood、HC_Earth</td>
+<td>进入<a href="#designer">材质制作课</a>下载三份 SBS 源文件或 SBSAR 编译包。母图使用 Designer 15.1.0 的原生节点</td>
+</tr>
+<tr>
+<td>在浏览器里改参数</td>
+<td><a href="distance-lab.html">距离计算练习</a></td>
+<td>拖动相机距离、世界高度，观察遮罩和法线的变化</td>
+</tr>
+<tr>
+<td>看每件物体放了几次</td>
+<td><a href="modules.csv" download="">模块清单</a> 和 <a href="placements.csv" download="">放置表</a></td>
+<td>用表格软件打开。单位 cm，轴向按 UE 写，偏航为度，缩放为倍率</td>
+</tr>
+</tbody>
+</table>
+</div><p><a download href="source.zip">下载全套章节原稿与配图</a>，可解压查看 Markdown、SVG、版式文件和构建脚本。模型、贴图和实录请单独下载。</p><h3>整院里为什么找不到那两棵高树</h3>
+<p>Blender 文件用来检查模型、枢轴、同一网格的不同摆法和屋面轮廓。UE 里另放了 4 种由旧树库调整的 SpeedTree 模型、8 件来自本地资源库的 Fab 配景，还装有 1,579 个植被类实例。树库、Fab 原始资产、UE 模板和参考原图不随公开练习包分发。跟着<a href="#fab">植被实操</a>选择自己有权限使用的同类物件就能继续练习。</p>
+<p><strong>UE 生产关卡使用 2K，下载练习包为 1K。</strong> 三套底色先转到线性空间缩小，法线先还原方向、做平均并归一化，打包图按四个通道独立处理。贴图分辨率减半时不要把平铺尺寸一起减半。240 厘米宽的瓦仍应有 8 垄。</p>
+<h3>怎样查回一个具体物体</h3>
+<p>以 <code>Basket_0236</code> 为例，在放置表的第一列搜索名称。该行给出模型名、位置、偏航、尺度和是否阻挡碰撞。到 Blender 搜同名对象确认外观，再到 UE 的 Outliner 搜 <code>HC_Basket_0236</code>。若对象属于实例植被，请到 Foliage Mode 里选择对应类型。对照 <a href="#kit">竹篓拆件课</a>，分别做一次关联修改和一次独立修改。</p>
+<p>清单中还包含未放置的 Deck9 和 TileRun6 两件备用原型。它们能在生产 FBX 中找到，成品的 Blender 场景没有使用它们。带 B、C、D 结尾的是工程里留存的修订件，选中关卡中的物体后，用静态网格一栏的放大镜定位实际在用的版本。</p></div>
+<div class="chapnav"><a href="#walk">← 实跑录像与验收</a><a class="go" href="#reference">材质取样依据 →</a></div></section>
+<section id="reference" hidden><div class="sub">附录 / 17　观察与取舍</div><h2>材质取样笔记 | 晒场小院</h2><div class="deck">五　练习库与复核　·　材质取样依据</div><div class="text"><p>从院门看过去，正房有成排的青灰瓦，棚顶是晒灰的直纹木板，小院中间是一块泛暖的硬地。观察分三次。先缩小图看材料之间的明暗关系，再用局部看纹理方向，最后决定哪些边要真正建出来。</p>
+<h3>查实物时看什么</h3>
+<p>下表中的照片和材质只用于辨认结构及统计规律。母图使用 Designer 原生节点，不需要下载这些照片。图像上的天光、反光和投影不录入底色。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>参考来源和许可</th>
+<th>可以采用的线索</th>
+<th>刻意舍去的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正房屋面</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Roof_Tiles_at_a_hutong_house_in_Beijing_%28China%29.jpg" target="_blank" rel="noopener noreferrer">Miguel A. Monjas / Mr. Tickle，北京胡同民宅屋瓦</a>，Wikimedia Commons，原页列 CC BY 2.5、CC BY-SA 3.0 等许可</td>
+<td>暗槽、瓦面与亮边的明度跨度很大，先在高度里区分相邻瓦垄，再设陶胎颜色。</td>
+<td>不把照片最高光涂成白线。胡同样本的瓦型也不能直接断定画中建筑的时代。</td>
+</tr>
+<tr>
+<td>滴水和脊顶</td>
+<td><a href="https://www.dpm.org.cn/Uploads/file/2025/02/13/1739432353eIvyvIZcw260.pdf#page=6" target="_blank" rel="noopener noreferrer">故宫博物院《紫禁城》2025 年第 1 期的瓦件图解</a> 与<a href="https://www.dpm.org.cn/collection/sculpture/233699.html" target="_blank" rel="noopener noreferrer">故宫博物院《青龙纹瓦当》</a>，版权归原作者</td>
+<td>临近檐头的瓦端有厚度，正脊要收住两坡。近看露出内壁的地方需要模型。</td>
+<td>民宅不照搬宫殿特制瓦钉、釉色和纹样。</td>
+</tr>
+<tr>
+<td>门柱、木架</td>
+<td><a href="https://polyhaven.com/a/weathered_planks" target="_blank" rel="noopener noreferrer">Dimitrios Savva、Dario Barresi，Weathered Planks</a>，Poly Haven，CC0</td>
+<td>暗棕长纹和干缩浅裂顺着板长走。用较慢的变化控制风化色，裂缝控制局部高度。</td>
+<td>不把拍到的钉眼和板缝烘在通用梁柱里。</td>
+</tr>
+<tr>
+<td>棚顶、篱笆</td>
+<td><a href="https://polyhaven.com/a/wood_planks_grey" target="_blank" rel="noopener noreferrer">Rob Tuytel，Wood Planks Grey</a>，Poly Haven，CC0</td>
+<td>日晒区域的红、绿、蓝通道更接近，木纤维仍能分辨。</td>
+<td>不照搬海边木板的盐渍和间距。真实板边用几何体。</td>
+</tr>
+<tr>
+<td>院心近景</td>
+<td><a href="https://polyhaven.com/a/brown_mud_dry" target="_blank" rel="noopener noreferrer">Rob Tuytel，Brown Mud Dry</a>，Poly Haven，CC0</td>
+<td>土砾有细碎颗粒和明显大小差异，低洼处更深。</td>
+<td>晒场经过踩实，缩小大土块的占比，避免整片像刚翻过的田。</td>
+</tr>
+<tr>
+<td>院子整体</td>
+<td><a href="https://polyhaven.com/a/dirt_aerial_03" target="_blank" rel="noopener noreferrer">Rob Tuytel，Dirt Aerial 03</a>，Poly Haven，CC0</td>
+<td>大面积地表有缓慢变色的斑块。</td>
+<td>不把二十五米的扫描样本直接缩成脚下一小块。</td>
+</tr>
+</tbody>
+</table>
+</div><h3>用数值辨认方向</h3>
+<p>在四张 CC0 原图的 4096² Diffuse 正中各取 512²，按三个通道的算术均值计算横、纵方向相邻像素的平均绝对差。表里的量都在 0 到 255 之间，只用来比较方向和层次，不等同于线性光照。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>局部平均 RGB</th>
+<th>沿图像 X / Y 的平均差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weathered Planks</td>
+<td>80.8，68.2，59.3</td>
+<td>2.96 / 2.06</td>
+</tr>
+<tr>
+<td>Wood Planks Grey</td>
+<td>65.7，62.3，58.7</td>
+<td>13.80 / 4.61</td>
+</tr>
+<tr>
+<td>Brown Mud Dry</td>
+<td>110.0，86.1，57.9</td>
+<td>13.38 / 12.88</td>
+</tr>
+<tr>
+<td>Dirt Aerial 03</td>
+<td>135.1，113.3，93.0</td>
+<td>1.94 / 1.86</td>
+</tr>
+</tbody>
+</table>
+</div><p>第二张沿 X 的变化约是沿 Y 的三倍，说明这个局部沿 Y 更连贯。映射到长木条时，先把连贯方向对齐木条长轴。两类土的横纵差接近，适合做没有固定方向的院地。不同样本的物理尺寸不一致，不能直接比较颗粒直径。</p>
+<p>北京胡同照片原尺寸 2288 × 1520，中心 512² 区域的灰阶第 5、50、95 百分位约为 36、172、233。它记录了光照和遮挡。先分开构建瓦的高度、陶色、粗糙度，再在引擎里看斜光，不用照片的明暗区间反推材质参数。</p>
+<h3>做图前在模型上划三条线</h3>
+<ol>
+<li><strong>沿檐方向</strong>。先决定瓦垄间距，再标出每个筒瓦中心。两块屋面拼上后，接缝两侧的中心距仍要相同。</li>
+<li><strong>顺坡方向</strong>。从脊走到檐，上一片瓦盖住下一片的上缘。侧看会露空的下口用实体，大片内区交给连续贴图。不在正脊上再铺一遍整片瓦垄。</li>
+<li><strong>顺木方向</strong>。门柱由下向上，横梁由左向右。几何已经分板，只保留木纹、毛刺和短裂。柱根积灰与木纹坐标分开，这样把柱子拉长时不会把接触污迹一起拉长。</li>
+</ol>
+<p>以上是单张图对应的游戏建模判断，绝对尺寸与不可见背面仍须按本案例设定检验。</p></div>
+<div class="chapnav"><a href="#files">← 文件与模块清单</a><a class="go" href="#proof">SD 参数复编记录 →</a></div></section>
+<section id="proof" hidden><div class="sub">附录 / 18　参数验证</div><h2>导出和复编记录</h2><div class="deck">五　练习库与复核　·　SD 参数复编记录</div><div class="text"><p>三张母图用同一套 Designer 15.1.0、SSE2 和种子 0 编译。生产图 2048²，单变量检查 512²。这里记录导出文件本身，关卡内的灯光与碰撞需要在 UE 另验。</p>
+<h3>成品检查</h3>
+<p>表内为原始底色、DX 法线和高度的 U / V 边界邻差相比内部邻差的倍数。接近 1 表示首尾变化和内部相当，瓦沟处接近 0 表示接缝落在较平的区域。仍需沿着屋面近看跨模块的连续性。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>图</th>
+<th style="text-align: right;">高度有效灰阶</th>
+<th style="text-align: right;">底色边界</th>
+<th style="text-align: right;">法线边界</th>
+<th style="text-align: right;">高度边界</th>
+<th style="text-align: right;">RMAH 最大误差 × 255</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roof</td>
+<td style="text-align: right;">26898</td>
+<td style="text-align: right;">1.12 / 0.66</td>
+<td style="text-align: right;">0.99 / 0.19</td>
+<td style="text-align: right;">0.03 / 0.51</td>
+<td style="text-align: right;">0.743</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td style="text-align: right;">8741</td>
+<td style="text-align: right;">1.01 / 1.32</td>
+<td style="text-align: right;">0.94 / 1.16</td>
+<td style="text-align: right;">1.03 / 1.34</td>
+<td style="text-align: right;">0.848</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td style="text-align: right;">18931</td>
+<td style="text-align: right;">1.09 / 1.12</td>
+<td style="text-align: right;">0.95 / 0.98</td>
+<td style="text-align: right;">0.91 / 0.98</td>
+<td style="text-align: right;">0.763</td>
+</tr>
+</tbody>
+</table>
+</div><p>RMAH 的四通道从 8 位 TGA 读回，逐像素对照同一源图的 16 位单通道原图。各通道最大误差均小于一个 8 位色阶。高度灰阶来自单独的 16 位图，TGA 的 A 通道只有 8 位。</p>
+<p>在 2048² 瓦面内，8 个预测瓦峰中心为 128、384、640、896、1152、1408、1664、1920 px。实测平均剖面峰位相对预测最多偏 1 px。取第一条筒瓦中心和相邻瓦沟两道纵剖面，各有 12 处搭接落差。</p>
+<h3>改一个参数再测</h3>
+<p>每项均从同一默认状态开始。只改表中的一个量，其余参数、种子、引擎与尺寸固定。对多通道图逐像素取最大绝对分量差，超过一个 8 位色阶就计入变化。覆盖率只说明哪些像素受到影响，无法单独衡量强弱或质量。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>母图</th>
+<th>参数</th>
+<th style="text-align: right;">默认 → 试验</th>
+<th>观察通道</th>
+<th style="text-align: right;">变化像素</th>
+<th style="text-align: right;">最大差值 × 255</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roof</td>
+<td><code>Columns</code></td>
+<td style="text-align: right;">8 → 6</td>
+<td>高度</td>
+<td style="text-align: right;">95.51%</td>
+<td style="text-align: right;">184</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Rows</code></td>
+<td style="text-align: right;">12 → 9</td>
+<td>高度</td>
+<td style="text-align: right;">91.48%</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Crown</code></td>
+<td style="text-align: right;">0.68 → 0.32</td>
+<td>高度</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Lap</code></td>
+<td style="text-align: right;">0.72 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Drift</code></td>
+<td style="text-align: right;">1.65 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">47.73%</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Stain</code></td>
+<td style="text-align: right;">0.24 → 0</td>
+<td>底色</td>
+<td style="text-align: right;">76.79%</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Ash</code></td>
+<td style="text-align: right;">0.5 → 0.36</td>
+<td>底色</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Rough</code></td>
+<td style="text-align: right;">0.405 → 0.69</td>
+<td>粗糙度</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">73</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>NormalGain</code></td>
+<td style="text-align: right;">2.85 → 0</td>
+<td>法线</td>
+<td style="text-align: right;">99.91%</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td><code>Cavity</code></td>
+<td style="text-align: right;">0.016 → 0</td>
+<td>AO</td>
+<td style="text-align: right;">76.00%</td>
+<td style="text-align: right;">173</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Rings</code></td>
+<td style="text-align: right;">23 → 12</td>
+<td>高度</td>
+<td style="text-align: right;">74.40%</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Bow</code></td>
+<td style="text-align: right;">11.6 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">75.52%</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Cull</code></td>
+<td style="text-align: right;">0.64 → 1</td>
+<td>高度</td>
+<td style="text-align: right;">1.65%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Checks</code></td>
+<td style="text-align: right;">0.39 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">4.91%</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Weather</code></td>
+<td style="text-align: right;">0.83 → 0</td>
+<td>底色</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Tone</code></td>
+<td style="text-align: right;">0.469 → 0.33</td>
+<td>底色</td>
+<td style="text-align: right;">99.99%</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Rough</code></td>
+<td style="text-align: right;">0.65 → 0.42</td>
+<td>粗糙度</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>NormalGain</code></td>
+<td style="text-align: right;">1.7 → 0</td>
+<td>法线</td>
+<td style="text-align: right;">86.52%</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td><code>Cavity</code></td>
+<td style="text-align: right;">0.015 → 0</td>
+<td>AO</td>
+<td style="text-align: right;">55.67%</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Hollows</code></td>
+<td style="text-align: right;">4 → 7</td>
+<td>高度</td>
+<td style="text-align: right;">90.33%</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Crust</code></td>
+<td style="text-align: right;">0.43 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">97.95%</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>PebbleCull</code></td>
+<td style="text-align: right;">0.47 → 1</td>
+<td>高度</td>
+<td style="text-align: right;">1.74%</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Silt</code></td>
+<td style="text-align: right;">0.67 → 0</td>
+<td>高度</td>
+<td style="text-align: right;">18.99%</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Tone</code></td>
+<td style="text-align: right;">0.4 → 0.62</td>
+<td>底色</td>
+<td style="text-align: right;">99.85%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Rough</code></td>
+<td style="text-align: right;">0.76 → 0.45</td>
+<td>粗糙度</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>NormalGain</code></td>
+<td style="text-align: right;">1.35 → 0</td>
+<td>法线</td>
+<td style="text-align: right;">97.76%</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td>Earth</td>
+<td><code>Cavity</code></td>
+<td style="text-align: right;">0.014 → 0</td>
+<td>AO</td>
+<td style="text-align: right;">60.49%</td>
+<td style="text-align: right;">168</td>
+</tr>
+</tbody>
+</table>
+</div><p>按上述阈值，27 项均产生了可测变化。逐项选定的保护通道均没有像素超过阈值。保护通道列表和全部差值详见 <a href="verify.json" download="">verify.json</a>。</p>
+<h3>换目录复编</h3>
+<p>把三份 SBS 在独立目录编成新 SBSAR，再与交付的 SBSAR 按相同参数出图。瓦的三张 512² TGA 完全一致。木的底色与土的 AO 各有 1 个像素相差 1 级，未观察到超过 1 级的差异。</p>
+<p>配套 PowerShell 工具用默认编译包导出 9 张 512² TGA，并在单独目录复编屋瓦，覆盖一次 256²、Lap 为 0 的试验。脚本要求指定新目录以便保留上一版。</p>
+<p><a href="#designer">返回材质课</a></p></div>
+<div class="chapnav"><a href="#reference">← 材质取样依据</a><a class="go" href="#version">前后两版参数对照 →</a></div></section>
+<section id="version" hidden><div class="sub">附录 / 19　案例调色与材质版本</div><h2>距离材质课的版本对照</h2><div class="deck">五　练习库与复核　·　前后两版参数对照</div><div class="text"><p>前一节的距离实验保留了第一版院地，方便把相机、柱脚、湿斑三件事分开观察。正式院地又在湿泥计算之后加了一张 RGBA 控制图。想修改跑图时脚下的泥土，先从关卡选中地面，不要只在内容浏览器里按“Earth”猜实例。下面先看 <code>L_Study04</code> 保存时的课堂基准，再看成品关卡的改动。旧关卡和新关卡共用部分材质实例，切换关卡不会自动还原旧参数。</p>
+<h3>哪些参数发生了变化</h3>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>第一版或建图初值</th>
+<th>L_Study04 保存基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>院地父材质</td>
+<td><code>M_HC_ThreshingGround</code></td>
+<td><code>M_HC_CourtyardEarth</code></td>
+</tr>
+<tr>
+<td>院地实例</td>
+<td><code>MI_HC_Earth</code></td>
+<td><code>MI_HC_FarmSurface</code>，由场景中 YardSoil 组件覆盖 Earth 槽</td>
+</tr>
+<tr>
+<td>院地近处 Relief</td>
+<td>0.85</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>院地 FarRelief</td>
+<td>0.50</td>
+<td>0.52</td>
+</tr>
+<tr>
+<td>院地 Tint</td>
+<td>新实例刚创建时为 (0.76, 0.80, 0.85)</td>
+<td>(0.74, 0.81, 0.90)</td>
+</tr>
+<tr>
+<td>散粮 Spilled</td>
+<td>第一版无此支路</td>
+<td>父材质默认 0.83，实例覆盖为 0.86</td>
+</tr>
+<tr>
+<td>屋面 Relief</td>
+<td>1.32</td>
+<td>1.38</td>
+</tr>
+<tr>
+<td>屋面 RoughGain、Spec</td>
+<td>0.91、0.52</td>
+<td>0.95、0.38</td>
+</tr>
+</tbody>
+</table>
+</div><p>门口圆木、正房柱身仍走 <code>M_HC_Surface</code>，<code>MI_HC_Log</code> 的 Soil 仍为 0.55，<code>MI_HC_Timber</code> 仍为 0.48。两者 Z 高度算法不变。此版屋面实例的 FarRelief 为 0.8，所以远处的乘积是 1.38 × 0.8 = 1.104。</p>
+<h3>成品关卡又改了什么</h3>
+<p>在 <code>L_HarvestCourtyard</code> 保存时，院地实例沿用上表的 Relief、FarRelief 和 Spilled。下面几处做过调整。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>成品实例</th>
+<th>核对方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>院地 UseMask</td>
+<td><code>T_Yard_Use_Final</code></td>
+<td>搬动篮子后重绘了 G。若只查看父材质，仍会看到旧的 <code>T_Yard_Use</code></td>
+</tr>
+<tr>
+<td>院地 Tint</td>
+<td>(0.582, 0.668, 0.88)</td>
+<td>看 <code>MI_HC_FarmSurface</code> 中的线性颜色</td>
+</tr>
+<tr>
+<td>屋面 Relief、FarRelief</td>
+<td>1.44、0.8</td>
+<td>远处法线强度为 1.44 × 0.8 = 1.152</td>
+</tr>
+<tr>
+<td>屋面 RoughGain、Spec</td>
+<td>0.996、0.332</td>
+<td>用同一机位比较瓦片的亮斑</td>
+</tr>
+</tbody>
+</table>
+</div><h3>距离练习怎么对照成品</h3>
+<ol>
+<li><strong>相机。</strong> 院地近处、过渡中点和远处的基础法线强度依次是 0.93、0.7068、0.4836。地面湿区与踩踏遮罩还能继续降低它。</li>
+<li><strong>湿斑。</strong> 中心点、椭圆比例、扰动和 <code>WetStrength = 0.86</code> 沿用第一版。WetStrength 只影响湿区改色。近景且把踩踏 B 置 0 时，湿度为 1、0.5、0 对应的法线强度分别为 0.2604、0.5952、0.93。原练习中的 0.238、0.544、0.85 属于初版。</li>
+<li><strong>最终输出。</strong> 先算出湿度和原路肩色差，再让 UseMask 的 G、A、B 分别调色，B 将粗糙度推向 0.39，并让法线强度再乘 <code>lerp(1, 0.51, B)</code>。最后才用 R × 0.86 叠入散粮颜色。若直接关闭湿区，踩踏带仍可能偏暗、偏亮或更平。做纯距离实验时，可在练习副本里临时将 UseMask 四通道置零。</li>
+<li><strong>独立练习的范围。</strong> 旧版连线图与互动练习只拆出两处椭圆湿区，图中 <code>MI_HC_Earth</code> 和 0.85 保留作初版教学基准。最终脚下的效果请接着看<a href="#ground">地表遮罩实操</a>。</li>
+</ol>
+<p>案例数值来自建图、组件绑定和保存调色时的参数。公式示例按固定采样值复算，单张参考图并不能证明原作内部的接法。</p></div>
+<div class="chapnav"><a href="#proof">← SD 参数复编记录</a><a class="go" href="#plantqa">植被导出检查 →</a></div></section>
+<section id="plantqa" hidden><div class="sub">附录 / 20　网格与版本检查</div><h2>植被检查记录</h2><div class="deck">五　练习库与复核　·　植被导出检查</div><div class="text"><p><a href="#trees">返回树木实操</a></p>
+<p>原生工作副本来自本机欧洲山杨、窄冠杨与枫灌木树库。公开页只保留制作参数、自绘示意图和统计结果。对照相同工程时请使用自己的可编辑副本，原始贴图、网格和树库不随教程分发。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th style="text-align: right;">旧工程缓存</th>
+<th style="text-align: right;">Modeler 重导</th>
+<th style="text-align: right;">FBX 读回</th>
+<th style="text-align: right;">树皮 / 叶片</th>
+<th style="text-align: right;">入土深度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左山杨 H</td>
+<td style="text-align: right;">3,191</td>
+<td style="text-align: right;">9,841</td>
+<td style="text-align: right;">9,841</td>
+<td style="text-align: right;">3,367 / 6,474</td>
+<td style="text-align: right;">21.37 cm</td>
+</tr>
+<tr>
+<td>右窄冠杨 E</td>
+<td style="text-align: right;">10,206</td>
+<td style="text-align: right;">10,153</td>
+<td style="text-align: right;">10,153</td>
+<td style="text-align: right;">6,607 / 3,546</td>
+<td style="text-align: right;">4.00 cm</td>
+</tr>
+<tr>
+<td>枫灌木 E</td>
+<td style="text-align: right;">959</td>
+<td style="text-align: right;">1,466</td>
+<td style="text-align: right;">1,466</td>
+<td style="text-align: right;">154 / 1,312</td>
+<td style="text-align: right;">5.08 cm</td>
+</tr>
+<tr>
+<td>山腰树 F</td>
+<td style="text-align: right;">3,191</td>
+<td style="text-align: right;">1,610</td>
+<td style="text-align: right;">1,610</td>
+<td style="text-align: right;">636 / 974</td>
+<td style="text-align: right;">19.04 cm</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>每个数字怎样来。</strong> 本地索引记录了早期文件的旧三角面缓存。工作版保留旧 XML 5 的生成器和资源绑定，通过修改副本的原生数值生成不同版本。没有在 Modeler 界面里逐个操作，也没有把缓存改写成导出值。Modeler 10.2.0 命令行重新生成几何，核对原件哈希、父级、手绘记录及未展开叶片数。四个最终文件搬入独立可编辑目录，再导出一次，面数一致，未展开的叶片引用均为 0。FBX 在 Blender 4.5.2 中重新打开，逐槽统计三角面。</p>
+<p><strong>切线退回。</strong> 两棵主树第一次 FBX 回读有 18 和 6 个无效角点切线。极细枝梢有的短边不足 0.5 mm，长边却接近 1 m。先对变换后的法线做检查，再沿短边调整过窄三角形的高度，保留面数和 UV。两棵树共处理 74 个细长面，最大顶点位移约 1.34 mm。第二次导入检查四个最终网格，均有两层 UV，无零面积三角形、零面积主 UV、无效法线或无效切线。</p>
+<p><strong>树冠退回。</strong> 角度采样为 0°、45°、90°、135°。左山杨 D 的正面覆盖率只有 23.4%，只改变叶簇转向与方差后，G 版达到 44.8%。右树试过只调整叶片旋转，仍看得到整片细线。改用三翼片后，正面从 11.3% 提高到 62.0%。这个选择增加了透明裁切重叠，远景另做简化。</p>
+<p><strong>图集检查。</strong> 枫灌木三套枝叶图集拼入 2,048² 贴图，单块 928²，四边各预留 48 像素，处理原有 UV 最大值 1.02957 的越界重复。合并前后四个方位的遮罩投影覆盖率差异均在 0.4 个百分点以内。</p>
+<p><strong>验证范围。</strong> Blender 正侧面比对用于筛选主要树形，最终各网格另做四向数值投影。静态 FBX 没有原生风、增长动画和自动 LOD 链。这里未做 UE 性能测量。走动、阴影、远处叶片闪烁和遮挡要在使用这些网格的关卡内复核。</p></div>
+<div class="chapnav"><a href="#version">← 前后两版参数对照</a><a class="go" href="#head">全景 →</a></div></section></main></div>
+<footer class="wrap foot">乔木游戏笔记　 /　 晒秋小院　 ·　 UE 实景与手作练习　　<a href="../index.html">返回写实小场景制作手册</a>　　<a href="#head">回到全景 ↑</a></footer>
+<dialog class="pop" aria-label="放大看图"><div class="topline"><span></span><button id="enlarge">放大</button><button id="close">关闭 ×</button></div><div class="fullpic"><img alt=""></div></dialog>
+<script>'use strict';
+const q=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const pages=all('#book section'),checks=all('.ck input'),links=all('nav a'),mobile=matchMedia('(max-width:760px)');
+const storage='qm.courtyard.r1';
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem(storage))||[]}catch{}
+checks.forEach(c=>{c.checked=saved.includes(c.value);c.onchange=tally});
+function tally(){
+ const done=checks.filter(c=>c.checked).map(c=>c.value);
+ q('.progress').textContent=done.length+' / '+checks.length;
+ q('.meter div').style.width=done.length/checks.length*100+'%';
+ links.forEach(l=>{l.classList.toggle('done',done.includes(l.hash.slice(1)));q('em',l).textContent=l.classList.contains('done')?'✓':''});
+ const next=checks.find(c=>!c.checked);
+ const btn=q('.read');btn.href='#'+(next?.value||'start');btn.firstChild.textContent=done.length&&next?'继续跟练 ':'开始跟练 ';
+ try{localStorage.setItem(storage,JSON.stringify(done))}catch{}
+}
+q('#clear').onclick=()=>{if(checks.some(x=>x.checked)&&confirm('清空这份院落教程的勾选记录？')){checks.forEach(x=>x.checked=false);tally()}};
+function show(){
+ const slug=location.hash.slice(1);
+ const active=pages.find(p=>p.id===slug)||pages[0];
+ for(const p of pages){p.hidden=p!==active;if(p.hidden)all('video',p).forEach(v=>v.pause())}
+ for(const a of links){if(a.hash==='#'+active.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ document.title=(slug&&slug!=='head'?q('h2',active).textContent+' · ':'')+'晒秋小院 · 乔木游戏笔记';
+ q('.rail').classList.remove('active');q('#contents').setAttribute('aria-expanded','false');
+ const item=q('nav [aria-current]'),rail=q('#rail');
+ if(!mobile.matches&&item){const d=item.getBoundingClientRect().top-rail.getBoundingClientRect().top;if(d<20||d>rail.clientHeight-58)rail.scrollTop+=d-rail.clientHeight/2}
+ if(!slug||slug==='head')window.scrollTo(0,0);else active.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',show);
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)show()}));
+q('#contents').onclick=()=>{const on=q('#rail').classList.toggle('active');q('#contents').setAttribute('aria-expanded',on);(on?q('#rail'):q('section:not([hidden])')).scrollIntoView()};
+q('#search').oninput=e=>{
+ const t=e.target.value.toLowerCase().trim();
+ links.forEach((link,i)=>{link.hidden=!(pages[i].textContent+link.textContent).toLowerCase().includes(t)});
+ all('nav .group').forEach(g=>{g.hidden=!q('a:not([hidden])',g)});
+ q('.nohit').hidden=links.some(l=>!l.hidden)
+};
+const dots=all('.tag');
+function caption(b){
+ dots.forEach(a=>{a.classList.toggle('chosen',a===b);a.setAttribute('aria-pressed',String(a===b))});
+ const [head,text,link]=b.dataset.tip.split('|');
+ const lead=document.createElement('b'),a=document.createElement('a');lead.textContent=b.textContent+'  '+head;a.href='#'+link;a.textContent='查看这一步 ↗';q('.caption').replaceChildren(lead,text+' ',a)
+}
+for(const b of dots)b.onclick=()=>caption(b);
+q('#marks').onclick=()=>{const on=dots[0].hidden;for(const b of dots)b.hidden=!on;q('#marks').textContent=on?'隐藏标注':'显示标注';if(on)caption(q('.tag.chosen'));else q('.caption').textContent='UE 5.9 关卡实景 · 门楼外斜俯相机。点画面可放大。'};
+const modal=q('dialog'),viewer=q('.fullpic'),large=q('img',viewer);
+function zoom(){q('#enlarge').textContent=viewer.classList.toggle('large')?'适应窗口':'放大'}
+large.onclick=q('#enlarge').onclick=zoom;
+q('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+all('.mainpic img,.text img').forEach(img=>{
+ if(img.closest('.compare,a'))return;
+ img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','放大 · '+img.alt);
+ img.onclick=()=>{large.src=img.src;large.alt=img.alt;q('.topline span',modal).textContent=img.alt;viewer.classList.remove('large');q('#enlarge').textContent='放大';modal.showModal();viewer.scrollTo(0,0)};
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+});
+all('.compare').forEach(c=>{const bar=q('input',c);bar.oninput=()=>{q('.mask',c).style.clipPath='inset(0 '+(100-bar.value)+'% 0 0)';q('.stage span',c).style.left=bar.value+'%'};bar.oninput()});
+caption(dots[0]);tally();show();
+</script>
+</body></html>

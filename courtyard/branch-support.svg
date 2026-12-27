@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="568" viewBox="0 0 1060 568" role="img" aria-labelledby="tit des"><title id="tit">树枝层级和叶簇</title><desc id="des">以山杨为例画出从主干，经一级侧枝、引导轴，到叶片的支承路径。</desc><rect width="100%" height="100%" fill="#f3f1e7"/><g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+<text x="42" y="54" text-anchor="start" fill="#243f3d" font-size="34" font-weight="700">一根侧枝怎样托住一簇叶？</text>
+<text x="42" y="96" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">山杨节点示意  ·  深褐色为实体，虚线为引导轴，绿色为枝片或叶簇</text>
+<path d="M55,502 L456,502" fill="none" stroke="#bbc9bf" stroke-width="1"/>
+<path d="M182 502 Q188 470 181 416 L177 351 Q177 291 189 244 L202 141 L196 248 Q186 302 194 350 L208 419 L220 502Z" fill="#604636"/>
+<path d="M188 380 Q243 365 286 308 L351 253 L288 324 Q250 374 190 400Z" fill="#77513b"/>
+<path d="M263 343 Q317 336 373 307 T435 245 Q383 284 349 271 T263 343" fill="#bccfba"/>
+<path d="M299 309 Q369 249 386 163" fill="none" stroke="#755743" stroke-dasharray="8 5" stroke-width="4"/>
+<path transform="translate(354 227) rotate(-52)" d="M0 0 Q-20 -20 0 -49 Q19 -23 0 0" fill="#39766c" opacity=".87"/>
+<path transform="translate(365 208) rotate(37)" d="M0 0 Q-20 -20 0 -49 Q19 -23 0 0" fill="#39766c" opacity=".87"/>
+<path transform="translate(369 196) rotate(-63)" d="M0 0 Q-20 -20 0 -49 Q19 -23 0 0" fill="#39766c" opacity=".87"/>
+<path transform="translate(379 184) rotate(47)" d="M0 0 Q-20 -20 0 -49 Q19 -23 0 0" fill="#39766c" opacity=".87"/>
+<path transform="translate(384 172) rotate(-14)" d="M0 0 Q-20 -20 0 -49 Q19 -23 0 0" fill="#39766c" opacity=".87"/>
+<path d="M383,168 L490,155" fill="none" stroke="#7c9385" stroke-width="1.8"/>
+<circle cx="383" cy="168" r="5" fill="#c77139"/>
+<text x="512" y="161" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">5   Leaves · 叶簇</text>
+<text x="512" y="196" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">沿每条引导轴取 0.30 到 0.90 的区间。</text>
+<path d="M341,255 L490,255" fill="none" stroke="#7c9385" stroke-width="1.8"/>
+<circle cx="341" cy="255" r="5" fill="#c77139"/>
+<text x="512" y="261" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">4   Level 2 · 纯枝片</text>
+<text x="512" y="296" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">沿侧枝的 0.60 到 0.80 出发，不添加木管。</text>
+<path d="M254,356 L490,355" fill="none" stroke="#7c9385" stroke-width="1.8"/>
+<circle cx="254" cy="356" r="5" fill="#c77139"/>
+<text x="512" y="361" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">3   Level 1 · 侧枝</text>
+<text x="512" y="396" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">母干弧长 28.5% 起，实体和枝片共用轴。</text>
+<path d="M195,440 L490,455" fill="none" stroke="#7c9385" stroke-width="1.8"/>
+<circle cx="195" cy="440" r="5" fill="#c77139"/>
+<text x="512" y="461" text-anchor="start" fill="#243f3d" font-size="24" font-weight="700">2   Trunk · 主干</text>
+<text x="512" y="496" text-anchor="start" fill="#243f3d" font-size="20" font-weight="400">地面为零，根颈埋入土里。保留主叉。</text>
+<text x="54" y="537" text-anchor="start" fill="#243f3d" font-size="17" font-weight="400">节点编号仅对应本例。</text>
+</g></svg>

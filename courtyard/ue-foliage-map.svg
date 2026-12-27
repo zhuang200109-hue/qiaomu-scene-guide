@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title description">
+  <title id="title">从贴图的通道追到材质输入</title>
+  <desc id="description">左侧是硬表面的 ORM 贴图，右侧是双面枝叶的底色与透明度。下方给出线性法线的连接方法。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L6 3.5L0 7Z" fill="#556e69"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;fill:#1e3937;font-size:19px}
+      .title{font-size:30px;font-weight:700}
+      .label{font-size:22px;font-weight:700}
+      .hint{fill:#4a645e;font-size:17px}
+      .mark{fill:#fff;font-size:17px;font-weight:700;text-anchor:middle}
+      .box{fill:#fffefa;stroke:#cbd6cc;stroke-width:1.5}
+      .wire{stroke:#556e69;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .output{font-size:18px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1120" height="610" fill="#f3f1e7"/>
+  <text x="34" y="52" class="title">先看数据放在哪个通道，再连材质</text>
+  <text x="34" y="88" class="hint">第一遍只做基础接线。通过后，再补调色、距离衰减和积灰。</text>
+  <rect x="34" y="115" width="515" height="325" rx="8" class="box"/>
+  <text x="57" y="155" class="label">硬表面　ORM</text>
+  <text x="57" y="190" class="hint">关闭 sRGB · Masks · UV0</text>
+  <circle cx="78" cy="237" r="16" fill="#a9543c"/><text x="78" y="243" class="mark">R</text>
+  <circle cx="78" cy="302" r="16" fill="#377564"/><text x="78" y="308" class="mark">G</text>
+  <circle cx="78" cy="367" r="16" fill="#3c678d"/><text x="78" y="373" class="mark">B</text>
+  <text x="110" y="244">环境遮蔽</text><text x="110" y="309">粗糙度</text><text x="110" y="374">金属度</text>
+  <path class="wire" d="M215 237H291"/><path class="wire" d="M215 302H291"/><path class="wire" d="M215 367H291"/>
+  <text x="310" y="244" class="output">Ambient Occlusion</text>
+  <text x="310" y="309" class="output">Roughness</text>
+  <text x="310" y="374" class="output">Metallic</text>
+  <text x="57" y="416" class="hint">本例 SD 的 RMAH 通道顺序不同。</text>
+  <rect x="570" y="115" width="516" height="325" rx="8" class="box"/>
+  <text x="593" y="155" class="label">双面叶片　B-O</text>
+  <text x="593" y="190" class="hint">开启 sRGB · Color · UV0</text>
+  <rect x="593" y="220" width="62" height="35" rx="17.5" fill="#377564"/><text x="624" y="244" class="mark">RGB</text>
+  <text x="668" y="244">× Tint</text>
+  <path class="wire" d="M750 237H852"/><text x="868" y="244" class="output">Base Color</text>
+  <path class="wire" d="M760 237V302H852"/><circle cx="760" cy="237" r="4" fill="#556e69"/>
+  <text x="781" y="290" class="hint">× 0.49</text><text x="868" y="309" class="output">Subsurface Color</text>
+  <circle cx="613" cy="367" r="16" fill="#556e69"/><text x="613" y="373" class="mark">A</text>
+  <text x="647" y="374">Alpha</text><path class="wire" d="M721 367H852"/>
+  <text x="868" y="374" class="output">Opacity Mask</text>
+  <text x="593" y="416" class="hint">Masked · Two Sided Foliage · Clip 0.31</text>
+  <rect x="34" y="461" width="1052" height="119" rx="8" fill="#dfe7da"/>
+  <text x="57" y="505" class="label">法线　N</text>
+  <text x="57" y="548" class="hint">关闭 sRGB · Normalmap</text>
+  <path class="wire" d="M296 518H351"/>
+  <text x="373" y="505" class="output">Lerp</text>
+  <text x="373" y="548" class="hint">A = (0, 0, 1)　B = N　Alpha = Relief</text>
+  <path class="wire" d="M717 518H790"/>
+  <text x="818" y="505" class="output">Normal</text>
+  <text x="818" y="548" class="hint">叶片实例 Relief = 0.68</text>
+</svg>
