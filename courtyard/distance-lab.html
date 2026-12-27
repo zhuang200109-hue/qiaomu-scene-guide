@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<title>距离与积土</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ee;--ink:#1a2e2f;--sea:#006b62;--light:#e2eee7;--honey:#a55409;--muted:#506463;--line:#cbd5cb;--white:#fffef9;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,100%);margin:auto;padding:clamp(16px,3vw,34px)}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent}button:focus-visible,input:focus-visible{outline:3px solid #bc690d;outline-offset:3px}
+header,.top,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.28;letter-spacing:-.03em}.kicker{display:block;color:var(--sea);font:bold 12px/1.5 var(--mono);letter-spacing:.11em;margin-bottom:6px}
+#reset{font-size:14px;color:var(--sea);padding:9px 13px;border:1px solid #aac3b6;border-radius:10px;font-weight:600;white-space:nowrap}#reset:hover{background:#e2eee7}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:22px 0 18px;background:#e8e9de;border-radius:13px;padding:5px}
+nav button{padding:10px 4px;line-height:1.35;border-radius:9px;font-weight:600;color:#465b59}nav button span{font:600 13px var(--mono);margin-right:9px;color:#7a623e}nav button[aria-pressed=true]{color:white;background:#075952}nav button[aria-pressed=true] span{color:#ffd39d}
+.intro{margin:0 0 16px}.intro h2{font-size:clamp(20px,2.7vw,24px);line-height:1.45;margin-bottom:3px}.intro p{font-size:15px;color:var(--muted)}
+.board{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(292px,1fr);align-items:start;gap:clamp(16px,2.8vw,32px)}
+.stage{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white)}
+.stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.tools{border-top:1px solid #dadfd5;padding:11px 12px;gap:7px;flex-wrap:wrap;justify-content:center}
+.tools button{color:var(--sea);border-radius:8px;padding:7px 10px;font-size:14px;background:#eef3eb;font-weight:600}
+.tools button:hover,.tools button[aria-pressed=true]{background:var(--light);box-shadow:inset 0 0 0 1px #71a396}
+.fields{padding:3px 0 0}.line{align-items:baseline}.unit{font-size:13px;color:var(--muted);margin-right:4px}.line label{font-size:15px;font-weight:700;line-height:1.45}.line code{font:12px var(--mono);color:#516a66;margin-left:6px;overflow-wrap:anywhere}
+.read{font:bold 17px var(--mono);color:var(--sea);white-space:nowrap}
+input[type=range]{width:100%;margin:1px 0 11px;accent-color:var(--sea);display:block;height:28px;cursor:pointer}
+.result{display:flex;gap:8px;align-items:stretch;margin-top:3px}
+.cell{flex:1;min-width:0;background:#e0ede6;border-radius:11px;padding:11px 8px;text-align:center}
+.cell:first-child{background:#f6e5cb}.cell:first-child b{color:#8f4606}
+.cell span{font-size:13px;font-weight:600;display:block}.cell b{display:block;font:700 clamp(19px,2.4vw,25px)/1.45 var(--mono);color:#005d54}
+#answer{margin:13px 0 0;color:#304847;font-size:14px;min-height:44px}
+.foot{border-top:1px solid var(--line);margin-top:19px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.math{font:14px/1.58 var(--mono);color:#1a4e47;overflow-wrap:anywhere;white-space:pre-line}
+.note{font-size:14px;color:var(--muted)}.note b{color:var(--honey)}small{font-size:12px;color:#566a67;display:block;margin-top:14px}
+@media(max-width:730px){.board,.foot{grid-template-columns:1fr;gap:14px}.stage{max-width:560px;margin:0 auto;width:100%}.tools button{padding:7px 8px;font-size:13px}.fields{padding:0}input[type=range]{margin:0 0 8px;height:26px}.cell b{font-size:21px}.intro p{font-size:14px}.intro{margin-bottom:13px}.foot{gap:9px}#answer{min-height:0}nav{margin:18px 0 15px}nav button span{margin-right:5px}.kicker{font-size:11px}}
+@media(max-width:460px){nav button span{display:none}nav button{font-size:14px}.tools{gap:5px;padding:8px 5px}.cell{padding:8px 3px}.line code{font-size:11px}.line label{font-size:14px}.line{gap:5px}.read{font-size:16px}#reset{font-size:13px;padding:8px 10px}.kicker{letter-spacing:.06em}.cell span{font-size:12px}}
+@media(max-width:360px){main{padding:12px}.tools button{font-size:12px;padding:7px 5px}.line code{display:none}.cell b{font-size:18px}.intro h2{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><span class="kicker">晒场小院　 ·　 UE 5.9</span><h1>距离与积土</h1></div><button id="reset" type="button">重置本页</button></header>
+<nav aria-label="实验选择">
+<button type="button" aria-pressed="true" data-page="0"><span>01</span>相机远近</button>
+<button type="button" aria-pressed="false" data-page="1"><span>02</span>柱脚积土</button>
+<button type="button" aria-pressed="false" data-page="2"><span>03</span>院地湿泥</button>
+</nav>
+<div class="intro"><h2 id="heading"></h2><p id="lead"></p></div>
+<div class="board">
+<section class="stage" aria-label="示意图">
+<svg id="stage" viewBox="0 0 540 354" role="img" aria-labelledby="heading lead"></svg>
+<div class="tools" id="presets" role="group" aria-label="测试点"></div>
+</section>
+<section class="fields" aria-label="数值试验">
+<div id="knobs"></div>
+<div class="result" id="results" role="status" aria-live="polite"></div>
+<p id="answer"></p>
+</section>
+</div>
+<div class="foot">
+<div class="math" id="math"></div>
+<p class="note" id="note"></p>
+</div>
+<small>按案例两张 UE 母材质的算式演示。示意图不含引擎光照，贴图采样设为可调常数，方便逐项复算。单位为厘米。</small>
+<noscript>请启用浏览器的 JavaScript 以使用数值试验。此页不需要网络。</noscript>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),ink='#1a2e2f',green='#006b62',pale='#dbe6dd',gray='#5a6f69',gold='#a55409',paper='#fffef9';
+const sat=n=>Math.min(1,Math.max(0,n)), mix=(a,b,t)=>a+(b-a)*t,show=(n,f=3)=>Number(n.toFixed(f)).toString();
+const scenes=[
+{title:'退到多远，木纹开始变柔？',intro:'拖动下图中的测量点，观察法线强度。柱子的位置和轮廓保持不变。',inputs:[
+['d','镜头距离','Distance',0,2300,1,1085,'cm'],['near','开始衰减','NearCm',0,600,1,360,'cm'],['fade','过渡长度','FadeCm',100,1650,1,1450,'cm'],['far','远处保留比例','FarRelief',0,1,.01,.5,'']],
+picks:[['起点',v=>({d:v.near})],['过渡中点',v=>({d:Math.round(v.near+v.fade/2)})],['终点',v=>({d:v.near+v.fade})]],
+formula:'t = clamp((d − NearCm) / FadeCm, 0, 1)\nS = 0.86 × lerp(1, FarRelief, t)',
+note:'<b>MI_HC_Log</b>　近处 Relief 固定为 0.86。过渡长度从起点开始累计。S 用来混合平法线和贴图法线，不会减少几何面数。'},
+{title:'为什么柱脚越往上越干净？',intro:'在图里上下拖动取样线。把 H 改成 0.75，原来笔直的污边会向下偏移。',inputs:[
+['z','取样高度','World Z',0,85,.5,27.5,'cm'],['h','木纹高度','Packed.A',0,1,.01,.5,''],['soil','积土强度','Soil',0,1,.01,.55,''],['band','衰减高度','DirtHeight',5,80,1,53,'cm']],
+picks:[['柱根 1 cm',()=>({z:1})],['27.5 cm',()=>({z:27.5})],['54 cm',()=>({z:54})]],
+formula:'Z′ = Z + (H − 0.5) × 23\n积土 = Soil × (1 − clamp((Z′ − 1) / DirtHeight, 0, 1))',
+note:'<b>M_HC_Surface</b>　院心 Z = 0，FootLevel = 1。H 是贴图灰度，Z 才以厘米计。这里使用门柱实例的初值，粗糙度示例原值取 0.75。'},
+{title:'门口的湿斑为什么没有跟着相机走？',intro:'拖动十字取样点，在院门与晒架之间移动。调低 WetStrength，比较改色和反光。',inputs:[
+['x','院内纵深','World X',-135,985,.5,198.5,'cm'],['y','横向位置','World Y',-120,570,.5,57,'cm'],['h','大尺度高度','macro.A',0,1,.01,.5,''],['strength','湿区改色','WetStrength',0,1,.01,.86,'']],
+picks:[['门口中心',()=>({x:126,y:57})],['门口半径中点',()=>({x:198.5,y:57})],['晒架中心',()=>({x:702,y:397})]],
+formula:'δ = (macro.A − 0.5) × 210\n局部湿度 = 1 − clamp((椭圆距离 + δ) / Spread, 0, 1)\n湿度 = clamp(门口湿度 + 晒架湿度, 0, 1)',
+note:'<b>MI_HC_Earth</b>　示例粗糙度取 0.78，近处法线强度取 0.85。下方色块单独比较固定土色的变化。湿度直接改变反光与法线，WetStrength 只控制改色。'}];
+const defaults=s=>Object.fromEntries(s.inputs.map(([key,,,,,,initial])=>[key,initial]));
+const states=scenes.map(defaults);
+let active=0,grab=false;
+function text(x,y,s,c=ink,size=18,align='start',w=500){return `<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${w}" text-anchor="${align}">${s}</text>`}
+function line(x1,y1,x2,y2,c=pale,w=1.5,stroke=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${stroke}"/>`}
+function rect(x,y,w,h,fill,r=0){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`}
+function point(x,y,c=gold,r=7){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width="2.5"/>`}
+function marker(x,y){return line(x-18,y,x+18,y,paper,4)+line(x,y-18,x,y+18,paper,4)+line(x-18,y,x+18,y,ink,1.7)+line(x,y-18,x,y+18,ink,1.7)+point(x,y)}
+function axis(x,y,x1,y1){return line(x,y,x1,y1,gray,1.5)}
+function drawing(v){
+ const a=active;
+ if(a===0){
+ const t=sat((v.d-v.near)/v.fade),s=.86*mix(1,v.far,t),end=v.near+v.fade;
+ const X=d=>63+d*(452/2300),Y=v=>282-v*215;
+ let p=text(25,33,'法线强度 S',green,19,'start',700)+text(514,33,'MI_HC_Log',gray,16,'end');
+ p+=rect(X(v.near),60,X(end)-X(v.near),222,'#e6f2e9',4);
+ for(const k of [0,.25,.5,.75,1])p+=line(63,Y(k),515,Y(k))+text(51,Y(k)+6,show(k),gray,16,'end');
+ for(const k of [0,500,1000,1500,2000])p+=text(X(k),307,k,gray,16,'middle');
+ p+=axis(63,59,63,282)+axis(63,282,515,282)+text(515,336,'相机距离（cm）',gray,17,'end');
+ const x=X(v.d),y=Y(s),y0=Y(.86),y1=Y(.86*v.far);
+ p+=`<path d="M63,${y0} H${X(v.near)} L${X(end)},${y1} H515" fill="none" stroke="${green}" stroke-width="4" stroke-linecap="round"/>`;
+ p+=point(X(v.near),y0,green,5)+point(X(end),y1,green,5)+line(x,60,x,282,gold,2,'4 5')+point(x,y);
+ const px=Math.min(Math.max(127,x),450),py=y-43;
+ p+=rect(px-59,py,118,32,'#f9e5c4',8)+text(px,py+23,'S = '+show(s),gold,18,'middle',700);
+ return [p,[['法线强度',s],['进度 t',t],['终点 cm',end]],'目前距离 '+show(v.d)+' cm，处于'+(t<=0?'近景范围。':t>=1?'远景范围。':'衰减区间。')+'过渡结束时，法线强度保留为 '+show(.86*v.far)+'。'];
+ }
+ if(a===1){
+ const dz=(v.h-.5)*23,mask=z=>(1-sat((z+dz-1)/v.band))*v.soil,b=mask(v.z),Y=z=>301-z*2.9;
+ let p=text(24,33,'世界高度 Z',green,19,'start',700)+text(515,33,'MI_HC_Log',gray,16,'end');
+ p+=rect(22,302,496,24,'#dbc9ae',5)+rect(100,50,136,252,'#b38969',3);
+ for(let i=0;i<16;i++){
+ const x=105+i*8.15;
+ p+=`<path d="M${x},51 Q${x+Math.sin(i)*10},124 ${x+Math.cos(i)*5},195 T${x},301" stroke="${i%3===0?'#d3a981':'#9e7654'}" stroke-width="${1+.22*(i%3)}" fill="none"/>`;
+ }
+ p+=text(310,75,'积土权重',gray,17);
+ for(let j=0;j<250;j++)p+=rect(100,301-j,136,1.1,'rgba(33,18,8,'+show(mask(j/2.9),4)+')');
+ for(const z of [0,20,40,60,80])p+=line(69,Y(z),90,Y(z),gray)+text(60,Y(z)+5,z,gray,16,'end');
+ let d='';for(let i=0;i<=85;i+=.5)d+=(i?' L':'M')+(285+212*mask(i))+','+Y(i);
+ p+=axis(285,86,285,301)+axis(285,301,497,301)+`<path d="${d}" fill="none" stroke="${green}" stroke-width="4"/>`;
+ p+=text(285,322,'0',ink,15,'middle')+text(497,322,'1',ink,15,'middle');
+ const y=Y(v.z);p+=line(86,y,510,y,gold,2,'5 4')+point(285+212*b,y)+point(168,y);
+ let ly=y<92?y+12:y-44;
+ p+=rect(112,ly,112,31,'#fff2db',7)+text(168,ly+22,show(v.z,1)+' cm',gold,18,'middle',700);
+ p+=text(23,345,'地面 Z = 0 cm',gray,16);
+ return [p,[['积土权重',b],['扰动 cm',dz],['粗糙度',mix(.75,.9,b)]],'H = '+show(v.h)+' 时，污迹约在 Z = '+show(1+v.band-dz,2)+' cm 处消退。当前点同一权重同时影响底色和粗糙度。'];
+ }
+ const X=x=>35+(x+135)*.411,Y=y=>42+(y+120)*.411;
+ const centers=[[126,57,1.85,145,'门口'],[702,397,1.64,168,'晒架']];
+ const delta=(v.h-.5)*210;
+ let wet=0,p=text(23,29,'院地俯视 · 颜色越深，湿度越高',green,18,'start',700)+text(516,29,'X →  Y ↓',gray,16,'end');
+ p+=`<defs><clipPath id="frame"><rect x="35" y="42" width="460.32" height="283.59" rx="6"/></clipPath></defs><g clip-path="url(#frame)">`;
+ p+=rect(35,42,460.32,283.59,'#e5d7c3');
+ for(let i=0;i<=900;i+=100)p+=line(X(i),45,X(i),327,'#d4c3a9',1);
+ for(let j=-100;j<500;j+=100)p+=line(35,Y(j),500,Y(j),'#d4c3a9',1);
+ p+=line(35,Y(0),500,Y(0),'#a0876c',2,'8 5');
+ centers.forEach(([cx,cy,k,spread,name],n)=>{
+  let dist=Math.hypot(v.x-cx,(v.y-cy)*k);
+  wet+=1-sat((dist+delta)/spread);
+  let stop=100*sat(-delta/(spread-delta)),op=sat(1-delta/spread);
+  let rx=(spread-delta)*.411;
+  p+=`<defs><radialGradient id="spot${n}"><stop offset="0" stop-color="#005c57" stop-opacity="${op}"/><stop offset="${stop}%" stop-color="#005c57" stop-opacity="${op}"/><stop offset="100%" stop-color="#005c57" stop-opacity="0"/></radialGradient></defs><ellipse cx="${X(cx)}" cy="${Y(cy)}" rx="${rx}" ry="${rx/k}" fill="url(#spot${n})" stroke="#42776a" stroke-dasharray="4 5"/>`;
+  p+=point(X(cx),Y(cy),green,4);
+  let yy=Y(cy)+(n?-124:62);
+  p+=rect(X(cx)-65,yy,130,48,'#fffef9',9)+text(X(cx),yy+20,name,ink,17,'middle',700)+text(X(cx),yy+40,'('+cx+', '+cy+')',gray,16,'middle');
+ });
+ p+='</g>'+marker(X(v.x),Y(v.y));
+ wet=sat(wet);
+ const swatch=t=>'rgb('+[.3,.2,.13].map((c,i)=>Math.round(255*(1.055*Math.pow(c*mix(1,[.39,.51,.73][i],t),1/2.4)-.055))).join(',')+')';
+ p+=text(35,347,'X = '+show(v.x)+'　Y = '+show(v.y),gold,17,'start',700)+text(288,347,'原色',gray,16)+rect(328,332,45,17,swatch(0),4)+text(397,347,'湿色',gray,16)+rect(438,332,45,17,swatch(wet*v.strength),4);
+ return [p,[['湿度',wet],['粗糙度',mix(.78,.145,wet)],['法线强度',.85*mix(1,.28,wet)]],'改色权重为 '+show(wet*v.strength)+'，扰动为 '+show(delta,2)+' cm。湿区改色调到 0 时，湿度与粗糙度仍保持原值。'];
+}
+function update(){
+ const s=scenes[active],v=states[active];
+ for(const [key,,,min,max,step,,unit] of s.inputs){by('in-'+key).value=v[key];by('out-'+key).textContent=show(v[key])+(unit?' '+unit:'')}
+ const [pic,nums,desc]=drawing(v);
+ by('stage').innerHTML=pic;by('answer').textContent=desc;
+ by('results').innerHTML=nums.map(([name,value])=>`<div class="cell"><span>${name}</span><b>${show(value,4)}</b></div>`).join('');
+ Array.from(by('presets').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(Object.entries(s.picks[i][1](v)).every(([k,n])=>v[k]===n))));
+}
+function load(page){
+ active=page;const s=scenes[active];
+ document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)));
+ by('heading').textContent=s.title;by('lead').textContent=s.intro;by('math').textContent=s.formula;by('note').innerHTML=s.note;
+ by('knobs').innerHTML=s.inputs.map(([key,label,code,min,max,step])=>`<div class="line"><label for="in-${key}">${label}<code>${code}</code></label><output class="read" id="out-${key}" for="in-${key}"></output></div><input id="in-${key}" type="range" min="${min}" max="${max}" step="${step}">`).join('');
+ s.inputs.forEach(([key])=>by('in-'+key).oninput=e=>{states[active][key]=Number(e.target.value);update()});
+ by('presets').innerHTML=s.picks.map(([label])=>`<button type="button">${label}</button>`).join('');
+ Array.from(by('presets').children).forEach((el,i)=>el.onclick=()=>{Object.assign(states[active],s.picks[i][1](states[active]));update()});
+ update();
+}
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>load(i));
+by('reset').onclick=()=>{states[active]=defaults(scenes[active]);update()};
+const svg=by('stage');
+function drag(e){
+ let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(svg.getScreenCTM().inverse());
+ const set=(key,n)=>{let [,,,lo,hi,step]=scenes[active].inputs.find(t=>t[0]===key);states[active][key]=Math.min(hi,Math.max(lo,Math.round(n/step)*step))};
+ if(active===0)set('d',(q.x-63)*2300/452);
+ if(active===1)set('z',(301-q.y)/2.9);
+ if(active===2){set('x',(q.x-35)/.411-135);set('y',(q.y-42)/.411-120)}
+ update();
+}
+svg.onpointerdown=e=>{if(e.button===0){grab=true;svg.setPointerCapture(e.pointerId);drag(e)}};
+svg.onpointermove=e=>{if(grab&&svg.hasPointerCapture(e.pointerId))drag(e)};
+svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=()=>{grab=false};
+load(0);
+</script>
+</body></html>
