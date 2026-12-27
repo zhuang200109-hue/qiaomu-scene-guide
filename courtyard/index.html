@@ -22,6 +22,15 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 @media(max-width:980px){.intro p{font-size:15px}.intro small{display:none}.intro h2{font-size:16px}.intro .secondary{display:block;margin:15px 0}.tour{grid-template-columns:211px minmax(0,1fr);gap:28px}.splash{min-height:420px;grid-template-columns:33% 1fr}.wrap{width:94%}.rail a{font-size:13px}.text{font-size:16px}.rail i{width:26px}}
 @media(max-width:760px){.tour,.splash{display:block}.wrap{width:92%}.bar .meta,.bar .back{display:none}.id{font-size:14px;letter-spacing:1px;gap:8px}.id svg{width:27px}.tools{gap:9px;font-size:13px}.tools a{padding:3px 7px}.bar .wrap{height:52px}.splash{padding:25px 0 22px}.intro .kicker{font-size:11px}.intro h2{font-size:16px;margin-bottom:11px}.intro{padding:0}.intro p{font-size:15px;line-height:1.73;margin:8px 0 14px}.intro small{display:none}.read{font-size:14px;padding:7px 15px}.intro .secondary{display:inline-block;margin:8px 15px;font-size:14px}.herofig{padding:0;margin-top:16px}.caption{font-size:13px;min-height:54px}.tag{width:25px;height:25px;font-size:13px;box-shadow:0 0 0 4px #fffae844}.figbtn{font-size:12px;padding:4px 8px;bottom:6px;right:6px}h1{margin-top:5px;font-size:40px}.rail{position:static;max-height:none;display:none;padding:17px 0;scroll-margin-top:54px}.rail.active{display:block}.tophide{display:block}.rail a{font-size:15px;padding:9px 0}.rail h4{margin-top:16px}.rail input{font-size:16px}.rail i{width:34px}#book{padding:25px 0 44px}h2{font-size:26px}.text h3{font-size:20px;margin-top:27px;padding-top:18px}.text h4{font-size:17px}.text table{font-size:14px}.text th,.text td{padding:9px}.text li{padding-left:0}.text ol,.text ul{padding-left:1.45em}.text blockquote{margin:21px 0;padding:10px 14px;font-size:15px}.downloads{grid-template-columns:1fr}.pop .topline{font-size:12px}.chapnav{flex-wrap:wrap}.text img{max-height:none}.compare label{padding:7px 0 0}.chapnav .go{font-size:14px}section{scroll-margin-top:68px}.foot{font-size:12px}}
 @media print{.rail,.bar,.intro a,.tag,.figbtn,.ck,.chapnav,.downloads,.compare,.foot,.pop,.tools,video{display:none!important}.tour,.splash,section[hidden],.cover{display:block!important;background:white}body,.text,.intro p,.intro h2,h1{font-size:11pt;color:#111;background:white}section{break-before:page}.text img{max-height:125mm}.text table{font-size:9pt}.text tr,h3{break-inside:avoid}.text h3,h2{break-after:avoid}.text pre{white-space:pre-wrap}.text pre code{white-space:pre-wrap}}
+.lab{margin:18px 0 25px;background:#f1f0e8;padding:12px;border:1px solid #d5dad1;border-radius:6px;max-width:100%;overflow:hidden}
+.lab button{font-family:inherit;font-weight:600;font-size:14px;line-height:1.5;cursor:pointer;background:transparent;color:#185446;border:1px solid #afc5b9;padding:9px 14px;border-radius:4px}
+.lab button[aria-pressed=true]{background:#184e43;color:#fff;border-color:#184e43}.lab button:focus-visible,.lab button:hover{outline:2px solid #dd9e69}
+.lab .turn{margin-left:auto;color:#953715;border-color:#dac2a6;background:#fff9ed}.lab .takes,.lab .readout,.lab .clipmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lab .takes{margin-bottom:10px}.lab .readout,.lab .clipmeta{font-size:13px;color:#425650;line-height:1.55}.lab .readout{margin:12px 0 5px}
+.lab strong{font:600 18px/1.3 system-ui;color:#155346;font-variant-numeric:tabular-nums}.lab small{margin-left:auto;font-size:13px}.lab .clipmeta{justify-content:space-between}
+.lab svg{display:block;width:100%;height:84px;background:#fbfaf5}.lab input{width:100%;margin:0;accent-color:#b74018;cursor:pointer;height:25px;display:block}
+@media(max-width:520px){.lab{padding:7px}.lab button{font-size:12px;padding:8px 6px}.lab .takes{gap:4px}.lab .readout,.lab .clipmeta,.lab small{font-size:11px}.lab strong{font-size:15px}.lab svg{height:56px}}
+@media print{.lab .takes,.lab input{display:none}}
 </style>
 </head>
 <body>
@@ -329,7 +338,8 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </tbody>
 </table>
 </div><h3>5　最后把画面检查和通行检查分开做</h3>
-<p>下面是建议的验收方法，数值只供练习，不表示工程已通过实测。</p>
+<p>沿四榀梁架逐点查支承。每榀五道檩，向下量到支座，共 20 个点。向上沿坡面的法线量到屋面构件，脊檩两侧各量一次，共 24 个点。这个模型的檩半径为 13 cm，44 次测距都返回 13 cm。若只得到檩心到望板的垂直高度，先确认量尺是否垂直于坡面。最终 Blender 文件还回读了 26 条柱脚、梁底与檩木接触记录，最大拟合偏差小于 0.001 cm。</p>
+<p>下面用角色和镜头继续检查。自己做时要换成本项目的尺寸。可到<a href="#walk">第三人称实跑课</a>核对本例的路线、相机和回读结果。</p>
 <ol>
 <li><strong>检查接触。</strong> 在侧视图量柱脚与石础、梁和柱头、晒匾与横条。对原本应紧贴的平面，练习时以绝对间隙不超过 0.2 cm 为目标。有意的榫入、埋地或搭瓦另列。实体接触处删去多余的重合表面，避免两层面在屏幕上争抢深度。</li>
 <li><strong>量最窄的净空。</strong> 在 UE 的角色蓝图中找到 Capsule Component，读取实际缩放后的半径 R 和半高 H。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCapsuleComponent/GetScaledCapsuleHalfHeight" target="_blank" rel="noopener noreferrer">半高包括两端半球在内的总高度的一半</a>。把柱脚、绳结、吊盘和台阶都算进去。假设 R 为 42 cm，H 为 96 cm，每侧留 20 cm，上方留 15 cm，直行预留宽度为 124 cm，高度为 207 cm。角色变了就重算。</li>
@@ -2430,9 +2440,16 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <p>第一版在远处围一圈放大岩石。从正面看像山脊，转身才发现某些扫描碎块脱离地面。最后保留近处岩石，把远景换成连续的地形和一段崖面。先画沿 Y 的山顶折线，再向前放坡脚、台地、陡坎和山顶。相邻的断面共享边界，树根落在山顶实际顶点下方。前后两层树高分开，屋脊中央留出一片浅背景。</p></div>
 <label class="ck"><input type="checkbox" value="light"><span><strong>完成这一步</strong>　正面看得见瓦口起伏，从屋里反看也能分清门框和人物。</span></label>
 <div class="chapnav"><a href="#fab">← Fab · 草和碎石入院</a><a class="go" href="#walk">实跑录像与验收 →</a></div></section>
-<section id="walk" hidden><div class="sub">跟练 / 15　第三人称角色、碰撞和相机</div><h2>跟着角色从院门跑到堂屋</h2><div class="deck">四　植被、布光和实跑　·　实跑录像与验收</div><div class="text"><video playsinline controls preload="none" poster="run-trays.jpg" src="walk.mp4">请下载实录观看</video><p><a download href="walk.mp4">下载实录</a>　·　UE 5.9 编辑器内运行　·　12.63 秒　·　无声</p>
+<section id="walk" hidden><div class="sub">跟练 / 15　第三人称角色、碰撞和相机</div><h2>跟着角色从院门跑到堂屋</h2><div class="deck">四　植被、布光和实跑　·　实跑录像与验收</div><div class="text"><div class="lab" data-distances='{"stop":{"turn":177,"cm":[401.416,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,230.421,234.858,313.42,316.213,324.709,350.615,372.94,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.269,401.27,401.27,401.27,373.712,347.66,317.591,294.48,281.27,269.131,259.607,248.522,246.224,368.463,365.065,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,363.943,365.004,367.124,370.304,374.544,379.844,386.205,393.625,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.271,401.271,401.27,401.27,401.27,401.271,401.27,401.271,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27]},"move":{"turn":197,"cm":[401.416,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.271,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.269,401.27,401.27,401.27,401.269,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.269,401.269,401.269,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.271,401.271,401.27,401.271,401.27,401.271,401.271,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.27,401.271,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.271,401.27,401.27,401.27,401.27,401.271,401.27,401.271,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27,401.27]}}'><div class="takes"><button type="button" aria-pressed="true" data-take="stop" data-file="walk.mp4">A　原地转身</button><button type="button" aria-pressed="false" data-take="move" data-file="follow.mp4">B　边走边转</button><button type="button" class="turn">看转身 ↗</button></div><video playsinline controls preload="none" poster="run-trays.jpg" src="walk.mp4">请下载实录观看</video><div class="readout"><span>镜头到人物原点</span><strong>401 cm</strong><small>第 1 帧</small></div>
+<svg viewBox="0 0 720 96" preserveAspectRatio="none" aria-label="相机距离随帧数的变化" role="img"><path d="M0 9H720M0 48H720M0 87H720" stroke="#deded1" stroke-dasharray="4 4"/><polyline fill="none" stroke="#166456" stroke-width="2.8" vector-effect="non-scaling-stroke" /><line stroke="#b74018" stroke-width="2.5" y1="0" y2="96" /></svg>
+<input type="range" min="0" step="1" value="0" aria-label="逐帧查看镜头距离"><div class="clipmeta"><span></span><a download href="walk.mp4">下载本段</a></div></div>
 
-<p>本段由模板角色在 UE 的 Play In Editor 中实跑。用脚本逐帧输入移动方向和观察角度，角色由 Character Movement 驱动。门口、晒架、上台阶、进屋、原地回头和跑出院门都保留在画面中。全程固定游戏步长为 1/30 秒，录像速度不能用来推算电脑的实际帧率。</p>
+<p>两段录像都由 UE 的第三人称模板角色实跑。用脚本逐帧输入移动方向和观察角度，角色由 Character Movement 驱动。全程固定游戏步长为 1/30 秒，录像速度不能用来推算电脑的实际帧率。</p>
+<h3>为什么门口跑得过，回头时画面却会突然拉近</h3>
+<p>先点 <strong>A</strong>，再点 <strong>看转身</strong>。人物站在堂屋内，摄像机仍在门外。转身时右边的门扇进入角色和镜头之间，弹簧臂把相机收回屋里。镜头离人物原点最近约 230 cm。即使角色和画面都没穿墙，一帧内缩短约 171 cm 也会显得突兀。</p>
+<p>切到 <strong>B</strong>，再看一遍。角色沿门中线多进约 1.9 m，在 X 约 1596 cm 处开始转身。转过约 45° 就朝门口走，让镜头在扫过后墙货架前先离开那一区域。返回时守住门中线 Y = 57，等角色走到 X 约 700 cm 再向院门中线靠。两段共用同一扇门、同一个弹簧臂和相同的碰撞设置。</p>
+<p><strong>自己跟练一次。</strong> 面朝屋里按 W 进门。靠近后排粮架前松手，向左转视角。转到一半时用左移和前进配合，让角色沿来路退出，等视角朝向门外再持续按 W。留意镜头何时越过门扇。若不小心撞到货架，先减慢转向并把人往门口带。</p>
+<p>图上显示的是每帧镜头位置到人物原点的直线距离，含竖直偏移，所以会略大于臂长。纵向固定在 200 到 420 cm，平线代表构图距离稳定。相机仍在移动。B 实测 370 帧，镜头距离在 401.27 至 401.42 cm 之间。这种走法适合这一段录屏，玩家在其他位置临墙急转时仍会触发正常的相机避让。</p>
 <h3>先在自己的关卡走三次</h3>
 <ol>
 <li>在蓝图 <code>BP_ThirdPersonCharacter</code> 中选 Capsule Component，读出半径和半高。这里是 <strong>35 cm 和 90 cm</strong>。再选 Character Movement，最大行走速度 600 cm/s，最大步高 45 cm。不同模板的值可能不同。</li>
@@ -2523,7 +2540,9 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 </tbody>
 </table>
 </div><p>三次都走完 9 段。相机进屋会缩短，与角色原点的距离还包含相机偏移，不能当作弹簧臂长度读。帧间隔是本机离屏编辑器在开始移动前预热 3 秒、限制 60 帧后记录的 Slate 回调时间，包含转身和停留。不包含离线录制，不能当作发布版 GPU 耗时。</p>
-<p>录像和计时分开进行。早期高分辨率试录曾在回程达到采集时限。延长时限后，在启用 Nanite 的最终关卡里重新跑了一遍，连续录得 379 帧，片长 12.63 秒。表中数据来自保存后重新开图的三次独立验证，三次运行均未再出现下文的队列警告。</p>
+<p>录像和计时分开进行。早期高分辨率试录曾在回程达到采集时限。延长时限后，在启用 Nanite 的关卡中分别连续采集 A、B。表中数据来自保存后重新开图的三次独立验证，三次运行均未再出现下文的队列警告。</p>
+<p><strong>把检查扩大到镜头四角。</strong> 本例水平视野 90°，近裁距离 10 cm。在镜头位置朝前 10 cm 处，画面半宽就是 10 cm。取 4∶3 的半高 7.5 cm，给宽和高各再留 0.15 cm。画一个旋转方向与相机相同的薄盒，从相机向前扫到近裁面。在静态关卡中按实际录像帧回放这些探针，两段都没有打中 Camera 通道的障碍。把相邻两帧的近裁面中心沿直线相连，再扫同一只盒子，A 在回头时会遇到门框。这个额外的直线是假设出来的过渡，用来找出跳变，没有把它当作真实渲染的一帧。</p>
+<p>B 在 370 个实际镜头位置和相邻帧的过渡检查里均未命中。另从相机向角色中心下方 40 cm、上方 40 cm 和 70 cm 三点打线，三组视线也都通过了。</p>
 <p>这几次走的是指定的入口路线。两个侧棚、屋后坡地、山顶和屋顶不在通行验收范围内。想扩展为自由探索地图，需要继续检查边界、远端物体、跳跃和镜头抬头的极限位置。</p>
 <h3>地图检查通过，为什么还有警告</h3>
 <p>在 <strong>Window → Developer Tools → Output Log</strong> 或底部命令框执行 <code>MAP CHECK</code>。这次关卡检查为零错误、零警告。进入游戏后还要查运行日志。早期镜头旋转时出现过 Non-Nanite Marking Job Queue overflow。只关闭院地的投影，再走原路，警告仍会出现。于是先还原院地，再修改一组固定的不透明网格。</p>
@@ -3173,5 +3192,42 @@ all('.mainpic img,.text img').forEach(img=>{
 });
 all('.compare').forEach(c=>{const bar=q('input',c);bar.oninput=()=>{q('.mask',c).style.clipPath='inset(0 '+(100-bar.value)+'% 0 0)';q('.stage span',c).style.left=bar.value+'%'};bar.oninput()});
 caption(dots[0]);tally();show();
+for(const lab of all('.lab')){
+ const take=JSON.parse(lab.dataset.distances), btns=all('[data-take]',lab), v=q('video',lab),bar=q('input',lab);
+ const line=q('line',lab),poly=q('polyline',lab),text=q('strong',lab),frame=q('small',lab);
+ let series,timer=0;
+ function display(i){
+   const f=Math.min(Math.max(0,i),series.cm.length-1);
+   const x=f*720/(series.cm.length-1);
+   bar.value=f;line.setAttribute('x1',x);line.setAttribute('x2',x);
+   text.textContent=series.cm[f].toFixed(2)+' cm';frame.textContent='第 '+(f+1)+' 帧';
+ }
+ function onFrame(){
+   display(Math.floor(v.currentTime*30+.001));
+   if(!v.paused&&!v.ended)timer=requestAnimationFrame(onFrame);
+ }
+ function choose(btn){
+   cancelAnimationFrame(timer);v.pause();
+   series=take[btn.dataset.take];
+   for(const t of btns)t.setAttribute('aria-pressed',String(t===btn));
+   v.src=btn.dataset.file;v.preload='metadata';v.load();
+   bar.max=series.cm.length-1;
+   poly.setAttribute('points',series.cm.map((val,i)=>[i*720/(series.cm.length-1),(420-val)*96/220].join(',')).join(' '));
+   q('.clipmeta a',lab).href=btn.dataset.file;
+   q('.clipmeta span',lab).textContent='UE 5.9　·　'+(series.cm.length/30).toFixed(2)+' 秒　·　30 帧/秒　·　无声';
+   display(0);
+ }
+ function seek(i){
+   v.currentTime=(i+.10)/30;display(i);
+ }
+ btns.forEach(b=>b.onclick=()=>choose(b));
+ q('.turn',lab).onclick=()=>{seek(series.turn-17);v.play().catch(()=>{})};
+ bar.oninput=()=>{let n=Number(bar.value);v.pause();seek(n)};
+ v.addEventListener('play',()=>{cancelAnimationFrame(timer);onFrame()});
+ v.addEventListener('pause',()=>{cancelAnimationFrame(timer);display(Math.floor(v.currentTime*30+.001))});
+ v.addEventListener('seeked',()=>display(Math.floor(v.currentTime*30+.001)));
+ v.addEventListener('ended',()=>display(series.cm.length-1));
+ choose(btns[0]);
+}
 </script>
 </body></html>
