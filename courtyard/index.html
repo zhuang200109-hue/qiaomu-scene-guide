@@ -1,27 +1,159 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#113934">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141416">
 <meta name="description" content="在 UE 第三人称模板里，从门外跑进一座晒秋小院。附 Blender 模块、Designer 母图、实跑视频与逐步排错练习。">
 <title>晒秋小院 · 乔木游戏笔记</title>
-<style>*{box-sizing:border-box}
-:root{--ink:#1d302d;--teal:#123d39;--leaf:#21675a;--line:#d5d9cd;--flame:#a24224;--paper:#f9f8f2;--serif:'Songti SC','STSong','Source Han Serif SC','SimSun',serif;--mono:'Cascadia Mono',Consolas,monospace}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.82 'Microsoft YaHei','PingFang SC',sans-serif;overflow-wrap:anywhere}
-button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;padding:0}a{color:var(--leaf);text-underline-offset:.25em}a:hover{color:var(--flame)}:focus-visible{outline:3px solid #d28538;outline-offset:3px}::selection{background:#ffde9e;color:#132f30} [hidden]{display:none!important}
-.wrap{width:min(94%,1320px);margin:auto}.bar{position:sticky;z-index:8;top:0;background:#113934;color:#faf6dd}.bar .wrap,.tools,.id,.chapnav,.topline,.reads{display:flex;align-items:center;justify-content:space-between;gap:14px}.bar .wrap{height:61px}.bar a,.bar button{color:inherit;text-decoration:none}.id{font-weight:bold;letter-spacing:2px}.id svg{width:34px}.bar a:hover,.bar button:hover{color:#f5bc7b}.bar .meta{font-weight:400;border-left:1px solid #668783;padding-left:17px;color:#d0dfcf}.tools{font-size:14px}.tools a{border:1px solid #6b968b;padding:2px 11px}.tools .progress{font-family:var(--mono);letter-spacing:1px}.meter{height:2px}.meter div{height:2px;background:#ffb361}
-.cover{background:#132f2e;color:#e4e6d9}.splash{display:grid;grid-template-columns:31% 1fr;min-height:500px;align-items:center;padding:32px 0 34px;gap:3.6%}.intro{padding-left:3%}
-.kicker,.sub,.num{font:600 13px/1.6 var(--mono);letter-spacing:2px;color:var(--flame)}.intro .kicker{color:#e8bc83;letter-spacing:3.5px}
-h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,68px)/1.4 var(--serif);letter-spacing:.08em;margin:15px 0 4px;color:#fff9e7}.intro h2{font-size:clamp(17px,1.42vw,21px);font-weight:500;letter-spacing:.12em;margin:0 0 21px;color:#ffdfa9}.intro p{font-size:16px;line-height:1.95;margin:15px 0 23px;color:#d9e3da}.read,.go,.dl{display:inline-flex;align-items:center;text-decoration:none;font-weight:bold;background:#e8b474;color:#183d39;border:0;padding:9px 22px;gap:20px}.read:hover{background:#ffcd8b;color:#142c2a}.intro .secondary{color:#f2dfb6;font-size:15px;display:inline-block;margin:13px 10px 0 21px}.intro small{font-size:12px;line-height:1.85;display:block;margin-top:27px;color:#b5cbc1;letter-spacing:.04em}
-.herofig{margin:0;padding-right:2%}.mainpic{position:relative;overflow:hidden;background:#1a2c28;isolation:isolate;aspect-ratio:2432/1642}.mainpic img,.leadin{width:100%;height:100%;object-fit:cover;display:block}.mainpic img{cursor:zoom-in}.tag{position:absolute;background:#fff2cf;color:#203e37;border:2px solid #fff9dd;border-radius:50%;width:30px;height:30px;font:700 15px var(--mono);box-shadow:0 1px 5px #0005,0 0 0 7px #fffae849;transform:translate(-50%,-50%)}.tag.chosen,.tag:hover{background:#a04425;color:white}.caption{font-size:14px;min-height:45px;padding:10px 0 0;color:#e5e0c6}.caption a{color:#ffca8b;font-weight:bold}.caption b{margin-right:12px;color:#ffcc91}.figbtn{position:absolute;bottom:12px;right:13px;font-size:13px;color:white;background:#102625d9;padding:5px 12px}.figbtn:hover{background:#943e24}
-.tour{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(34px,5vw,81px);align-items:start}.rail{position:sticky;top:65px;max-height:calc(100vh - 70px);overflow:auto;scrollbar-width:thin;padding:30px 12px 30px 4px}.rail .topline{padding-bottom:10px;border-bottom:1px solid var(--line);font-size:15px;font-weight:bold}.rail input{font-size:14px;padding:6px 9px;width:100%;border:1px solid #c0cdbf;background:#fffdfa;margin-bottom:12px}.rail h4{font-size:13px;letter-spacing:.16em;margin:21px 0 7px;color:var(--flame)}.rail a{font-size:14px;font-weight:600;display:flex;align-items:center;text-decoration:none;color:#354b47;padding:7px 7px;border-bottom:1px solid var(--line);line-height:1.55}.rail i,.rail em{font:normal 13px var(--mono);color:#68817a}.rail i{width:32px;flex-shrink:0}.rail em{margin-left:auto}.rail a[aria-current],.rail a:hover{color:#105441;background:#dfeadf}.rail a.done em{color:#107452;font-weight:bold}.rail button{font-size:12px;color:#6b6b5c;text-decoration:underline;text-underline-offset:.28em}
-#book{padding:42px 0 77px;max-width:911px;width:100%;min-width:0}section{scroll-margin:80px}h2{font-size:clamp(26px,3vw,39px);margin:7px 0 14px;font-family:var(--serif);color:var(--teal)}.deck{padding:0 0 16px;border-bottom:2px solid var(--teal);margin:0 0 20px;font-size:15px;color:#425853}.text{font-size:17px;line-height:1.9}.text p{margin:15px 0}.text h3{margin:34px 0 12px;padding:23px 0 0;font-size:23px;color:var(--teal);border-top:1px solid var(--line);scroll-margin:80px}.text h4{font-size:19px;color:#2c6356;margin:26px 0 9px}.text ol,.text ul{margin:15px 0;padding-left:1.6em}.text li{margin:0 0 12px;padding-left:.3em}.text li::marker{font-weight:600;color:var(--flame)}.text strong{color:#133d39}.text img{max-width:100%;height:auto;max-height:690px;cursor:zoom-in;display:block;margin:17px auto 6px;object-fit:contain}.text .explain{display:block;color:#54685e;text-align:center;line-height:1.65;font-size:14px;margin-bottom:26px}.text td img{margin:5px auto;max-height:280px}.text code{background:#e8eee6;font:90%/1.7 var(--mono);padding:.16em .29em;white-space:break-spaces;color:#104338}.text pre{background:#142f30;color:#f6e5bb;overflow-x:auto;font-size:14px;padding:15px 21px}.text pre code{white-space:pre;color:inherit;background:transparent}.text blockquote,.insight{margin:24px 0;border-left:3px solid #bf7341;background:#f1eddf;padding:11px 22px;font-size:16px}.text blockquote p{margin:4px 0}.overflow{overflow:auto;margin:20px 0 26px}.text table{width:100%;border-spacing:0;border-collapse:collapse;font:15px/1.68 'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}.text th,.text td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.text th{color:#f6f7ed;background:#204b44}.text th code{color:inherit;background:none}.text tr:nth-child(even) td{background:#eef1e8}.text td{min-width:80px}.text td:first-child{min-width:116px}.text video{width:100%;display:block;background:#0e2021}.text small{font-size:14px}.text hr{border:0;border-top:1px solid var(--line);margin:30px 0}
-.chapnav{margin:19px 0;font-size:14px}.go{background:#1b544a;color:white;font-size:15px;padding:9px 15px}.go:hover{background:var(--flame);color:white}.ck{margin:38px 0 0;padding:16px;background:#e4ece1;color:#22473d;display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15px;line-height:1.6}.ck input{flex:none;width:19px;height:19px;accent-color:var(--teal)}.ck:has(:checked){background:#cfe7d2}.chapnav a:not(.go){color:#324e42}.compare{background:#163636;color:#f9edd8;padding:10px;margin:12px 0 30px}.stage{position:relative;aspect-ratio:2432/1642;overflow:hidden}.stage img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;cursor:default}.stage .mask{clip-path:inset(0 46% 0 0)}.stage span{position:absolute;height:100%;left:54%;width:2px;background:white;pointer-events:none}.compare label{display:flex;gap:13px;align-items:center;font-size:14px;padding:10px}.compare input{flex:1;min-width:0;accent-color:#edb473}
-.downloads{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 31px}.downloads a{font-size:15px;text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:15px;background:#e6eee6;line-height:1.65;font-weight:bold;gap:10px}.downloads small{font-size:12px;display:block;font-weight:400;color:#456159}.downloads a:hover{background:#f1e6d4}.downloadmark{font-size:24px}.pop{background:#112e2b;color:white;max-width:97vw;max-height:96vh;overflow:auto;border:0;padding:12px}.pop::backdrop{background:#071716e9}.pop .topline{font-size:14px;padding:0 5px 9px}.pop img{cursor:zoom-in;display:block;max-height:80vh;max-width:92vw;min-width:min(760px,88vw);object-fit:contain;margin:auto}.pop .large img{max-height:none;max-width:none;min-width:1400px;cursor:zoom-out}.fullpic{max-width:93vw;max-height:81vh;overflow:auto}.pop button{white-space:nowrap;padding:1px 10px;border:1px solid #89aba0}.pop button:hover{color:#ffbd7d}.tophide{display:none}.nohit{font-size:14px}.foot{padding:24px 0;border-top:1px solid var(--line);font-size:13px;color:#577066}#head{scroll-margin-top:68px}
-@media(min-width:1450px){.herofig{max-width:846px}.splash{grid-template-columns:32% auto}}
-@media(max-width:980px){.intro p{font-size:15px}.intro small{display:none}.intro h2{font-size:16px}.intro .secondary{display:block;margin:15px 0}.tour{grid-template-columns:211px minmax(0,1fr);gap:28px}.splash{min-height:420px;grid-template-columns:33% 1fr}.wrap{width:94%}.rail a{font-size:13px}.text{font-size:16px}.rail i{width:26px}}
-@media(max-width:760px){.tour,.splash{display:block}.wrap{width:92%}.bar .meta,.bar .back{display:none}.id{font-size:14px;letter-spacing:1px;gap:8px}.id svg{width:27px}.tools{gap:9px;font-size:13px}.tools a{padding:3px 7px}.bar .wrap{height:52px}.splash{padding:25px 0 22px}.intro .kicker{font-size:11px}.intro h2{font-size:16px;margin-bottom:11px}.intro{padding:0}.intro p{font-size:15px;line-height:1.73;margin:8px 0 14px}.intro small{display:none}.read{font-size:14px;padding:7px 15px}.intro .secondary{display:inline-block;margin:8px 15px;font-size:14px}.herofig{padding:0;margin-top:16px}.caption{font-size:13px;min-height:54px}.tag{width:25px;height:25px;font-size:13px;box-shadow:0 0 0 4px #fffae844}.figbtn{font-size:12px;padding:4px 8px;bottom:6px;right:6px}h1{margin-top:5px;font-size:40px}.rail{position:static;max-height:none;display:none;padding:17px 0;scroll-margin-top:54px}.rail.active{display:block}.tophide{display:block}.rail a{font-size:15px;padding:9px 0}.rail h4{margin-top:16px}.rail input{font-size:16px}.rail i{width:34px}#book{padding:25px 0 44px}h2{font-size:26px}.text h3{font-size:20px;margin-top:27px;padding-top:18px}.text h4{font-size:17px}.text table{font-size:14px}.text th,.text td{padding:9px}.text li{padding-left:0}.text ol,.text ul{padding-left:1.45em}.text blockquote{margin:21px 0;padding:10px 14px;font-size:15px}.downloads{grid-template-columns:1fr}.pop .topline{font-size:12px}.chapnav{flex-wrap:wrap}.text img{max-height:none}.compare label{padding:7px 0 0}.chapnav .go{font-size:14px}section{scroll-margin-top:68px}.foot{font-size:12px}}
-@media print{.rail,.bar,.intro a,.tag,.figbtn,.ck,.chapnav,.downloads,.compare,.foot,.pop,.tools,video{display:none!important}.tour,.splash,section[hidden],.cover{display:block!important;background:white}body,.text,.intro p,.intro h2,h1{font-size:11pt;color:#111;background:white}section{break-before:page}.text img{max-height:125mm}.text table{font-size:9pt}.text tr,h3{break-inside:avoid}.text h3,h2{break-after:avoid}.text pre{white-space:pre-wrap}.text pre code{white-space:pre-wrap}}
+<link rel="stylesheet" href="font.css"><link rel="license" href="OFL.txt">
+<script>try{for(const key of ['theme','size']){const val=localStorage.getItem('qm.reader.'+key);if(val)document.documentElement.dataset[key]=val}}catch{}</script>
+<style>:root{--ink:#191a1e;--text:#34363c;--paper:#fbfbfc;--soft:#f0f0f2;--pure:#fff;--line:#dedfe3;--mid:#5d5f68;--accent:#a4420c;--tint:#fff0df;--amber:#ffb354;--night:#141416;--bar:68px;--body:17px;--type:"Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Source Han Sans SC",sans-serif;font-family:var(--type);color-scheme:light;--offset:calc(var(--bar) + 32px);font-variant-numeric:tabular-nums}
+:root[data-theme=dark]{--ink:#f7f7f9;--text:#dedee2;--paper:#18191c;--pure:#202126;--soft:#25262b;--line:#393b41;--mid:#b2b4be;--accent:#ffb256;--tint:#392d22;color-scheme:dark}
+[data-size=s]{--body:15px}[data-size=l]{--body:20px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--type);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button,input{color:inherit;font:inherit}
+button,a{cursor:pointer;touch-action:manipulation;transition:background-color .18s,color .18s,border-color .18s}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover,button:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,img:focus-visible,summary:focus-visible,.overflow:focus-visible{outline:3px solid #e97818;outline-offset:3px}
+.tour,.text h3,section,.ck,.text :focus-visible{scroll-margin-block-start:var(--offset)}
+#reading:focus,section:focus,.text h3:focus{outline:none}
+::selection{background:#ffcf95;color:#121315}
+.skip{position:fixed;left:2rem;top:-5rem;background:var(--pure);padding:10px;z-index:90}.skip:focus{top:14px}
+.ic{width:19px;height:19px;flex:none}
+.wrap{width:min(90%,1480px);margin-inline:auto}
+.bar{background:var(--night);position:sticky;top:0;z-index:6;color:#f9f9f9}
+.bar .wrap,.tools,.brand,.tools>a,.tools>button,.action,.action>*,.imageTools,.imageTools button,.versions,.versions span,.resume,.band .wrap,.railTop,.finder,.backtop,.foot,.foot a,.options,.options button,.after,.after a,.topline{display:flex;align-items:center}
+.bar .wrap{height:var(--bar);position:relative}
+.brand{font-size:19px;letter-spacing:.025em;gap:12px}
+.brand b{font-weight:750}
+.brand svg{height:33px;width:36px;stroke:var(--amber)}
+.parent{font-size:14px;font-weight:450;margin-left:24px;padding-left:23px;border-left:1px solid #4d4d52;color:#c1c1c7}
+.tools{margin-left:auto;gap:clamp(16px,2.4vw,36px);font-size:15px;font-weight:500}
+.tools>a,.tools>button{height:44px;gap:9px;justify-content:center}
+.tools .ic{color:#c4c5ca}
+#prefsBtn{width:44px;margin-inline:-12px;border-radius:4px}
+#prefsBtn .ic{width:21px;height:21px}
+.tools #contents{gap:0}#contents .ic{margin-right:9px}
+.bar a:hover,.bar .tools>button:hover,.tools>*:hover .ic,.tools #prefsBtn[aria-expanded=true] .ic{color:var(--amber)}
+.meter{height:2px;position:absolute;bottom:0;inset-inline:0}.meter div{height:100%;background:var(--amber);transition:width .32s ease}
+#prefs{position:absolute;top:calc(100% + 10px);right:0;width:min(290px,100%);background:var(--pure);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 48px #10101629;padding:8px 18px 22px}
+.options{gap:5px;justify-content:space-between}
+#prefs>span{display:block;color:var(--mid);font-size:13px;margin:12px 0 7px}
+.options button{background:var(--soft);flex:1;justify-content:center;gap:7px;min-height:44px;border-radius:5px;font-size:15px}
+.options button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.options .exitpref{background:none;flex:0 0 44px;margin-right:-10px}
+.cover{position:relative;isolation:isolate;background:#151517;color:white;overflow:hidden}
+.mainpic{position:absolute;inset:0 0 0 23%;z-index:-1}
+.mainpic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 49%}
+.mainpic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151517 0%,rgba(21,21,23,.85) 8%,rgba(21,21,23,.45) 22%,rgba(21,21,23,.02) 46%),linear-gradient(0deg,#08080b9c,transparent 30%)}
+.splash{min-height:clamp(450px,36.8vw,652px);position:relative;display:flex;align-items:center;padding:55px 0 68px}
+.intro{max-width:min(39%,550px)}
+.title{font-size:clamp(62px,6.65vw,112px);font-weight:830;letter-spacing:-.025em;line-height:1.15;margin-left:-.055em}
+.intro p{font-size:clamp(17px,1.34vw,21px);line-height:1.78;color:#e3e3e7;margin:23px 0 32px;max-width:20em;text-wrap:pretty}
+.action{gap:24px;font-size:16px;font-weight:620}
+.action>*{justify-content:center;gap:10px;min-height:52px}
+.read{gap:22px;border-radius:5px;background:var(--amber);padding:0 24px;color:#171414}
+.read:hover{background:#ffca84;color:#111}
+.read .ic{transition:transform .24s}.read:hover .ic{transform:translateX(4px)}
+.trailer{padding:0 3px}.trailer .ic{width:24px;height:24px}
+.trailer:hover,.imageTools button:hover,.topline button:hover,.after a,.caption a{color:var(--amber)}
+.angles{display:flex;gap:10px;position:absolute;right:0;bottom:26px}
+.view{position:relative;width:clamp(84px,7vw,118px);aspect-ratio:1.7;border:1px solid #ffffff73;background:#141418;border-radius:5px;color:white}
+.view img,.view span{position:absolute;inset:0;height:100%;width:100%;border-radius:inherit}
+.view img{object-fit:cover}
+.view span{display:flex;align-items:flex-end;justify-content:flex-start;padding:4px 8px;font-size:13px;font-weight:580;text-shadow:0 1px 5px #000;background:linear-gradient(0deg,#07070bf5,#07070ba3 34%,transparent 84%)}
+.view:hover{color:#fff;border-color:white}
+.view[aria-pressed=true]{outline:2px solid var(--amber);outline-offset:2px;border-color:#1a1b1f}
+.imageTools{position:absolute;right:0;top:22px;gap:6px}
+.imageTools button{height:44px;color:white;justify-content:center;background:#111114c7;border-radius:5px;backdrop-filter:blur(10px);font-size:14px;font-weight:500;gap:7px}
+.markOpen{padding:0 14px}.maxImg{width:44px}
+.band{border-bottom:1px solid var(--line);background:var(--pure);font-size:14px;font-weight:550}
+.band .wrap{justify-content:space-between;min-height:65px;gap:10px;flex-wrap:wrap}
+.versions{color:var(--text);gap:22px}
+.versions .ic{margin-right:9px}
+.versions span+span:before{content:"";width:3px;height:3px;border-radius:50%;background:#a1a1aa;margin-right:22px}
+.resume{gap:14px;color:var(--mid)}.continue{color:var(--accent);line-height:44px}
+progress{border:0;border-radius:8px;overflow:hidden;width:120px;height:5px;background:var(--line);color:#e77b25}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:#e77b25}progress::-moz-progress-bar{background:#e77b25}
+.tour{display:grid;grid-template-columns:clamp(222px,17vw,270px) minmax(0,830px) clamp(162px,13vw,211px);justify-content:space-between;gap:clamp(30px,4vw,74px);align-items:start;padding:44px 0 78px}
+#book{min-width:0;width:100%;overflow-wrap:anywhere}
+.rail,#outline{position:sticky;top:calc(var(--bar) + 24px);max-height:calc(100dvh - var(--bar) - 48px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent}
+:is(.rail,#outline):is(:hover,:focus-within){scrollbar-color:var(--line) transparent}
+.rail{padding-right:7px}
+.railTop{justify-content:space-between;gap:8px;min-height:32px}
+.railTop h2{font-size:18px;font-weight:760}
+#clear{font-size:13px;color:var(--mid)}#clear:disabled,.railClose{display:none}#clear:hover{color:var(--accent)}
+.finder{margin:15px 0 25px;border:1px solid var(--line);border-radius:6px;background:var(--pure);height:44px;gap:8px;padding:0 12px;color:var(--mid)}
+.finder:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.finder .ic{width:17px;height:17px}
+.finder input{min-width:0;width:100%;border:0;background:none;outline:0;color:var(--ink);padding:0;font-size:14px}.finder input::placeholder{color:var(--mid)}
+kbd{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.finder:focus-within kbd,.mobileJump{display:none}
+.group{margin-bottom:25px}
+.group h3,.resultCount{font-size:13px;color:var(--mid);font-weight:550;margin:0 0 8px}
+.resultCount:empty{display:none}
+.group a{display:grid;grid-template-columns:24px auto 14px;gap:4px;align-items:center;min-height:44px;font-size:14px;color:var(--text);padding:6px 6px 6px 11px;border-radius:4px}
+.group i,.group em{font-size:13px;font-weight:550;font-style:normal;color:var(--mid)}
+.group em,.group a.done i{color:var(--accent)}
+.group a:hover,.mobileJump a:hover{background:var(--soft);color:var(--ink)}
+.group a[aria-current]{background:var(--tint);box-shadow:inset 3px 0 var(--amber);font-weight:670;color:var(--accent)}
+.group a[aria-current] i{color:inherit}.nohit{font-size:15px}.nohit button{color:var(--accent);line-height:44px;display:block}
+#outline{font-size:14px;line-height:1.56;padding:4px 5px 15px 0}
+#outline h2{font-size:16px;margin-bottom:16px;font-weight:700}
+#outline a,.mobileJump a{display:block;color:var(--mid);padding:8px 0;overflow-wrap:anywhere}
+#outline .toc a{padding-left:15px;border-left:1px solid var(--line)}
+#outline .toc [aria-current]{color:var(--ink);font-weight:660;border-color:#e7892a;box-shadow:inset 1px 0 #e7892a}
+#outline a:hover,.mobileJump [aria-current]{color:var(--accent)}
+.related{margin:23px 0 5px;border-top:1px solid var(--line);padding-top:12px}
+#outline .related a{color:var(--text)}.backtop{gap:6px;color:var(--mid);min-height:44px}
+.backtop .ic,.foot .ic{width:16px;height:16px}
+.sub{color:var(--accent);font-size:14px;letter-spacing:.015em;font-weight:640}
+section h2{font-weight:800;font-size:clamp(31px,2.54vw,43px);line-height:1.35;letter-spacing:-.024em;margin:9px 0 17px;text-wrap:pretty}
+.deck{display:none}
+.text{font-size:var(--body);line-height:1.94;color:var(--text)}
+.text :is(h3,h4,h5,strong){color:var(--ink)}
+.text h3{margin:2em 0 .58em;font-size:1.38em;font-weight:735;line-height:1.5;letter-spacing:-.018em}
+.text h4,.text h5{font-size:1.1em;margin:1.7em 0 .35em}
+.text>p,.text>ul,.text>ol{margin:0 0 1.15em}
+.text ul,.text ol{padding-left:1.5em}
+.text li{padding-left:.2em;margin-bottom:.6em}.text li::marker{font-weight:700;color:var(--accent)}
+.text a{font-weight:550;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#c38754;color:var(--accent)}.text a:hover{text-decoration-thickness:2px}
+.text img,.text video{display:block;width:100%;height:auto;border-radius:6px}
+.text img[role=button]{cursor:zoom-in;margin-top:1.4em;background:#fafafa}
+.explain{display:block;margin:10px 0 24px;text-align:center;color:var(--mid);font-size:.84em;line-height:1.6}
+.text code{background:var(--soft);padding:2px 5px;font: .9em/1.6 "Cascadia Code",Consolas,monospace;border-radius:3px}
+.text pre{white-space:pre-wrap;overflow:auto;background:var(--soft);padding:17px;border-radius:6px}.text pre code{padding:0}
+.text .overflow{overflow:auto;max-width:100%;margin:1em 0 1.6em;border-block:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.89em;line-height:1.75}th,td{text-align:left;vertical-align:top;padding:12px 15px;min-width:6em;overflow-wrap:break-word}
+th{background:var(--soft);color:var(--ink)}
+td{border-top:1px solid var(--line)}
+.insight,.text blockquote{margin:1em 0;padding:16px 21px;border-left:3px solid var(--amber);background:var(--tint);color:var(--ink)}
+.ck{display:flex;gap:14px;padding:22px;background:var(--soft);align-items:flex-start;font-size:var(--body);line-height:1.8;margin-top:40px;cursor:pointer;border-radius:6px}
+.ck:has(:checked){background:var(--tint)}.ck strong{display:block}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:5px 0}
+.chapnav,.downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 1em}
+.chapnav a,.downloads a{display:flex;align-items:center;min-height:64px;font-weight:620;padding:15px 18px;border:1px solid var(--line);border-radius:6px;background:var(--pure);font-size:16px;text-decoration:none;color:var(--ink)}
+.chapnav a:hover,.downloads a:hover{border-color:var(--mid);background:var(--soft)}
+.chapnav .go{justify-content:flex-end;text-align:right}
+.downloads a{justify-content:space-between;line-height:1.45}
+.downloads small{display:block;color:var(--mid);font-size:14px;font-weight:450;margin-top:5px}.downloadmark{font-size:24px}
+.compare{margin:25px 0}
+.stage{position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;border-radius:6px}
+.stage img{pointer-events:none;border-radius:0}
+.mask,.stage span{position:absolute;inset:0}
+.stage span{width:3px;background:white;box-shadow:0 0 10px #0005}
+.stage span:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#1b1b1d;border-radius:50%;width:44px;line-height:44px;text-align:center;box-shadow:0 1px 16px #0003}
+.split{display:flex;gap:12px;align-items:center;padding-top:6px}
+.split input{height:44px;min-width:0;flex:1;accent-color:var(--accent);cursor:pointer}
+.split button{min-width:44px;min-height:44px;font-size:15px}
+.foot{padding:25px 0 36px;border-top:1px solid var(--line);gap:24px;color:var(--mid);font-size:14px}
+.foot span{margin-right:auto}.foot a{gap:4px;min-height:44px}
+
 .lab{margin:18px 0 25px;background:#f1f0e8;padding:12px;border:1px solid #d5dad1;border-radius:6px;max-width:100%;overflow:hidden}
 .lab button{font-family:inherit;font-weight:600;font-size:14px;line-height:1.5;cursor:pointer;background:transparent;color:#185446;border:1px solid #afc5b9;padding:9px 14px;border-radius:4px}
 .lab button[aria-pressed=true]{background:#184e43;color:#fff;border-color:#184e43}.lab button:focus-visible,.lab button:hover{outline:2px solid #dd9e69}
@@ -31,62 +163,194 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 .lab svg{display:block;width:100%;height:84px;background:#fbfaf5}.lab input{width:100%;margin:0;accent-color:#b74018;cursor:pointer;height:25px;display:block}
 @media(max-width:520px){.lab{padding:7px}.lab button{font-size:12px;padding:8px 6px}.lab .takes{gap:4px}.lab .readout,.lab .clipmeta,.lab small{font-size:11px}.lab strong{font-size:15px}.lab svg{height:56px}}
 @media print{.lab .takes,.lab input{display:none}}
+
+.lab{background:var(--soft);border-color:var(--line);padding:16px}
+.lab button{color:var(--text);border-color:var(--line);min-height:44px;background:var(--pure)}
+.lab button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lab .readout,.lab .clipmeta,.lab strong{color:var(--ink)}
+.lab .turn{background:var(--amber);color:#171717;border-color:transparent}.lab .takes{gap:7px}
+.lab svg{background:var(--pure)}.lab svg polyline{stroke:var(--ink)}.lab svg line{stroke:#ea7419}
+.lab input{height:40px;accent-color:var(--accent)}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:#151517;color:white;max-width:96vw;max-height:96dvh;border:0;border-radius:8px;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#0b0b0ede;backdrop-filter:blur(7px)}
+.topline{padding:6px 12px 6px 20px;gap:14px;min-height:56px;font-size:15px}
+.topline span,.topline strong{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topline button{flex:none;min-height:44px;min-width:44px;display:grid;place-items:center}
+.pop{width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border-radius:0}
+.fullpic{height:calc(100dvh - 56px);overflow:auto}
+.fullpic img{display:block;cursor:zoom-in;object-fit:contain;width:100%;height:100%}
+.fullpic.large img{cursor:zoom-out;max-width:none;width:max(165vw,1400px);height:auto}
+.inspect{width:min(1150px,calc((94dvh - 130px)*1.48));min-width:min(94vw,480px)}
+.plate{position:relative}
+.plate img{display:block;width:100%;height:auto}
+.tag{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;box-shadow:0 0 0 5px #fff3,0 3px 14px #0006;width:36px;height:36px;background:#141417;color:white;font-size:16px;font-weight:700}
+.tag:before{content:"";position:absolute;inset:-6px}
+.tag.chosen,.tag:hover{background:var(--amber);color:#17171b;border-color:#1a1a1e}
+.caption,.after{font-size:15px;line-height:1.75;color:#dddde1;justify-content:space-between;padding:15px 20px}
+.caption b{color:#fff;margin-right:16px}.caption a{margin-left:10px;display:inline-block}
+.cinema{width:min(1152px,calc((94dvh - 136px)*1.7778));min-width:min(520px,94vw)}
+.cinema video{width:100%;display:block;aspect-ratio:16/9;background:black}
+.after{flex-wrap:wrap;gap:5px}.after a{gap:6px}
+.drawer{margin:0 auto 0 0;width:min(360px,92vw);height:100dvh;max-height:100dvh;background:var(--paper);color:var(--ink);border-radius:0}
+.drawer .rail{display:block;position:static;height:100dvh;max-height:none;width:100%;padding:0 18px 30px}
+.railClose{order:2}
+.drawer .railTop{position:sticky;top:0;background:var(--paper);height:66px}
+.drawer .railClose{display:grid;place-items:center;width:44px;height:44px}
+.drawer #clear{margin-left:auto;min-height:44px}
+.drawer .finder{margin-top:5px}.drawer .finder input{font-size:16px}
+.drawer .mobileJump{display:block}.drawer details{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.drawer summary{cursor:pointer;line-height:44px;font-weight:650}
+.drawer .mobileJump a{min-height:44px;padding-left:17px;font-size:15px}
+@media(min-width:2100px){.mainpic{left:calc(50vw - 460px)}.mainpic img{object-position:center 42%}}
+@media(max-width:1210px){
+ .wrap{width:93%}.tour{gap:30px;grid-template-columns:222px minmax(0,1fr) 158px}
+ .versions{gap:14px}.versions span+span:before{margin-right:14px}.resume{gap:10px}.resume progress{width:80px}
+ .splash{padding-bottom:86px}.action{gap:18px}.intro{max-width:43%}.intro p{max-width:17em}
+}
+@media(min-width:851px) and (max-width:1050px){
+ .tour{grid-template-columns:224px minmax(0,1fr)}
+ #outline{display:none}.mobileJump{display:block;font-size:14px}
+ .mobileJump details{margin:0 0 18px}.mobileJump summary{cursor:pointer;line-height:40px}
+ .tools{gap:21px}.parent{display:none}
+}
+@media(max-width:850px){
+ :root{--bar:60px;--offset:81px}
+ .wrap{width:91%}.parent,.tour .rail,#outline{display:none}
+ .bar .wrap{justify-content:space-between}.tools{gap:18px}.brand{font-size:17px;gap:9px}
+ .brand svg{width:31px;height:30px}.tools .watch{display:none}
+ .splash{min-height:407px;padding:64px 0 68px}
+ .intro{max-width:54%}.title{font-size:clamp(54px,7vw,66px)}.intro p{font-size:16px;max-width:19em;margin:19px 0 23px}
+ .mainpic{left:20%}.mainpic:after{background:linear-gradient(90deg,#151517 1%,#151517bb 21%,#15151719 62%),linear-gradient(0deg,#10101380,transparent 30%)}
+ .read{padding:0 18px;gap:12px}.action{font-size:15px;gap:17px}.action>*{min-height:48px}
+ .band .wrap{min-height:54px}.band{font-size:13px}.versions{gap:10px}.versions span+span:before{margin-right:10px}.resume progress{display:none}
+ .tour{display:block;padding:32px 0 55px}.angles{bottom:22px;gap:9px}.view{width:74px}
+ .imageTools{top:14px}.imageTools button{font-size:13px}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 40px)}.brand{letter-spacing:0}.tools{gap:12px;font-size:14px}.tools span,.tools #contents span{display:none}
+ .tools .files{width:44px;margin-inline:-9px}#contents .ic{margin-right:5px}
+ .splash{min-height:0;padding:clamp(245px,65vw,370px) 0 28px}
+ .mainpic{inset:0 0 auto;height:clamp(282px,79vw,445px)}
+ .mainpic img{object-position:50% 40%}
+ .mainpic:after{background:linear-gradient(0deg,#151517 1%,rgba(21,21,23,.85) 13%,rgba(21,21,23,.04) 48%)}
+ .intro{max-width:100%;width:100%;position:relative}.title{font-size:clamp(47px,12.7vw,72px);line-height:1.15}
+ .intro p{max-width:21em;font-size:16px;line-height:1.67;margin:13px 0 21px}
+ .action{gap:24px}.read{padding:0 19px;gap:18px}
+ .angles{position:relative;inset:auto;gap:10px;align-self:start;margin-top:27px}
+ .splash{align-items:flex-start;flex-direction:column}
+ .view{width:clamp(78px,23vw,100px)}
+ .imageTools{right:-5px;top:13px}.imageTools button{height:44px}
+ .band .wrap{padding:14px 0;gap:10px}
+ .versions{width:100%;justify-content:space-between;gap:0;font-size:clamp(11.5px,3.3vw,14px)}
+ .versions span+span:before{display:none}.versions .ic{width:16px;margin-right:4px}
+ .resume{width:100%;gap:12px}.resume progress{display:block;flex:1;max-width:none}.continue{line-height:24px}
+ section h2{font-size:28px}.text{line-height:1.85}.text h3{font-size:1.28em}
+ .tour{padding:26px 0 12px}.ck{padding:16px;gap:10px}
+ .downloads,.chapnav{gap:10px}.downloads{grid-template-columns:1fr}
+ .chapnav a{font-size:14px;padding:10px}
+ .foot{font-size:13px;gap:16px;flex-wrap:wrap;padding:16px 0}.foot span{width:100%}
+ .tag{width:30px;height:30px;font-size:14px}
+ .topline{padding:6px 8px 6px 14px;font-size:14px}
+ .caption,.after{font-size:14px;padding:12px 14px}.caption b{display:block}
+ .caption a{margin:4px 0 0}.plate img{min-height:1px}
+ .lab{padding:7px}.lab .takes{gap:5px}.lab button{font-size:13px;padding:6px 7px}.lab .turn{margin:0}
+ .lab strong{font-size:15px}.lab .readout{justify-content:space-between;gap:4px;font-size:12px}.lab small{margin:0}
+}
+@media(max-width:374px){
+ .wrap{width:calc(100% - 30px)}.brand{font-size:15px;gap:6px}.brand svg{width:27px}
+ .tools{gap:8px}.tools .files{margin-inline:-6px}#prefsBtn{margin-left:-5px;margin-right:-8px}#contents .ic{display:none}
+ .action{gap:17px;font-size:14px}.read{padding:0 15px}.view{width:76px}.versions .ic{display:none}
+ .lab button{font-size:12px;padding:4px}.lab .takes{gap:3px}
+ .lab strong{font-size:14px}.lab .readout,.lab .readout small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ :root,:root[data-theme=dark]{--ink:#111;--text:#111;--line:#aaa;--paper:#fff;--mid:#555;--pure:#fff;--soft:#eee;--accent:#642600;--body:11pt;color-scheme:light}
+ .bar,.cover,.band,#outline,.rail,.foot,.chapnav,.split,dialog,.skip{display:none!important}
+ .tour{display:block;width:100%;padding:0}.text img,.text video{break-inside:avoid;max-height:65vh;object-fit:contain}
+ .text h3,h2{break-after:avoid}.overflow{overflow:visible!important}table{font-size:9pt}
+}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="id" href="#head" title="回到院子全景">
-<svg viewBox="0 0 42 39" fill="none" stroke="#f1c280" stroke-width="1.8" aria-hidden="true"><path d="M1 7Q9 11 21 3Q33 11 41 7M4 13Q13 14 21 8Q28 14 38 13M7 16V35M35 16V35M4 35H38M14 17V35M28 17V35M14 19H28M21 19V35"/></svg>乔木游戏笔记<span class="meta">写实小场景制作手册</span></a>
-<div class="tools"><a class="back" href="../index.html">回手册</a><button type="button" class="tophide" id="contents">目录</button><span class="progress"></span><a href="#files">练习文件</a></div></div><div class="meter"><div></div></div></header>
-<div id="head" class="cover"><div class="splash wrap">
-<div class="intro"><div class="kicker">环境美术实战　/　01</div><h1>晒秋小院</h1><h2>从一榀木架到一座可走的院子</h2>
-<p>从门外出发，穿过晒匾与谷堆，进屋再回头。亲手搭一开间，做出雨后灰瓦，再让角色替你找出镜头里的破绽。</p>
-<a class="read" href="#start">开始跟练 <span>→</span></a><a class="secondary" href="#walk">看角色实跑 ↗</a>
-<small>UE 5.9　·　Blender 4.5　·　Designer 15.1<br>SpeedTree 10.2　 /　图文、实录与练习源文件</small></div>
-<figure class="herofig"><div class="mainpic"><img src="reference.jpg" alt="UE 实景，从门楼斜上方俯瞰晒场与三开间正房" fetchpriority="high">
-<button class="tag chosen" style="left:55%;top:66%" data-tip="入口木门|检查门柱、横杆和绳扣，也要给跟随镜头留路。|notes" aria-label="入口木门">1</button>
-<button class="tag" style="left:66%;top:29%" data-tip="灰瓦屋面|每段铺八垄，屋面坡长决定 UV 的纵向尺度。|designer" aria-label="灰瓦屋面">2</button>
-<button class="tag" style="left:51%;top:49%" data-tip="檐下木构|沿柱、梁、檩、椽向上找支点，检查窗和门的净空。|frame" aria-label="檐下木构">3</button>
-<button class="tag" style="left:31%;top:75%" data-tip="晒架和竹匾|圆匾要落在架条上，俯视时记得量三脚架的外脚。|props" aria-label="晒架和竹匾">4</button>
-<button class="tag" style="left:58%;top:84%" data-tip="地面控制图|给撒粮、暗斑、踩踏和草边分配独立通道。|ground" aria-label="地面控制图">5</button>
-<button class="tag" style="left:17%;top:23%" data-tip="山杨树冠|转一圈查叶片正反面，再把树冠移到棚顶以外。|trees" aria-label="山杨树冠">6</button>
-<button type="button" class="figbtn" id="marks">隐藏标注</button></div><figcaption class="caption" aria-live="polite"></figcaption></figure>
+<a class="skip" href="#reading">跳至讲义</a>
+
+<header class="bar"><div class="wrap">
+<a class="brand" href="../index.html" title="回到写实小场景制作手册"><svg viewBox="0 0 42 39" fill="none" stroke="#f1c280" stroke-width="1.8" aria-hidden="true"><path d="M1 7Q9 11 21 3Q33 11 41 7M4 13Q13 14 21 8Q28 14 38 13M7 16V35M35 16V35M4 35H38M14 17V35M28 17V35M14 19H28M21 19V35"/></svg><b>乔木游戏笔记</b></a>
+<a class="parent" href="../index.html">写实小场景制作手册</a>
+<div class="tools">
+<button id="contents" aria-controls="rail" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>课程</span>目录</button>
+<a class="watch" href="#walk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M10 8l6 4-6 4Z"/></svg>实跑对照</a>
+<a class="files" href="#files" aria-label="练习文件"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>练习文件</span></a>
+<button id="prefsBtn" aria-label="阅读设置" title="阅读设置" aria-expanded="false" aria-controls="prefs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg></button>
+</div>
+<div hidden id="prefs">
+<div class="options"><b>阅读设置</b><button aria-label="关闭阅读设置" class="exitpref"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<span>正文字号</span><div class="options" role="group" aria-label="正文字号"><button data-option="size" value="s">小</button><button data-option="size" value="m">标准</button><button data-option="size" value="l">大</button></div>
+<span>页面外观</span><div class="options" role="group" aria-label="页面外观"><button data-option="theme" value="light"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>浅色</button><button data-option="theme" value="dark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg>深色</button></div>
+</div></div><div class="meter" aria-hidden="true"><div></div></div></header>
+<div id="head" class="cover ts-cinema">
+<div class="work mainpic">
+<img id="landscape" src="view-reference.webp" width="2432" height="1642" fetchpriority="high" alt="UE 实景，从院门俯瞰晒场与三开间正房">
+</div>
+<div class="wrap splash">
+<div class="intro">
+<h1 class="title">晒秋小院</h1>
+<p>从一榀木架开始，搭出一座中式小院。<br>在虚幻引擎里，亲自跑一遍。</p>
+<div class="action"><a class="read ts-button" href="#start"><span>开始跟练</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<button class="trailer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M10 8l6 4-6 4Z"/></svg>观看实跑</button></div>
+</div>
+<div class="angles" role="group" aria-label="切换实景机位">
+<button class="view" data-photo="view-reference.webp" aria-pressed="true" aria-label="院落全景"><img src="reference.jpg" alt="" width="1024" height="691" decoding="async"><span>全景</span></button>
+<button class="view" data-photo="view-under.webp" aria-pressed="false" aria-label="檐下木构"><img src="under.jpg" alt="" width="1024" height="691" decoding="async"><span>檐下</span></button>
+<button class="view" data-photo="view-thresh.webp" aria-pressed="false" aria-label="院内晒场"><img src="thresh.jpg" alt="" width="1024" height="691" decoding="async"><span>晒场</span></button>
+</div>
+<div class="imageTools"><button class="markOpen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v6m0 10v6M1 12h6m10 0h6M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>场景标注</button><button class="maxImg" aria-label="全屏查看实景" title="全屏查看实景"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
 </div></div>
-<div class="tour wrap"><aside class="rail" id="rail"><div class="topline">课程目录<button id="clear" type="button">清空进度</button></div>
-<input type="search" aria-label="搜索章节" placeholder="查找节点、台阶、瓦口…" id="search">
-<nav><div class="group"><h4>一　尺度和白盒</h4>
-<a href="#start"><i>01</i>入门 · 搭第一段路<em></em></a>
-<a href="#notes"><i>02</i>对照图 · 找门和柱<em></em></a>
-<a href="#frame"><i>03</i>木构 · 力从哪里传<em></em></a>
+<div class="band"><div class="wrap"><div class="versions"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>UE 5.9</span><span>Blender 4.5</span><span>Designer 15.1</span><span>SpeedTree 10.2</span></div>
+<div class="resume"><span class="progress" role="status" aria-atomic="true"></span><progress max="15" value="0" aria-label="课程完成进度"></progress><a href="#start" class="continue" hidden>继续上次阅读</a></div>
+</div></div>
+<div id="reading" class="tour wrap" tabindex="-1">
+<aside class="rail" id="rail" aria-label="课程目录"><div class="railTop"><h2>课程目录</h2><button class="railClose" aria-label="关闭目录"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<button id="clear" type="button" disabled>清空进度</button></div>
+<label class="finder"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="search" aria-label="搜索章节与正文" placeholder="搜索章节与正文"><kbd>/</kbd></label>
+<div class="resultCount" role="status"></div><div class="mobileJump"></div>
+<nav aria-label="全部章节"><div class="group"><h3>一　尺度和白盒</h3>
+<a href="#start"><i>01</i><span>入门 · 搭第一段路</span><em aria-hidden="true"></em></a>
+<a href="#notes"><i>02</i><span>对照图 · 找门和柱</span><em aria-hidden="true"></em></a>
+<a href="#frame"><i>03</i><span>木构 · 力从哪里传</span><em aria-hidden="true"></em></a>
 </div>
-<div class="group"><h4>二　建模和组装</h4>
-<a href="#bay"><i>04</i>手搭一开间<em></em></a>
-<a href="#kit"><i>05</i>拆出一个可用模块<em></em></a>
-<a href="#seam"><i>06</i>排错 · 山墙透天<em></em></a>
-<a href="#props"><i>07</i>晒匾、绑绳和吊盘<em></em></a>
-<a href="#aisle"><i>08</i>排错 · 让开通道<em></em></a>
+<div class="group"><h3>二　建模和组装</h3>
+<a href="#bay"><i>04</i><span>手搭一开间</span><em aria-hidden="true"></em></a>
+<a href="#kit"><i>05</i><span>拆出一个可用模块</span><em aria-hidden="true"></em></a>
+<a href="#seam"><i>06</i><span>排错 · 山墙透天</span><em aria-hidden="true"></em></a>
+<a href="#props"><i>07</i><span>晒匾、绑绳和吊盘</span><em aria-hidden="true"></em></a>
+<a href="#aisle"><i>08</i><span>排错 · 让开通道</span><em aria-hidden="true"></em></a>
 </div>
-<div class="group"><h4>三　材质和地表</h4>
-<a href="#designer"><i>09</i>SD · 瓦、木、泥<em></em></a>
-<a href="#weather"><i>10</i>UE · 距离与积污<em></em></a>
-<a href="#ground"><i>11</i>UE · 画一张控制图<em></em></a>
+<div class="group"><h3>三　材质和地表</h3>
+<a href="#designer"><i>09</i><span>SD · 瓦、木、泥</span><em aria-hidden="true"></em></a>
+<a href="#weather"><i>10</i><span>UE · 距离与积污</span><em aria-hidden="true"></em></a>
+<a href="#ground"><i>11</i><span>UE · 画一张控制图</span><em aria-hidden="true"></em></a>
 </div>
-<div class="group"><h4>四　植被、布光和实跑</h4>
-<a href="#trees"><i>12</i>SpeedTree · 生成树<em></em></a>
-<a href="#fab"><i>13</i>Fab · 草和碎石入院<em></em></a>
-<a href="#light"><i>14</i>UE · 从院外调到屋里<em></em></a>
-<a href="#walk"><i>15</i>实跑录像与验收<em></em></a>
+<div class="group"><h3>四　植被、布光和实跑</h3>
+<a href="#trees"><i>12</i><span>SpeedTree · 生成树</span><em aria-hidden="true"></em></a>
+<a href="#fab"><i>13</i><span>Fab · 草和碎石入院</span><em aria-hidden="true"></em></a>
+<a href="#light"><i>14</i><span>UE · 从院外调到屋里</span><em aria-hidden="true"></em></a>
+<a href="#walk"><i>15</i><span>实跑录像与验收</span><em aria-hidden="true"></em></a>
 </div>
-<div class="group"><h4>五　练习库与复核</h4>
-<a href="#files"><i>16</i>文件与模块清单<em></em></a>
-<a href="#reference"><i>17</i>材质取样依据<em></em></a>
-<a href="#proof"><i>18</i>SD 参数复编记录<em></em></a>
-<a href="#version"><i>19</i>前后两版参数对照<em></em></a>
-<a href="#plantqa"><i>20</i>植被导出检查<em></em></a>
-</div></nav><div class="nohit" hidden>没有包含这个词的章节，试试“胶囊”或“瓦”。</div>
+<div class="group"><h3>五　练习库与复核</h3>
+<a href="#files"><i>16</i><span>文件与模块清单</span><em aria-hidden="true"></em></a>
+<a href="#reference"><i>17</i><span>材质取样依据</span><em aria-hidden="true"></em></a>
+<a href="#proof"><i>18</i><span>SD 参数复编记录</span><em aria-hidden="true"></em></a>
+<a href="#version"><i>19</i><span>前后两版参数对照</span><em aria-hidden="true"></em></a>
+<a href="#plantqa"><i>20</i><span>植被导出检查</span><em aria-hidden="true"></em></a>
+</div></nav>
+<div class="nohit" hidden>没找到相关章节。试试“胶囊”或“灰瓦”。<button id="empty">清除搜索</button></div>
 </aside>
 <main id="book"><section id="start" ><div class="sub">跟练 / 01　UE 第三人称模板</div><h2>第一次按下播放键</h2><div class="deck">一　尺度和白盒　·　入门 · 搭第一段路</div><div class="text"><p>跟着做出一条可以实跑的路线。院门外有一段木板，推开着的两扇门把视线引向正房。走进院子，左手是晒架，右手是吊盘，尽头有两级浅台阶。走到屋里，松开前进键，回头看院门。</p>
-<p><img alt="同一处门楼在角色视角中的样子" src="run-gate.jpg" loading="lazy"><span class="explain">同一处门楼在角色视角中的样子</span></p>
-<div class="compare"><div class="stage"><img src="reference.jpg" alt="完成关卡"><img class="mask" src="white.jpg" alt="白盒初稿"><span></span></div><label>白盒<input aria-label="拖动比较白盒和实景" type="range" min="0" max="100" value="44">成品</label></div><h3>先决定从哪里开始</h3>
+<p><img alt="同一处门楼在角色视角中的样子" src="run-gate.jpg" loading="lazy" width="1024" height="576" decoding="async"><span class="explain">同一处门楼在角色视角中的样子</span></p>
+<div class="compare"><div class="stage"><img src="reference.jpg" alt="完成关卡" width="1024" height="691" decoding="async"><img class="mask" src="white.jpg" alt="白盒初稿" width="1024" height="692" decoding="async"><span></span></div><label>白盒<input aria-label="拖动比较白盒和实景" type="range" min="0" max="100" value="44">成品</label></div><h3>先决定从哪里开始</h3>
 <ul>
 <li><strong>只装了 UE</strong>　从下一段做起。先用立方体做门和台阶，再用<a href="Kit_Starter.zip" download="">一开间练习包</a>替换白盒。可以用 <a href="HC_Textures_1K.zip" download="">1K 练习贴图</a>练接材质，不需要先装 Designer。</li>
 <li><strong>想自己建模</strong>　做完白盒先看柱梁剖面，再跟着<a href="#bay">手搭一开间</a>。保留这份练习，与<a href="HarvestCourtyard.blend" download="">整院 Blender 文件</a>对照。</li>
@@ -179,13 +443,13 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 <li>点击视口左上角的 Perspective，切到 Top。两块前墙之间应该空出 130 厘米。回到透视视图，选中出生点按 F，右键加 WASD 调整视角。这是在移动编辑器相机。要移动角色，需要按下播放。</li>
 <li>从门外按 W，过最后一张晒架后轻点 D，朝右错开半米进入正房。屋里按住鼠标转身，看清院门再返回。若镜头突然贴背，先看有无横梁或看不见的碰撞盒。若走进屋就掉下去，打开碰撞显示，查地台是否真的阻挡 Pawn。</li>
 </ol>
-<p><img alt="门外、院心、屋内在平面上的关系" src="route.svg" loading="lazy"><span class="explain">门外、院心、屋内在平面上的关系</span></p>
+<p><img alt="门外、院心、屋内在平面上的关系" src="route.svg" loading="lazy" width="930" height="880" decoding="async"><span class="explain">门外、院心、屋内在平面上的关系</span></p>
 <h3>在完整工程里找到画面</h3>
 <p>在 Outliner 搜索 <code>HC_Reference</code>，对相机按右键选 <strong>Pilot</strong>。这时移动编辑器相机会一起移动相机，先观察，随后点左上角停止驾驶。按 G 隐藏编辑器小图标。视口宽高和参考不一致时两边会多出或裁掉一部分。院门眼高对应 <code>HC_Arrival</code>，院心为 <code>HC_Court</code>，仰看屋檐用 <code>HC_Under</code>，站在堂内回望用 <code>HC_Shop</code>。</p>
 <p>把练习图另存为 <code>L_Layout</code>。新阶段只在副本上改，材质实例也先复制。复制地图时，两张图仍然会引用同一个静态网格和同一份材质。</p></div>
 <label class="ck"><input type="checkbox" value="start"><span><strong>完成这一步</strong>　完成门外到门内的往返，能解释立方体中心与柱脚枢轴的区别。</span></label>
 <div class="chapnav"><a href="#head">← 全景</a><a class="go" href="#notes">对照图 · 找门和柱 →</a></div></section>
-<section id="notes" hidden><div class="sub">跟练 / 02　镜头、白盒和复用</div><h2>晒秋小院 · 制作笔记</h2><div class="deck">一　尺度和白盒　·　对照图 · 找门和柱</div><div class="text"><p>跟练目标很具体。从篱笆外起跑，穿过木门，经过两边的竹匾，抵达正房门槛，再回头看一眼。屋檐背面、晒架底和门杆接头都是玩家会看到的地方。</p>
+<section id="notes" hidden><div class="sub">跟练 / 02　镜头、白盒和复用</div><h2>制作笔记</h2><div class="deck">一　尺度和白盒　·　对照图 · 找门和柱</div><div class="text"><p>跟练目标很具体。从篱笆外起跑，穿过木门，经过两边的竹匾，抵达正房门槛，再回头看一眼。屋檐背面、晒架底和门杆接头都是玩家会看到的地方。</p>
 <h3>01　先在图上找落脚点</h3>
 <p>原图为横幅，2433 × 1642。只把同一深度的尺寸互相比较。门楼夹着两块远处的格扇，门楼柱距在图上约 518 像素，正房三间加起来约 960 像素。如果直接按两者的像素比建模，门会接近半栋房子宽。</p>
 <ol>
@@ -204,8 +468,8 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 <li>以人物脚底为准，从门外、门内、檐前、回看四处取图。先沿中心线走，再贴着两侧走。用同一个角色、同一组输入检查地面、道具和跟随镜头。</li>
 </ul>
 <h3>03　白盒为什么拍成一片黑</h3>
-<p><img alt="白盒首轮" src="first.jpg" loading="lazy">
-<span class="explain">白盒首轮</span><img alt="保持机位，更改光线" src="white.jpg" loading="lazy"><span class="explain">保持机位，更改光线</span></p>
+<p><img alt="白盒首轮" src="first.jpg" loading="lazy" width="1024" height="692" decoding="async">
+<span class="explain">白盒首轮</span><img alt="保持机位，更改光线" src="white.jpg" loading="lazy" width="1024" height="692" decoding="async"><span class="explain">保持机位，更改光线</span></p>
 <p>这是同一张 UE 白盒。首轮能看见天，但在檐下很难分清三个开间。先查相机是否跟着位置改变亮度，再看太阳方向和填充。</p>
 <ol>
 <li>选中 Post Process Volume，勾选 Infinite Extent (Unbound)。在 Exposure 中勾选 Min EV100、Max EV100 并填同一个数。若项目使用的是亮度版本，先核对项目中默认的自动曝光范围选项。这里的起点是 EV100 1.35。</li>
@@ -213,18 +477,18 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 <li>回到曝光，设成 −0.75。另加不投影、低镜面强度的冷色方向补光，强度 1.35 lux，关闭此灯的 Atmosphere Sun Light。它用来让檐下的形体显出来。挨个关闭补光、恢复原曝光，比较是哪项让门洞明暗发生变化。</li>
 <li>比较同一块区域。两张 1824 × 1232 图的窗位中位亮度为 1.9 和 76.6，门内为 1.1 和 49.4。数值是显示图灰度，取值范围 0–255。两轮之间光照和曝光一起调过，不能据此把差别归给某一盏灯。</li>
 </ol>
-<p><img alt="门外眼高" src="in.jpg" loading="lazy"><span class="explain">门外眼高</span></p>
+<p><img alt="门外眼高" src="in.jpg" loading="lazy" width="1024" height="692" decoding="async"><span class="explain">门外眼高</span></p>
 <h3>04　先查一榀，再查四榀</h3>
-<p><img alt="四榀梁架" src="bent.jpg" loading="lazy">
-<span class="explain">四榀梁架</span><img alt="沿柱网看椽檩" src="side.jpg" loading="lazy"><span class="explain">沿柱网看椽檩</span></p>
+<p><img alt="四榀梁架" src="bent.jpg" loading="lazy" width="1024" height="683" decoding="async">
+<span class="explain">四榀梁架</span><img alt="沿柱网看椽檩" src="side.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">沿柱网看椽檩</span></p>
 <p>门口朝正房为 X 正向。前后柱轴放在 X=1110 与 1790，沿 Y 依次排在 −438、−108、222、552。柱础高 25。三段 330 的开间是轴线之间的距离，墙片用两根柱子之间的净宽。屋脊 X=1450，前檐 X=1020。前坡在水平方向上每走 100 升 69。</p>
 <p>椽底在前檐为 Z=295。前排柱正上方，椽底为 295 + 90 × 0.69 = 357.1。圆檩半径为 13，保持水平位置时，檩心标高为 357.1 − 13 × √(1+0.69²)，约 341.31。再减 13 得到梁顶。只把檩心下移一个半径，木头会咬进斜面里。</p>
-<p><img alt="仰看屋底" src="bottom.jpg" loading="lazy"><span class="explain">仰看屋底</span></p>
+<p><img alt="仰看屋底" src="bottom.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">仰看屋底</span></p>
 <p>在 Blender 中选一根柱，按 Alt+D 做关联复制。从最左榀往右复制时沿 Y 输入 −3.30 m。这里 Blender 的 Y 与 UE 的 Y 方向相反。进入编辑模式试着改原柱顶端，检查副本有没有一起变。撤销这次试改。想做一根单独朽坏的柱，先将它的网格设成单用户。把檐口的收边和中段分开，一处缺瓦需要更换首排时，整片屋脊不应跟着变。</p>
-<p><img alt="外檐" src="join.jpg" loading="lazy">
-<span class="explain">外檐</span><img alt="正房" src="front.jpg" loading="lazy"><span class="explain">正房</span></p>
+<p><img alt="外檐" src="join.jpg" loading="lazy" width="1024" height="683" decoding="async">
+<span class="explain">外檐</span><img alt="正房" src="front.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">正房</span></p>
 <h3>05　把晒场让给人走</h3>
-<p><img alt="侧上方检查，从院门看到正房" src="plan.jpg" loading="lazy"><span class="explain">侧上方检查，从院门看到正房</span></p>
+<p><img alt="侧上方检查，从院门看到正房" src="plan.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">侧上方检查，从院门看到正房</span></p>
 <p>上图在 Blender 中隐去地形。点击<a href="#props">晒匾、绑绳和三脚架练习</a>查看制作过程。把中心线两侧各 75 厘米标成保留带。逐一查立架、木条、箩筐的底和吊盘支脚。几何检查一开始发现了 14 组非预期接触和室内 8 只浮匾，复查时按支承面的实际高度重新摆放。换成别的桌子后，重算桌高，别沿用这一版坐标。</p></div>
 <label class="ck"><input type="checkbox" value="notes"><span><strong>完成这一步</strong>　用同一机位复查门宽、檐高和脊线，再顺着路线从低处仰看一次。</span></label>
 <div class="chapnav"><a href="#start">← 入门 · 搭第一段路</a><a class="go" href="#frame">木构 · 力从哪里传 →</a></div></section>
@@ -260,7 +524,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </div><p><strong>屋顶怎么选？</strong> 站到短边，也就是山墙一侧，看沿屋脊方向的檩木有没有伸到墙外。檩木挑出，两坡随之盖过山墙，可按<a href="https://www.dpm.org.cn/lemmas/244118.html" target="_blank" rel="noopener noreferrer">悬山顶</a>处理。屋顶端部与山墙齐平，可按<a href="https://www.dpm.org.cn/lemmas/241417.html" target="_blank" rel="noopener noreferrer">硬山式顶</a>处理。本例取前一种，给伸出的檩头加一道顺坡的博风板来遮护。两种构造的侧边差异可对照<a href="https://www.dpm.org.cn/Uploads/pdf/1600/T00012_00.pdf#page=1" target="_blank" rel="noopener noreferrer">故宫博物院屋顶图解，第 12 页</a>。前檐向院内挑出多远，单凭这一点无法区分两种屋顶。</p>
 <h3>2　先搭一榀，再沿面宽复制</h3>
 <p>面对正房，左右叫面宽，前后叫进深。沿进深切一刀，看到的一整组柱和梁架叫一榀。这里选用抬梁式的简化做法，方便中间留出敞开的门洞。想比较穿斗式如何用较密的柱直接承檩，可看<a href="https://jianzhushi.gdut.edu.cn/zgjzs/zggdjztz/xl.htm" target="_blank" rel="noopener noreferrer">广东工业大学《中国建筑史》木构架部分</a>和<a href="https://lhsr.sh.gov.cn/jnylwh/20211109/af7c050aa8744856b47790e4ad79a3cd.html" target="_blank" rel="noopener noreferrer">上海市绿化和市容管理局的构件图解</a>。</p>
-<p><img alt="自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。" src="timber-section.svg" loading="lazy"><span class="explain">自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。</span></p>
+<p><img alt="自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。" src="timber-section.svg" loading="lazy" width="1180" height="660" decoding="async"><span class="explain">自绘屋架示意。左图展示前后两柱、层叠梁架和五根檩，右图展示筒瓦覆盖板瓦接缝。</span></p>
 <ol>
 <li><strong>定柱脚。</strong> 在台基顶面画前后两点，各放一块石础，再让木柱底面坐上石础的平顶。侧视能看到一小圈石肩，柱脚不会陷进地砖。柱础取平、传力和隔潮的实物例子见<a href="https://www.dpm.org.cn/Uploads/File/2023/02/15/u63ec3cb1a5b6d.pdf#page=8" target="_blank" rel="noopener noreferrer">《故宫博物院院刊》奉先殿柱顶测绘</a>。这处官式实例只用来读承接关系。</li>
 <li><strong>搭进深方向的梁。</strong> 先把大梁两端架在前后柱头上。按图在梁背立两根短柱，支起较短的上层梁。上层梁中央再托一根短柱。分别在大梁两端、上层梁两端和最上面的短柱顶标出五个檩位。把全套梁柱编成一组，轴心放在前柱轴线与台基顶面的交点。</li>
@@ -351,8 +615,8 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 <div class="chapnav"><a href="#notes">← 对照图 · 找门和柱</a><a class="go" href="#bay">手搭一开间 →</a></div></section>
 <section id="bay" hidden><div class="sub">跟练 / 04　Blender → UE</div><h2>不用脚本，从一榀木架搭出第一间房</h2><div class="deck">二　建模和组装　·　手搭一开间</div><div class="text"><p>这一课只做正房最左边的一间。最后按下 UE 的播放键，角色能从侧面跑进檐下，走到窗前停住，再从另一侧跑出去。中间保留一扇真正挖空的窗，仰头可以顺着椽子找到托住它的圆檩。</p>
 <p><strong>一榀</strong>是一组前后柱和上面的梁架。从侧面看，它像一幅房屋剖面。沿屋脊摆第二榀，两榀轴线之间就是<strong>一开间</strong>。下面两张图取自成品，可以先数一数四榀之间有几间，再看有多少根圆木沿屋脊的方向摆放。</p>
-<p><img alt="成品拆开墙面后，可见支撑屋顶的四榀木架" src="bent.jpg" loading="lazy">
-<span class="explain">成品拆开墙面后，可见支撑屋顶的四榀木架</span><img alt="从侧面分辨横跨两榀的檩和顺着坡铺的椽" src="side.jpg" loading="lazy"><span class="explain">从侧面分辨横跨两榀的檩和顺着坡铺的椽</span></p>
+<p><img alt="成品拆开墙面后，可见支撑屋顶的四榀木架" src="bent.jpg" loading="lazy" width="1024" height="683" decoding="async">
+<span class="explain">成品拆开墙面后，可见支撑屋顶的四榀木架</span><img alt="从侧面分辨横跨两榀的檩和顺着坡铺的椽" src="side.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">从侧面分辨横跨两榀的檩和顺着坡铺的椽</span></p>
 <p>这间游戏建筑是依据参考图推演的。柱网、梁高、檩径、屋坡、窗洞和贴图尺度取自晒秋小院工程。练习保留两侧和背面开敞，简化柱础轮廓、墙端收口、斜撑与瓦口，用整坡顶面试瓦纹。成品另有山墙、窗扇、离地 18 厘米的室内石台、分段瓦垄和屋脊。想先认构件，可以看<a href="#frame">木构剖面与实物依据</a>。</p>
 <h3>1　设好单位，在空文件里放下第一块垫石</h3>
 <ol>
@@ -537,7 +801,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </tbody>
 </table>
 </div><p><strong>过关</strong>　从屋底看，第一根和最后一根椽的中心 Y=60、−390，中心距为 30。椽底从前檐 Z=295 升到屋脊 Z=591.7，顶层最高处为 Z=611.2。切回小键盘 <code>1</code>，放大看圆檩与斜线的接触处。若只有脊檩悬空，核对脊下短柱高 117.3 和檩心高 575.906。</p>
-<p><img alt="成品从檐下向上看，椽子与望板之间的关系" src="bottom.jpg" loading="lazy"><span class="explain">成品从檐下向上看，椽子与望板之间的关系</span></p>
+<p><img alt="成品从檐下向上看，椽子与望板之间的关系" src="bottom.jpg" loading="lazy" width="1024" height="683" decoding="async"><span class="explain">成品从檐下向上看，椽子与望板之间的关系</span></p>
 <h3>6　给板瓦定方向，再复制后坡</h3>
 <p>一张<a href="#designer">灰瓦四方连续贴图</a>覆盖 240 × 240 厘米，沿檐有 8 垄。此处檐宽 480，所以 U 要走 2 次。瓦片顺着斜坡流水，坡长要用 <code>√(430² + 296.7²) = 522.428</code>，V 走 <code>522.428 ÷ 240 = 2.176783</code> 次。如果按水平投影 430 算，瓦就会被顺坡拉长。</p>
 <ol>
@@ -1079,7 +1343,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 <label class="ck"><input type="checkbox" value="seam"><span><strong>完成这一步</strong>　能找出檩下、檩两侧和椽底三种可能的缝隙。</span></label>
 <div class="chapnav"><a href="#kit">← 拆出一个可用模块</a><a class="go" href="#props">晒匾、绑绳和吊盘 →</a></div></section>
 <section id="props" hidden><div class="sub">跟练 / 07　圆匾与三脚架</div><h2>先做一只晒匾，再搭出一院晒货</h2><div class="deck">二　建模和组装　·　晒匾、绑绳和吊盘</div><div class="text"><p>从院门跑进来，最先经过的是人腰高的架子。这个距离能看见匾底、绳结和横条之间的空隙。先把一个空匾放稳，再换晒物，最后复制架子，比从一开始摆满院子更容易排查悬空。</p>
-<p><img alt="原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。" src="set02.jpg" loading="lazy"><span class="explain">原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。</span></p>
+<p><img alt="原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。" src="set02.jpg" loading="lazy" width="1024" height="658" decoding="async"><span class="explain">原创道具的 Blender 造型检查。左侧是三层立架和长晒架，中间是挂鱼与三脚吊盘，右侧是布封陶罐和编筐。</span></p>
 <p>上图用 Blender 4.5、纯色材质和两盏面光检查造型。它把 14 件原型集中展示，实际场景的灯光与贴图另看 UE 实机画面。照片中的圆匾、浅色晒货、黄色晒货、红色晒货、深色晒货和局部遮挡能看清。圆匾内部的做法、三脚架背后那条腿和作物品种是这次的设计推断。晒匾与木架的使用方式可对照<a href="http://ent.people.com.cn/n1/2024/0826/c1012-40305757.html" target="_blank" rel="noopener noreferrer">篁岭晒秋的现场记录</a>和<a href="https://www.xinhuanet.com/politics/2018-09/23/c_129959399.htm" target="_blank" rel="noopener noreferrer">新华社皖南晒场报道</a>。</p>
 <h3>第一步　把可以替换的东西拆开</h3>
 <p>这组道具按厘米制作，原点放在每件道具底部的中心。局部 X 轴指向正房，Y 轴朝画面右边，Z 轴朝上。表中的名称是脚本传给导出器的名称。在 UE 内容浏览器里按名称中间的英文搜索即可。</p>
@@ -1285,7 +1549,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </div><p>Blender 4.5 将 121 个道具实例分别和已放置的建筑、栅栏、棚架及其他道具比较。检测出的 83 组接触里，58 组是架面或屋内地面的正常承托，25 组是散粒与谷堆、散粒之间的交叠。离地的 58 件都能从底部命中支承面。庭院地面按 Z=0 计算，未计后加的景观和植被。以上数据只说明这一批摆位，通道还需要用实际角色和镜头验证。</p></div>
 <label class="ck"><input type="checkbox" value="aisle"><span><strong>完成这一步</strong>　量清最靠近通道的杆脚和器皿。移动任何一件之后重新核查。</span></label>
 <div class="chapnav"><a href="#props">← 晒匾、绑绳和吊盘</a><a class="go" href="#designer">SD · 瓦、木、泥 →</a></div></section>
-<section id="designer" hidden><div class="sub">跟练 / 09　Substance 3D Designer</div><h2>晒场小院 · 从一片灰瓦学会做三套材质</h2><div class="deck">三　材质和地表　·　SD · 瓦、木、泥</div><div class="text"><p>在屋脊上方拍一张图，再从院门仰拍一张。第一张主要看成片瓦垄是否连续，第二张却能看见瓦口内壁。两张图提示我们怎样分工。用模型留住边缘和遮挡，用 Designer 做坡面上的大片重复，再把地面接触位置交给 UE。</p>
+<section id="designer" hidden><div class="sub">跟练 / 09　Substance 3D Designer</div><h2>从一片灰瓦学会做三套材质</h2><div class="deck">三　材质和地表　·　SD · 瓦、木、泥</div><div class="text"><p>在屋脊上方拍一张图，再从院门仰拍一张。第一张主要看成片瓦垄是否连续，第二张却能看见瓦口内壁。两张图提示我们怎样分工。用模型留住边缘和遮挡，用 Designer 做坡面上的大片重复，再把地面接触位置交给 UE。</p>
 <p>本节用 <strong>Substance 3D Designer 15.1.0</strong> 编译和导出。三张原生母图只依赖 Designer 内置库，不需要外部照片。文件中的数字是为这个院子选的游戏尺度，不代表古建定制。先看<a href="#reference">实物取样和取舍</a>。</p>
 <div class="overflow"><table>
 <thead>
@@ -1328,9 +1592,9 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </thead>
 <tbody>
 <tr>
-<td><img alt="青灰瓦的底色" src="roof-basecolor.png" loading="lazy"></td>
-<td><img alt="顺长轴的旧木底色" src="wood-basecolor.png" loading="lazy"></td>
-<td><img alt="硬土地面的底色" src="earth-basecolor.png" loading="lazy"></td>
+<td><img alt="青灰瓦的底色" src="roof-basecolor.png" loading="lazy" width="512" height="512" decoding="async"></td>
+<td><img alt="顺长轴的旧木底色" src="wood-basecolor.png" loading="lazy" width="512" height="512" decoding="async"></td>
+<td><img alt="硬土地面的底色" src="earth-basecolor.png" loading="lazy" width="512" height="512" decoding="async"></td>
 </tr>
 <tr>
 <td><a href="roof-height.png">看高度</a> · <a href="roof-normal_dx.png">看 DX 法线</a></td>
@@ -1349,7 +1613,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </ol>
 <p>刚才三个操作分别改变了排数、叠口和默认值。后面每次只改一个量，保留同样的 UV、相机和光线，才容易判断哪一层出了问题。</p>
 <h3>第一课 · 灰瓦，先做剖面</h3>
-<p><img alt="屋面各阶段的实渲中间图和连接关系" src="roof-flow.svg" loading="lazy"><span class="explain">屋面各阶段的实渲中间图和连接关系</span></p>
+<p><img alt="屋面各阶段的实渲中间图和连接关系" src="roof-flow.svg" loading="lazy" width="1080" height="1000" decoding="async"><span class="explain">屋面各阶段的实渲中间图和连接关系</span></p>
 <h4>跟着 01 和 02 框搭出一垄</h4>
 <ol>
 <li>在图的空白处按空格搜索 <strong>Gradient Linear 1</strong>。一条渐变代表从一端走到另一端。用 <strong>Transformation 2D</strong> 转 90°，使变化沿 U 横穿屋面。</li>
@@ -1389,7 +1653,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </ul>
 <p><strong>上模型</strong>。筒瓦中心在 U = (i + 0.5) ÷ 8，i 从 0 到 7。第一垄宽亮带的中心离左边 15 cm。若一个可复用屋面模块宽 120 cm，它应占 0.5 个 U 周期，刚好排 4 垄。相邻模块从上块的终点接着走。V 用顺坡弧长除以 240 cm，避免屋檐弯起处突然变密。靠近檐头、垂脊和屋脊单独收边，实体瓦口中心与上方亮带逐垄对齐。</p>
 <h3>第二课 · 旧木，把纹理顺到构件上</h3>
-<p><img alt="从年轮和节眼到可平铺木材的实渲节点路径" src="wood-flow.svg" loading="lazy"><span class="explain">从年轮和节眼到可平铺木材的实渲节点路径</span></p>
+<p><img alt="从年轮和节眼到可平铺木材的实渲节点路径" src="wood-flow.svg" loading="lazy" width="1080" height="1000" decoding="async"><span class="explain">从年轮和节眼到可平铺木材的实渲节点路径</span></p>
 <p><strong>先给两根梁做试片。</strong> 取一根 4 m 横梁和一根 3 m 竖柱。把两者的长轴都展开到 U，横梁 U 跨 2，竖柱 U 跨 1.5。纹理本身没有板缝，可以共用。板与板之间的分割、转折、端面和倒角仍靠模型处理。近景木材横断面需要单独处理年轮，这套长纹不含端纹图。</p>
 <ol>
 <li><strong>01 木节</strong>用 Tile Generator 的钟形图案疏密地排开。对同一张木节图沿 V 分别偏移 +0.0048 和 −0.0048，再取有正负的差，映射到中灰附近。中灰处不推，亮暗两侧将木纹向相反方向挪开。</li>
@@ -1400,7 +1664,7 @@ h1,h2,h3,h4{line-height:1.42;letter-spacing:.02em}h1{font:700 clamp(38px,4.7vw,6
 </ol>
 <p><strong>检查</strong>。若木板出现横向环纹，先看 UV 长轴。若整个木棚都有一条笔直的黑缝，排查是否把整套分板材质又贴到了单板上。木节按固定间距重复时，可给不同木件添加沿 U 的相位偏移，同一根贯通木梁要保持连续。</p>
 <h3>第三课 · 院地，先看两层高度再铺粉土</h3>
-<p><img alt="土床、碎砾、压实层和浮尘遮罩的节点关系" src="earth-flow.svg" loading="lazy"><span class="explain">土床、碎砾、压实层和浮尘遮罩的节点关系</span></p>
+<p><img alt="土床、碎砾、压实层和浮尘遮罩的节点关系" src="earth-flow.svg" loading="lazy" width="1080" height="1000" decoding="async"><span class="explain">土床、碎砾、压实层和浮尘遮罩的节点关系</span></p>
 <ul>
 <li><strong>01 土床</strong>用 Perlin Noise 和 Clouds 2 摆出大尺度的缓起伏。把它映射到一个 3 m 的正方形。若只观察 10 cm 的局部，很难判断大块分布是否重复。</li>
 <li><strong>02 土块</strong>用两档 Cells 3 形成疏密不同的土皮。要保留开阔平整的晒场，所以只在云斑选中的区域出现深碎边。将 <code>Crust</code> 从 0.43 改到 0 可检查它对地面的贡献。</li>
@@ -1477,7 +1741,7 @@ mask = u * u * WoodOnly
 <div class="chapnav"><a href="#aisle">← 排错 · 让开通道</a><a class="go" href="#weather">UE · 距离与积污 →</a></div></section>
 <section id="weather" hidden><div class="sub">跟练 / 10　材质节点与计算练习</div><h2>在 UE 里做柱脚积污、门口湿泥和远处法线衰减</h2><div class="deck">三　材质和地表　·　UE · 距离与积污</div><div class="text"><p class="insight">先用 <a href="distance-lab.html">距离计算器</a> 拖动三个滑块，随后返回这页连节点。这里从初版数值起步，<a href="#version">最终值见对照表</a>。</p><p>从院门跑到晒架旁，门柱根部的暗色应该停在原地，地上的湿斑也应留在原处。随着相机后退，原本清晰的纹理可以逐渐变柔。这三种变化各自需要一种距离。</p>
 <p>以下讲解对应 <strong>HarvestCourtyard</strong> 的两个父材质和创建实例时的参数。参考图只告诉我们画面看起来怎样，无法证明原作内部使用了哪种算法。文中的数值例子已按本案例公式复算，其中设为 0.5 的贴图采样是为了方便手算，不能当作实景截图的像素读数。</p>
-<p><img alt="三种距离的 UE 材质节点连线图" src="distance.svg" loading="lazy"><span class="explain">三种距离的 UE 材质节点连线图</span></p>
+<p><img alt="三种距离的 UE 材质节点连线图" src="distance.svg" loading="lazy" width="1300" height="1530" decoding="async"><span class="explain">三种距离的 UE 材质节点连线图</span></p>
 <p><a href="distance.svg">放大查看中文连线图</a></p>
 <h3>准备一根门柱和一块地面</h3>
 <p>在内容浏览器打开 <code>内容 / Harvest / Materials</code>。双击材质实例，看 Details 里的 Parent，沿着父级打开节点图。用查找功能定位表内参数。父材质决定计算方式，实例负责给同一套计算指定贴图和参数。</p>
@@ -1757,7 +2021,7 @@ S = S * lerp(1, 0.28, wet)
 <div class="chapnav"><a href="#designer">← SD · 瓦、木、泥</a><a class="go" href="#ground">UE · 画一张控制图 →</a></div></section>
 <section id="ground" hidden><div class="sub">跟练 / 11　R、G、B、A 分工</div><h2>在 UE 里画出晒场的脚印、撒粮和地边</h2><div class="deck">三　材质和地表　·　UE · 画一张控制图</div><div class="text"><p>站在门口，向前走几米。地上的谷粒应该围着粮堆散开，路面应在常走的位置变得平顺，靠近栅栏的边缘才逐渐发绿。把这些痕迹全画进一张反复平铺的泥土底色，走三米就会再看到同一堆谷粒。</p>
 <p>这个院子给泥土和使用痕迹分配了两套坐标。<strong>小尺度土纹按模型 UV 平铺，大尺度痕迹按世界坐标只铺一次。</strong> 以下按本案例实际建图和组件绑定讲解。参考图提供的是画面目标，无法据此确认原作的材质算法。</p>
-<p><img alt="世界坐标投影和四个通道的实际灰度图" src="ground.svg" loading="lazy"><span class="explain">世界坐标投影和四个通道的实际灰度图</span></p>
+<p><img alt="世界坐标投影和四个通道的实际灰度图" src="ground.svg" loading="lazy" width="1300" height="1330" decoding="async"><span class="explain">世界坐标投影和四个通道的实际灰度图</span></p>
 <p><a href="ground.svg">放大查看四个通道</a></p>
 <h3>第一步 · 先找对脚下的材质</h3>
 <ol>
@@ -2019,7 +2283,7 @@ Normal = lerp((0,0,1), NormalDX, S)
 <li>从主干逐级打开。<strong>Branch</strong> 会长出有截面的木质部。<strong>Frond</strong> 是顺着一根轴弯曲的片，可以表现短枝。<strong>Leaf Mesh</strong> 挂叶簇。旧树库里一个 Spine 能同时承担木质和枝片，图中的第 3 号恰好如此。第 4 号只承托枝片，不能再算一层实体木枝。</li>
 <li>没有现成模型时，在新建的 Games 工程中依次加一根主干、一级 Branch、只保留脊线的子枝和一组 Frond。用自己的透明枝叶材质和叶簇网格绑定到母枝，先看一组三维分叉，再增加数量。用透明卡片时，片根应对着枝端，避免将贴图中心当成叶柄。</li>
 </ol>
-<p><img alt="山杨的生成器、枝片和叶簇如何连接" src="branch-support.svg" loading="lazy"><span class="explain">山杨的生成器、枝片和叶簇如何连接</span></p>
+<p><img alt="山杨的生成器、枝片和叶簇如何连接" src="branch-support.svg" loading="lazy" width="1060" height="568" decoding="async"><span class="explain">山杨的生成器、枝片和叶簇如何连接</span></p>
 <p><strong>First 和 Last 量的是各自母枝的长度比例。</strong> 一级枝的 First 为 0.285，表示从主干弧长约 28.5% 开始长侧枝。二级枝的 First 为 0.60 时，沿刚才那根侧枝重新起算。把两者都当作相对地面的高度会让叶团挤到错误位置。<a href="https://docs.unity.com/en-us/speedtree-modeler/10/create-open-or-save-files" target="_blank" rel="noopener noreferrer">Modeler 文件与增量保存</a>介绍了怎样保留多个副本。</p>
 <h3>3　用山杨学会一次只改一个问题</h3>
 <p>下面是这次旧工程里的真实参数。长度和尺寸保留源工程读数，<strong>不等于 UE 厘米数</strong>。不同模板的缩放、单位、曲线和分段会改变结果。教学时先抄变化方向，最后对照自己的网格测量值。</p>
@@ -2079,7 +2343,7 @@ Normal = lerp((0,0,1), NormalDX, S)
 </table>
 </div><p>宽高比取实际导出轴对齐包围盒的较大水平跨度除以总高度。树冠空隙另测。复现时在每一步保存一个后缀，按同一相机重新导出。若 G 已满足自己的镜头，可以停在 G，省下 3,303 面。</p>
 <h3>4　树叶像细线，先转一圈</h3>
-<p><img alt="山杨与窄冠杨四个方位下的叶片覆盖率对照" src="canopy-turn.svg" loading="lazy"><span class="explain">山杨与窄冠杨四个方位下的叶片覆盖率对照</span></p>
+<p><img alt="山杨与窄冠杨四个方位下的叶片覆盖率对照" src="canopy-turn.svg" loading="lazy" width="1060" height="610" decoding="async"><span class="explain">山杨与窄冠杨四个方位下的叶片覆盖率对照</span></p>
 <p>右树的两条叶片路径一条接一级枝，另一条接二级枝。初版在画面上几乎只剩枝干。先改 Up、Right 仍然没有改善。检查后发现两条路径都使用平卡，在本次静态网格里几乎平躺。</p>
 <p>在叶片生成器里找到几何绑定，给两条路径都换上同一张三翼网格 <strong>Tri-Foil</strong>，复用原叶图，保留原本的叶柄位置。这个旧工程中网格标识为 6，你的工程应按名称和形状选择。另存一版，再从正面、45°、侧面和 135° 各看一次。三翼形会增加遮罩重叠，只给画面里有明显轮廓的几株使用。成片山林换远景变体。</p>
 <p><strong>自己动手测一次。</strong> 将网格以地面到树梢 300 像素的高度正交投影，只显示带遮罩的面。把透明度大于 0.30 的像素记成 1，其余记成 0。裁到有叶片的最小外接矩形，用 1 的像素数除以该矩形的总像素数。轮廓很稀时，再看空洞位置和梢端完整性。这个百分比描述投影覆盖，不能当作 GPU 耗时。<a href="https://docs.unity.com/en-us/speedtree-modeler/10/leaf-generator-properties" target="_blank" rel="noopener noreferrer">旧叶片属性</a>和<a href="https://docs.unity.com/en-us/speedtree-modeler/10/leaf-mesh-generator-properties" target="_blank" rel="noopener noreferrer">新版 Leaf Mesh 属性</a>的面板命名有所不同。</p>
@@ -2162,7 +2426,7 @@ Normal = lerp((0,0,1), NormalDX, S)
 </ol>
 <p>本次 UE 5.9 使用传统 <code>FbxFactory</code>，启用 <code>Convert Scene</code> 和 <code>Convert Scene Unit</code>。默认 Interchange 界面的选项名称可能不同。复现时以轴向、尺寸、UV 和材质槽结果为准。案例的 Fab 静态网格放在 <code>/Game/Harvest/Fab</code>，SpeedTree 导出的静态网格放在 <code>/Game/Harvest/Foliage</code>，均以 <code>SM_HC_</code> 开头。</p>
 <h3>3　先把花岗岩和草的材质做对</h3>
-<p><img alt="硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图" src="ue-foliage-map.svg" loading="lazy"><span class="explain">硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图</span></p>
+<p><img alt="硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图" src="ue-foliage-map.svg" loading="lazy" width="1120" height="610" decoding="async"><span class="explain">硬表面 ORM 通道与双面叶片透明度在材质编辑器里的连接图</span></p>
 <h4>3.1　花岗岩有三张图</h4>
 <p>双击纹理检查通道。需要修改时先保存再打开材质。颜色图 <code>T_Fab_Granite_BC</code> 的 <strong>sRGB</strong> 开启。法线 <code>T_Fab_Granite_N</code> 选 <strong>Normalmap</strong> 压缩，关闭 sRGB。本例的原始 glTF 法线使用 +Y，UE 端勾选一次 <strong>Flip Green Channel</strong>。已经转换成 DirectX 的图保持原样。看不准时，先让光线擦过石面，检查凸棱的亮暗与网格轮廓是否一致。</p>
 <p>打包图 <code>T_Fab_Granite_ORM</code> 选 <strong>Masks</strong> 压缩，关闭 sRGB。在纹理编辑器里逐一开关 R、G、B。凹处通常在 R 偏暗，G 决定高光宽窄，普通岩石的 B 应接近黑。这里的 <strong>ORM</strong> 与教程里 Substance Designer 自制的 <strong>RMAH</strong> 顺序不同。后者从 R 到 A 依次是粗糙度、金属度、环境遮蔽、高度。换来历不明的图先核对通道说明。</p>
@@ -2357,7 +2621,7 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <p><strong>本轮离线复核范围。</strong> 对照组装时的几何和摆放表，729 株近院草本与受检建筑、道具、铺板、石头和树干共 443 个对象，没有检出三角形相交或根点误入所划保留区。101 株乔灌木与受检建筑、道具及近处石头、铺板也未检出相交。这里按静态叶片卡片的几何边界计算，允许植物互相交叠。远景树、麦田、地表埋根及运行时风动不在这次相交检查内。换模型、挪墙或启用风后要重做检查。</p></div>
 <label class="ck"><input type="checkbox" value="fab"><span><strong>完成这一步</strong>　草根贴地，格栅和台阶没有冒叶。能查到一种植被实例的准确数量。</span></label>
 <div class="chapnav"><a href="#trees">← SpeedTree · 生成树</a><a class="go" href="#light">UE · 从院外调到屋里 →</a></div></section>
-<section id="light" hidden><div class="sub">跟练 / 14　固定曝光、方向光、反光</div><h2>用同一台相机把光调稳</h2><div class="deck">四　植被、布光和实跑　·　UE · 从院外调到屋里</div><div class="text"><p><img alt="院门斜俯，成品的曝光和色调" src="reference.jpg" loading="lazy"><span class="explain">院门斜俯，成品的曝光和色调</span></p>
+<section id="light" hidden><div class="sub">跟练 / 14　固定曝光、方向光、反光</div><h2>用同一台相机把光调稳</h2><div class="deck">四　植被、布光和实跑　·　UE · 从院外调到屋里</div><div class="text"><p><img alt="院门斜俯，成品的曝光和色调" src="reference.jpg" loading="lazy" width="1024" height="691" decoding="async"><span class="explain">院门斜俯，成品的曝光和色调</span></p>
 <p>先在视口按 G，关掉图标。把一台相机固定在门外斜上方，再放一台在人眼高度。每次只改一个因素，回到这两个视角。教程图来自 UE 关卡的固定相机截图，游戏角色截图另作标记。下表给的是这张地图的起点，换天空贴图、色调映射或渲染器后要重测。</p>
 <h3>先把画面里的三个明度层次分开</h3>
 <ol>
@@ -2368,11 +2632,11 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <li>在 Exponential Height Fog 里设置 Fog Density 0.21，Fog Height Falloff 0.098，Start Distance 1870 cm。雾的 Actor 高度是 240 cm。Fog Inscattering Luminance 线性 RGB 约 (0.047, 0.326, 0.766)。拉开起雾距离，能让屋檐保留清楚的边线，同时让远处崖壁比檐口浅。末尾添加 Volumetric Cloud。在集显上练习时先隐藏它。</li>
 <li>最后再用后期。全局 Saturation 的总量是 0.727，Gain 的 RGB 是 (1, 0.992, 1.035)，Vignette Intensity 0.32，Bloom Intensity 0.22。不要把线性小数当成 8 位十六进制颜色输入。若调不出相同颜色，先查相机是否有额外的后期覆盖。</li>
 </ol>
-<p><img alt="第一轮上色，瓦顶发白且木柱阴影太浅" src="initial.jpg" loading="lazy"><span class="explain">第一轮上色，瓦顶发白且木柱阴影太浅</span></p>
-<p><img alt="第二轮犹如黄昏，檐下信息不足" src="dusk.jpg" loading="lazy"><span class="explain">第二轮犹如黄昏，檐下信息不足</span></p>
+<p><img alt="第一轮上色，瓦顶发白且木柱阴影太浅" src="initial.jpg" loading="lazy" width="1024" height="692" decoding="async"><span class="explain">第一轮上色，瓦顶发白且木柱阴影太浅</span></p>
+<p><img alt="第二轮犹如黄昏，檐下信息不足" src="dusk.jpg" loading="lazy" width="1024" height="692" decoding="async"><span class="explain">第二轮犹如黄昏，檐下信息不足</span></p>
 <p>初次上色，固定画面内的屋面小框 RGB 中位数是 166、176、195。第二次变成 47、69、110。参考对应处约 69、79、106。取样框是整幅图宽度的 50% 到 78%，高度的 23% 到 39%。它只检测一小块总体明暗。把屋顶调到一样亮，也不能保证屋面搭接、瓦口的宽度和高光走向正确。</p>
 <h3>从屋脊看到瓦口</h3>
-<p><img alt="站到屋面侧上方看浅叠口和补瓦处" src="ridge.jpg" loading="lazy"><span class="explain">站到屋面侧上方看浅叠口和补瓦处</span></p>
+<p><img alt="站到屋面侧上方看浅叠口和补瓦处" src="ridge.jpg" loading="lazy" width="1024" height="691" decoding="async"><span class="explain">站到屋面侧上方看浅叠口和补瓦处</span></p>
 <p>坡度是每前进 100 厘米升 69 厘米。20 厘米顺坡距离在平面只走约 16.46 厘米。若直接沿水平轴每隔 20 厘米加一个叠口，越靠近屋脊，贴图和模型就越错位。</p>
 <ol>
 <li>先做一段 30 cm 宽的瓦垄。按曲面横断面做出沟底、过渡和高起的筒瓦。把 U 朝屋檐方向展，V 顺坡朝下。</li>
@@ -2380,10 +2644,10 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <li>8 垄做成一件，檐口要露出底灰的地方单独转回 1 垄。前檐连续 10 件短瓦从基线向上切回 12、23、31、31、34、31、19、12、19、12 cm。原本有 6 cm 出挑，所以切掉的实际长度还包括出挑。用深灰端面收住瓦厚，下面的灰背和望板仍然连续。</li>
 <li>压条与檐口只保留轮廓需要的几何。左棚两坡各有 24 张板。原先每 60 cm 一根椽，有 8 张板没有直接支点。现在每 30 cm 一根，长向位置从 −360 到 +360，每坡 25 根。瓦棚也沿用同一模块。</li>
 </ol>
-<p><img alt="在檐前仰视，验收真实厚度和背面" src="under.jpg" loading="lazy"><span class="explain">在檐前仰视，验收真实厚度和背面</span></p>
+<p><img alt="在檐前仰视，验收真实厚度和背面" src="under.jpg" loading="lazy" width="1024" height="691" decoding="async"><span class="explain">在檐前仰视，验收真实厚度和背面</span></p>
 <h3>走进屋里，避免人物变成纯黑剪影</h3>
-<p><img alt="第一轮第三人称回望，角色背面和梁架发黑" src="dark.jpg" loading="lazy"><span class="explain">第一轮第三人称回望，角色背面和梁架发黑</span></p>
-<p><img alt="补光后的同向固定相机，仍能分辨门外色彩" src="shop.jpg" loading="lazy"><span class="explain">补光后的同向固定相机，仍能分辨门外色彩</span></p>
+<p><img alt="第一轮第三人称回望，角色背面和梁架发黑" src="dark.jpg" loading="lazy" width="1024" height="576" decoding="async"><span class="explain">第一轮第三人称回望，角色背面和梁架发黑</span></p>
+<p><img alt="补光后的同向固定相机，仍能分辨门外色彩" src="shop.jpg" loading="lazy" width="1024" height="691" decoding="async"><span class="explain">补光后的同向固定相机，仍能分辨门外色彩</span></p>
 <p>先在门窗内侧放三个 Rect Light，灯面朝屋里。再站到背墙前加一盏暖色反射补光。若天花仍是纯黑，最后才加一盏向上返照的灯。表格中的旋转按 Pitch、Yaw 写，Roll 都是 0。强度单位切到 Candelas，尺寸和半径用厘米。</p>
 <div class="overflow"><table>
 <thead>
@@ -2435,8 +2699,8 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 </table>
 </div><p>这五盏辅助灯关闭投影，Specular Scale 0.24，Indirect Lighting Intensity 0.27。门窗略蓝，背墙反光略暖。关掉阴影后要从屋外绕看窗台与墙根，避免照到墙的另一侧。若换了房间深度，先收小半径，再决定是否让部分灯投影。檐下灯笼另用小范围点光，避免把灯笼的编织纹理烧成一片白。</p>
 <h3>用回望淘汰看起来不错的远景</h3>
-<p><img alt="试片。门头下方有一片脱离山体的深色岩块" src="rock.jpg" loading="lazy"><span class="explain">试片。门头下方有一片脱离山体的深色岩块</span></p>
-<p><img alt="成品。反向视野留给麦地、灌丛和远坡" src="reverse.jpg" loading="lazy"><span class="explain">成品。反向视野留给麦地、灌丛和远坡</span></p>
+<p><img alt="试片。门头下方有一片脱离山体的深色岩块" src="rock.jpg" loading="lazy" width="1024" height="692" decoding="async"><span class="explain">试片。门头下方有一片脱离山体的深色岩块</span></p>
+<p><img alt="成品。反向视野留给麦地、灌丛和远坡" src="reverse.jpg" loading="lazy" width="1024" height="691" decoding="async"><span class="explain">成品。反向视野留给麦地、灌丛和远坡</span></p>
 <p>第一版在远处围一圈放大岩石。从正面看像山脊，转身才发现某些扫描碎块脱离地面。最后保留近处岩石，把远景换成连续的地形和一段崖面。先画沿 Y 的山顶折线，再向前放坡脚、台地、陡坎和山顶。相邻的断面共享边界，树根落在山顶实际顶点下方。前后两层树高分开，屋脊中央留出一片浅背景。</p></div>
 <label class="ck"><input type="checkbox" value="light"><span><strong>完成这一步</strong>　正面看得见瓦口起伏，从屋里反看也能分清门框和人物。</span></label>
 <div class="chapnav"><a href="#fab">← Fab · 草和碎石入院</a><a class="go" href="#walk">实跑录像与验收 →</a></div></section>
@@ -2459,10 +2723,10 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <li>本例经过的固定网格采用 <strong>Use Complex Collision As Simple</strong>，直接按回退网格的形状做阻挡。需要被物理模拟推动的物件要另做简单碰撞。叶片、零散小米粒、贴地布和瓦口装饰关闭了碰撞，下面仍有院地或望板作支承。大件道具不能因为挡住路线就全部取消碰撞。先改位置。</li>
 <li>如果胶囊过门没问题，镜头却碰上门楣，检查弹簧臂与 Camera 的响应。镜头如果只在回头时突然贴近，应先观察镜头后方是否存在墙或晒架，再判断是否误挡。</li>
 </ol>
-<p><img alt="门扇打开后，两侧和横杆要留出完整空间" src="run-gate.jpg" loading="lazy">
-<span class="explain">门扇打开后，两侧和横杆要留出完整空间</span><img alt="从晒架和吊盘之间过，中线没有穿过支脚" src="run-trays.jpg" loading="lazy">
-<span class="explain">从晒架和吊盘之间过，中线没有穿过支脚</span><img alt="跨过台阶和门槛，注意两侧门扇的阴影与背面" src="run-door.jpg" loading="lazy">
-<span class="explain">跨过台阶和门槛，注意两侧门扇的阴影与背面</span><img alt="回头后能辨认角色、地面和窗洞" src="run-shop.jpg" loading="lazy"><span class="explain">回头后能辨认角色、地面和窗洞</span></p>
+<p><img alt="门扇打开后，两侧和横杆要留出完整空间" src="run-gate.jpg" loading="lazy" width="1024" height="576" decoding="async">
+<span class="explain">门扇打开后，两侧和横杆要留出完整空间</span><img alt="从晒架和吊盘之间过，中线没有穿过支脚" src="run-trays.jpg" loading="lazy" width="1024" height="576" decoding="async">
+<span class="explain">从晒架和吊盘之间过，中线没有穿过支脚</span><img alt="跨过台阶和门槛，注意两侧门扇的阴影与背面" src="run-door.jpg" loading="lazy" width="1024" height="576" decoding="async">
+<span class="explain">跨过台阶和门槛，注意两侧门扇的阴影与背面</span><img alt="回头后能辨认角色、地面和窗洞" src="run-shop.jpg" loading="lazy" width="1024" height="576" decoding="async"><span class="explain">回头后能辨认角色、地面和窗洞</span></p>
 <h3>怎样记录“跑过了”</h3>
 <div class="overflow"><table>
 <thead>
@@ -2607,7 +2871,7 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <p>以 <code>Basket_0236</code> 为例，在放置表的第一列搜索名称。该行给出模型名、位置、偏航、尺度和是否阻挡碰撞。到 Blender 搜同名对象确认外观，再到 UE 的 Outliner 搜 <code>HC_Basket_0236</code>。若对象属于实例植被，请到 Foliage Mode 里选择对应类型。对照 <a href="#kit">竹篓拆件课</a>，分别做一次关联修改和一次独立修改。</p>
 <p>清单中还包含未放置的 Deck9 和 TileRun6 两件备用原型。它们能在生产 FBX 中找到，成品的 Blender 场景没有使用它们。带 B、C、D 结尾的是工程里留存的修订件，选中关卡中的物体后，用静态网格一栏的放大镜定位实际在用的版本。</p></div>
 <div class="chapnav"><a href="#walk">← 实跑录像与验收</a><a class="go" href="#reference">材质取样依据 →</a></div></section>
-<section id="reference" hidden><div class="sub">附录 / 17　观察与取舍</div><h2>材质取样笔记 | 晒场小院</h2><div class="deck">五　练习库与复核　·　材质取样依据</div><div class="text"><p>从院门看过去，正房有成排的青灰瓦，棚顶是晒灰的直纹木板，小院中间是一块泛暖的硬地。观察分三次。先缩小图看材料之间的明暗关系，再用局部看纹理方向，最后决定哪些边要真正建出来。</p>
+<section id="reference" hidden><div class="sub">附录 / 17　观察与取舍</div><h2>材质取样笔记</h2><div class="deck">五　练习库与复核　·　材质取样依据</div><div class="text"><p>从院门看过去，正房有成排的青灰瓦，棚顶是晒灰的直纹木板，小院中间是一块泛暖的硬地。观察分三次。先缩小图看材料之间的明暗关系，再用局部看纹理方向，最后决定哪些边要真正建出来。</p>
 <h3>查实物时看什么</h3>
 <p>下表中的照片和材质只用于辨认结构及统计规律。母图使用 Designer 原生节点，不需要下载这些照片。图像上的天光、反光和投影不录入底色。</p>
 <div class="overflow"><table>
@@ -3131,67 +3395,234 @@ Normal = Lerp((0, 0, 1), NormalDX, strength)
 <p><strong>树冠退回。</strong> 角度采样为 0°、45°、90°、135°。左山杨 D 的正面覆盖率只有 23.4%，只改变叶簇转向与方差后，G 版达到 44.8%。右树试过只调整叶片旋转，仍看得到整片细线。改用三翼片后，正面从 11.3% 提高到 62.0%。这个选择增加了透明裁切重叠，远景另做简化。</p>
 <p><strong>图集检查。</strong> 枫灌木三套枝叶图集拼入 2,048² 贴图，单块 928²，四边各预留 48 像素，处理原有 UV 最大值 1.02957 的越界重复。合并前后四个方位的遮罩投影覆盖率差异均在 0.4 个百分点以内。</p>
 <p><strong>验证范围。</strong> Blender 正侧面比对用于筛选主要树形，最终各网格另做四向数值投影。静态 FBX 没有原生风、增长动画和自动 LOD 链。这里未做 UE 性能测量。走动、阴影、远处叶片闪烁和遮挡要在使用这些网格的关卡内复核。</p></div>
-<div class="chapnav"><a href="#version">← 前后两版参数对照</a><a class="go" href="#head">全景 →</a></div></section></main></div>
-<footer class="wrap foot">乔木游戏笔记　 /　 晒秋小院　 ·　 UE 实景与手作练习　　<a href="../index.html">返回写实小场景制作手册</a>　　<a href="#head">回到全景 ↑</a></footer>
-<dialog class="pop" aria-label="放大看图"><div class="topline"><span></span><button id="enlarge">放大</button><button id="close">关闭 ×</button></div><div class="fullpic"><img alt=""></div></dialog>
+<div class="chapnav"><a href="#version">← 前后两版参数对照</a><a class="go" href="#head">全景 →</a></div></section></main>
+<aside id="outline" aria-label="本节导航"><h2>本节内容</h2><div class="toc"></div><div class="related"></div><button class="backtop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>回到全景</button></aside>
+</div>
+<footer class="wrap foot"><span>乔木游戏笔记　·　晒秋小院</span><a href="../index.html">返回手册</a><a href="#head">回到全景 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer>
+<dialog class="drawer" aria-label="课程目录"></dialog>
+<dialog class="pop" aria-label="放大看图"><div class="topline"><span></span><button id="enlarge">放大</button><button id="close" aria-label="关闭图片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div><div class="fullpic"><img alt=""></div></dialog>
+<dialog class="inspect" aria-label="场景标注"><div class="topline"><strong>场景标注</strong><button id="marks">隐藏标注</button><button class="exit" aria-label="关闭标注"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div class="plate"><img src="reference.jpg" width="1024" height="691" alt="晒秋小院各个构件的位置" loading="lazy"><button class="tag chosen" style="left:55%;top:66%" data-tip="入口木门|检查门柱、横杆和绳扣，也要给跟随镜头留路。|notes" aria-label="入口木门">1</button>
+<button class="tag" style="left:66%;top:29%" data-tip="灰瓦屋面|每段铺八垄，屋面坡长决定 UV 的纵向尺度。|designer" aria-label="灰瓦屋面">2</button>
+<button class="tag" style="left:51%;top:49%" data-tip="檐下木构|沿柱、梁、檩、椽向上找支点，检查窗和门的净空。|frame" aria-label="檐下木构">3</button>
+<button class="tag" style="left:31%;top:75%" data-tip="晒架和竹匾|圆匾要落在架条上，俯视时记得量三脚架的外脚。|props" aria-label="晒架和竹匾">4</button>
+<button class="tag" style="left:58%;top:84%" data-tip="地面控制图|给撒粮、暗斑、踩踏和草边分配独立通道。|ground" aria-label="地面控制图">5</button>
+<button class="tag" style="left:17%;top:23%" data-tip="山杨树冠|转一圈查叶片正反面，再把树冠移到棚顶以外。|trees" aria-label="山杨树冠">6</button></div>
+<div class="caption" aria-live="polite"></div></dialog>
+<dialog class="cinema" aria-label="实跑录像"><div class="topline"><strong>从院门跑进堂屋</strong><button class="exit" aria-label="关闭录像"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<video controls playsinline preload="none" poster="run-trays.jpg" aria-label="跟随角色穿过晒场，进入堂屋后边走边转身并返回院外。无声实录"></video>
+<div class="after"><span>UE 5.9 实录 · 12 秒 · 无声</span><a href="#walk">逐帧对照两条路线 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></dialog>
 <script>'use strict';
 const q=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
-const pages=all('#book section'),checks=all('.ck input'),links=all('nav a'),mobile=matchMedia('(max-width:760px)');
-const storage='qm.courtyard.r1';
+const pages=all('#book>section'),checks=all('.ck input'),links=all('#rail nav a'),mobile=matchMedia('(max-width:850px)');
+const rail=q('#rail'),drawer=q('.drawer'),contents=q('#contents'),search=q('#search'),prefs=q('#prefs'),prefBtn=q('#prefsBtn');
+const storage='qm.courtyard.r1',memory='qm.courtyard.last';
+function get(k){try{return localStorage.getItem(k)}catch{return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch{}}
 let saved=[];
-try{saved=JSON.parse(localStorage.getItem(storage))||[]}catch{}
+try{const data=JSON.parse(get(storage));if(Array.isArray(data))saved=data}catch{}
 checks.forEach(c=>{c.checked=saved.includes(c.value);c.onchange=tally});
+function resume(id){
+ const link=links.find(a=>a.hash==='#'+id),back=q('.continue');
+ back.hidden=!link;
+ if(link){back.href=link.hash;back.textContent='回到第 '+q('i',link).textContent+' 节';back.title=q('span',link).textContent}
+}
 function tally(){
  const done=checks.filter(c=>c.checked).map(c=>c.value);
- q('.progress').textContent=done.length+' / '+checks.length;
+ q('.progress').textContent='已完成 '+done.length+' / '+checks.length;
+ q('progress').max=checks.length;q('progress').value=done.length;
  q('.meter div').style.width=done.length/checks.length*100+'%';
- links.forEach(l=>{l.classList.toggle('done',done.includes(l.hash.slice(1)));q('em',l).textContent=l.classList.contains('done')?'✓':''});
+ links.forEach(l=>{
+  const yes=done.includes(l.hash.slice(1));l.classList.toggle('done',yes);
+  q('em',l).textContent=yes?'✓':'';l.setAttribute('aria-label',q('span',l).textContent+(yes?'，已完成':''))
+ });
  const next=checks.find(c=>!c.checked);
- const btn=q('.read');btn.href='#'+(next?.value||'start');btn.firstChild.textContent=done.length&&next?'继续跟练 ':'开始跟练 ';
- try{localStorage.setItem(storage,JSON.stringify(done))}catch{}
+ const btn=q('.read');btn.href='#'+(next?.value||'start');q('span',btn).textContent=done.length?(next?'继续跟练':'重新浏览'):'开始跟练';
+ q('#clear').disabled=!done.length;put(storage,JSON.stringify(done))
 }
-q('#clear').onclick=()=>{if(checks.some(x=>x.checked)&&confirm('清空这份院落教程的勾选记录？')){checks.forEach(x=>x.checked=false);tally()}};
+q('#clear').onclick=()=>{if(confirm('清空晒秋小院的所有完成记录？')){checks.forEach(x=>x.checked=false);tally()}};
+const index=links.map((a,i)=>(a.textContent+pages[i].textContent).toLowerCase().replace(/\s/g,''));
+function filter(){
+ const t=search.value.toLowerCase().trim().split(/\s+/);
+ links.forEach((a,i)=>a.hidden=!t.every(s=>index[i].includes(s)));
+ all('.group',rail).forEach(g=>g.hidden=!q('a:not([hidden])',g));
+ const num=links.filter(a=>!a.hidden).length;
+ q('.nohit').hidden=num>0;q('.resultCount').textContent=t[0]?'找到 '+num+' 个章节':'';
+ q('.mobileJump').hidden=!!t[0];rail.scrollTop=0
+}
+search.oninput=filter;
+function resetSearch(){search.value='';filter()}
+q('#empty').onclick=()=>{resetSearch();search.focus()};
+search.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)q('nav a:not([hidden])',rail)?.click()});
+function reveal(){
+ const item=q('nav [aria-current]',rail);
+ if(!item||item.hidden||!rail.clientHeight)return;
+ const d=item.getBoundingClientRect().top-rail.getBoundingClientRect().top;
+ if(d<120||d>rail.clientHeight-58)rail.scrollTop+=d-rail.clientHeight/2
+}
+function hideRail(){
+ if(drawer.open)drawer.close();
+ if(rail.parentElement===drawer)q('#reading').prepend(rail);
+ contents.setAttribute('aria-expanded','false')
+}
+function openRail(keyboard=false){
+ settings(false);
+ if(mobile.matches){
+   drawer.append(rail);drawer.showModal();contents.setAttribute('aria-expanded','true');
+   rail.scrollTop=0;q('.railClose').focus({preventScroll:true})
+ }else{
+   if(q('#reading').getBoundingClientRect().top>100)q('#reading').scrollIntoView();
+   rail.scrollTop=0
+ }
+ if(keyboard||!mobile.matches)search.focus({preventScroll:true})
+}
+drawer.onclose=()=>{if(!drawer.open)hideRail()};
+q('.railClose').onclick=hideRail;contents.onclick=()=>openRail();
+mobile.addEventListener('change',()=>{hideRail();reveal()});
+function settings(on){prefs.hidden=!on;prefBtn.setAttribute('aria-expanded',on)}
+function syncSettings(){
+ for(const b of all('[data-option]')){
+  let key=b.dataset.option;
+  b.setAttribute('aria-pressed',String((document.documentElement.dataset[key]||(key==='theme'?'light':'m'))===b.value));
+  b.onclick=()=>{document.documentElement.dataset[key]=b.value;put('qm.reader.'+key,b.value);syncSettings();observe()}
+ }
+}
+syncSettings();
+prefBtn.onclick=()=>settings(prefs.hidden);q('.exitpref').onclick=()=>{settings(false);prefBtn.focus()};
+document.addEventListener('click',e=>{if(!prefs.contains(e.target)&&!prefBtn.contains(e.target))settings(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!prefs.hidden){settings(false);prefBtn.focus();return}
+ if(e.key==='Escape'&&e.target===search&&search.value){e.preventDefault();resetSearch();return}
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea')&&!q('dialog[open]')){e.preventDefault();openRail(true)}
+});
+const toc=q('.toc'),related=q('.related'),compact=q('.mobileJump');
+let heads=[],current,raf=0;
+function observe(){
+ if(raf)return;
+ raf=requestAnimationFrame(()=>{
+  raf=0;const top=q('.bar').getBoundingClientRect().bottom+65;
+  let active=heads.filter(h=>h.getBoundingClientRect().top<=top).at(-1);
+  if(!active)active=current;
+  for(const a of all('.toc a,.mobileJump a')){
+   if(a.hash==='#'+active?.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+  }
+ })
+}
+for(const p of pages){
+ all('.text h3',p).forEach((h,i)=>h.id=p.id+'-part-'+(i+1));
+ for(const el of [p,...all('h3',p)])el.tabIndex=-1
+}
+function localLink(root,id,text){
+ const a=document.createElement('a');a.textContent=text;a.href='#'+id;root.append(a)
+}
+function outline(page){
+ heads=all('.text h3',page);toc.replaceChildren();related.replaceChildren();compact.replaceChildren();
+ localLink(toc,page.id,'本节开头');
+ for(const h of heads)localLink(toc,h.id,h.textContent.trim());
+ if(q('.ck',page)){
+  const c=q('.ck',page);c.id=page.id+'-done';localLink(toc,c.id,'标记完成');heads.push(c)
+ }
+ if(page.id!=='files')localLink(related,'files','练习文件');
+ if(page.id!=='walk')localLink(related,'walk','实跑对照');
+ if(page.id!=='weather'&&['designer','ground','version','proof'].includes(page.id))localLink(related,'weather','距离与积污');
+ if(heads.length){
+  const d=document.createElement('details'),s=document.createElement('summary');s.textContent='本节内容';d.append(s,...[...toc.children].map(a=>a.cloneNode(true)));compact.append(d)
+ }
+ q('#outline').scrollTop=0;observe()
+}
 function show(){
- const slug=location.hash.slice(1);
- const active=pages.find(p=>p.id===slug)||pages[0];
- for(const p of pages){p.hidden=p!==active;if(p.hidden)all('video',p).forEach(v=>v.pause())}
- for(const a of links){if(a.hash==='#'+active.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- document.title=(slug&&slug!=='head'?q('h2',active).textContent+' · ':'')+'晒秋小院 · 乔木游戏笔记';
- q('.rail').classList.remove('active');q('#contents').setAttribute('aria-expanded','false');
- const item=q('nav [aria-current]'),rail=q('#rail');
- if(!mobile.matches&&item){const d=item.getBoundingClientRect().top-rail.getBoundingClientRect().top;if(d<20||d>rail.clientHeight-58)rail.scrollTop+=d-rail.clientHeight/2}
- if(!slug||slug==='head')window.scrollTo(0,0);else active.scrollIntoView({block:'start'});
+ const slug=location.hash.slice(1),dest=document.getElementById(slug);
+ const top=!slug||slug==='head',page=dest?.closest('#book>section')||(top&&current)||pages[0];
+ for(const p of pages){p.hidden=p!==page;if(p.hidden)all('video',p).forEach(v=>v.pause())}
+ for(const a of links){if(a.hash==='#'+page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(current!==page){current=page;outline(page)}
+ if(!top){put(memory,page.id);resume(page.id)}
+ document.title=(!top?q('h2',page).textContent+' · ':'')+'晒秋小院 · 乔木游戏笔记';
+ for(const d of all('dialog[open]'))d.close();
+ hideRail();settings(false);
+ if(search.value)resetSearch();
+ reveal();window.dispatchEvent(new Event('activeLesson'));
+ if(top){window.scrollTo(0,0)}
+ else{
+  const target=dest&&page.contains(dest)?dest:page;
+  target.scrollIntoView({block:'start'});(q('input',target)&&target.matches('label')?q('input',target):target).focus({preventScroll:true})
+ }
+ observe()
 }
 window.addEventListener('hashchange',show);
-all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)show()}));
-q('#contents').onclick=()=>{const on=q('#rail').classList.toggle('active');q('#contents').setAttribute('aria-expanded',on);(on?q('#rail'):q('section:not([hidden])')).scrollIntoView()};
-q('#search').oninput=e=>{
- const t=e.target.value.toLowerCase().trim();
- links.forEach((link,i)=>{link.hidden=!(pages[i].textContent+link.textContent).toLowerCase().includes(t)});
- all('nav .group').forEach(g=>{g.hidden=!q('a:not([hidden])',g)});
- q('.nohit').hidden=links.some(l=>!l.hidden)
-};
-const dots=all('.tag');
+window.addEventListener('scroll',observe,{passive:true});
+window.addEventListener('resize',observe);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(location.hash===a.hash)show();else location.hash=a.hash
+});
+q('.backtop').onclick=()=>{if(location.hash==='#head')show();else location.hash='head'};
+const dots=all('.tag'),plate=q('.inspect'),cinema=q('.cinema'),movie=q('video',cinema);
 function caption(b){
  dots.forEach(a=>{a.classList.toggle('chosen',a===b);a.setAttribute('aria-pressed',String(a===b))});
  const [head,text,link]=b.dataset.tip.split('|');
- const lead=document.createElement('b'),a=document.createElement('a');lead.textContent=b.textContent+'  '+head;a.href='#'+link;a.textContent='查看这一步 ↗';q('.caption').replaceChildren(lead,text+' ',a)
+ const lead=document.createElement('b'),a=document.createElement('a');lead.textContent=b.textContent+'  '+head;a.href='#'+link;a.textContent='查看这一步 →';q('.caption').replaceChildren(lead,text+' ',a)
 }
 for(const b of dots)b.onclick=()=>caption(b);
-q('#marks').onclick=()=>{const on=dots[0].hidden;for(const b of dots)b.hidden=!on;q('#marks').textContent=on?'隐藏标注':'显示标注';if(on)caption(q('.tag.chosen'));else q('.caption').textContent='UE 5.9 关卡实景 · 门楼外斜俯相机。点画面可放大。'};
-const modal=q('dialog'),viewer=q('.fullpic'),large=q('img',viewer);
-function zoom(){q('#enlarge').textContent=viewer.classList.toggle('large')?'适应窗口':'放大'}
-large.onclick=q('#enlarge').onclick=zoom;
-q('#close').onclick=()=>modal.close();
-modal.onclick=e=>{if(e.target===modal)modal.close()};
-all('.mainpic img,.text img').forEach(img=>{
+q('#marks').onclick=()=>{
+ const on=dots[0].hidden;for(const b of dots)b.hidden=!on;
+ q('#marks').textContent=on?'隐藏标注':'显示标注';
+ if(on)caption(q('.tag.chosen'));else q('.caption').textContent='院外俯视 · UE 5.9 关卡实景'
+};
+q('.markOpen').onclick=()=>{
+ q('.plate img').src=q('.view').dataset.photo;
+ if(dots[0].hidden)q('#marks').click();
+ plate.showModal()
+};
+const landscape=q('#landscape');
+for(const a of all('.view'))a.onclick=()=>{
+ if(a.getAttribute('aria-pressed')==='true')return;
+ all('.view').forEach(t=>t.setAttribute('aria-pressed',String(t===a)));
+ landscape.src=a.dataset.photo;landscape.alt='UE 实景 · '+a.getAttribute('aria-label');
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)landscape.animate([{opacity:.55},{opacity:1}],{duration:280})
+};
+q('.trailer').onclick=()=>{
+ q('.lab video')?.pause();cinema.showModal();if(!movie.src)movie.src=q('[data-take="move"]').dataset.file;
+ movie.play().catch(()=>{})
+};
+cinema.onclose=()=>movie.pause();
+for(const modal of all('dialog')){
+ modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
+ const exit=q('.exit',modal);if(exit)exit.onclick=()=>modal.close()
+}
+const modal=q('.pop'),viewer=q('.fullpic'),large=q('img',viewer);
+function zoom(){
+ const on=viewer.classList.toggle('large');q('#enlarge').textContent=on?'适应窗口':'放大';
+ if(on)viewer.scrollTo((viewer.scrollWidth-viewer.clientWidth)/2,(viewer.scrollHeight-viewer.clientHeight)/2)
+}
+large.onclick=q('#enlarge').onclick=zoom;q('#close').onclick=()=>modal.close();
+function openImage(img){
+ large.src=img.src;large.alt=img.alt;q('.topline span',modal).textContent=img.alt;
+ viewer.classList.remove('large');q('#enlarge').textContent='放大';modal.showModal();viewer.scrollTo(0,0)
+}
+q('.maxImg').onclick=()=>openImage(landscape);
+all('.text img').forEach(img=>{
  if(img.closest('.compare,a'))return;
  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','放大 · '+img.alt);
- img.onclick=()=>{large.src=img.src;large.alt=img.alt;q('.topline span',modal).textContent=img.alt;viewer.classList.remove('large');q('#enlarge').textContent='放大';modal.showModal();viewer.scrollTo(0,0)};
+ img.onclick=()=>openImage(img);
  img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
 });
-all('.compare').forEach(c=>{const bar=q('input',c);bar.oninput=()=>{q('.mask',c).style.clipPath='inset(0 '+(100-bar.value)+'% 0 0)';q('.stage span',c).style.left=bar.value+'%'};bar.oninput()});
-caption(dots[0]);tally();show();
+all('.compare').forEach(c=>{
+ const bar=q('input',c),stage=q('.stage',c);
+ const l=document.createElement('button'),r=document.createElement('button');
+ l.textContent='白盒';r.textContent='成品';l.type=r.type='button';
+ const control=document.createElement('div');control.className='split';
+ const label=q('label',c);label.replaceWith(control);control.append(l,bar,r);
+ const move=v=>{bar.value=v;bar.oninput()};
+ bar.oninput=()=>{q('.mask',c).style.clipPath='inset(0 '+(100-bar.value)+'% 0 0)';q('.stage span',c).style.left=bar.value+'%';bar.setAttribute('aria-valuetext','白盒 '+bar.value+'%，成品 '+(100-bar.value)+'%')};
+ bar.oninput();l.onclick=()=>move(100);r.onclick=()=>move(0);
+ function slide(e){const rect=stage.getBoundingClientRect();move(Math.round(100*(e.clientX-rect.x)/rect.width))}
+ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);slide(e)};
+ stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))slide(e)}
+});
+caption(dots[0]);tally();resume(get(memory));show();
+
 for(const lab of all('.lab')){
  const take=JSON.parse(lab.dataset.distances), btns=all('[data-take]',lab), v=q('video',lab),bar=q('input',lab);
  const line=q('line',lab),poly=q('polyline',lab),text=q('strong',lab),frame=q('small',lab);
@@ -3210,7 +3641,7 @@ for(const lab of all('.lab')){
    cancelAnimationFrame(timer);v.pause();
    series=take[btn.dataset.take];
    for(const t of btns)t.setAttribute('aria-pressed',String(t===btn));
-   v.src=btn.dataset.file;v.preload='metadata';v.load();
+   v.preload='metadata';v.src=btn.dataset.file;v.load();
    bar.max=series.cm.length-1;
    poly.setAttribute('points',series.cm.map((val,i)=>[i*720/(series.cm.length-1),(420-val)*96/220].join(',')).join(' '));
    q('.clipmeta a',lab).href=btn.dataset.file;
@@ -3227,7 +3658,9 @@ for(const lab of all('.lab')){
  v.addEventListener('pause',()=>{cancelAnimationFrame(timer);display(Math.floor(v.currentTime*30+.001))});
  v.addEventListener('seeked',()=>display(Math.floor(v.currentTime*30+.001)));
  v.addEventListener('ended',()=>display(series.cm.length-1));
- choose(btns[0]);
+ const ready=()=>{if(!series)choose(btns[0])};
+ window.addEventListener('activeLesson',()=>{if(!lab.closest('section').hidden)ready()});
+ if(!lab.closest('section').hidden)ready();
 }
 </script>
 </body></html>
